@@ -1,0 +1,10 @@
+{
+  "name": "statically-aligned",
+  "private": true,
+  "scripts": {
+    "build": "esbuild build.ts --bundle --platform=node --format=esm --outfile=node_modules/build.mjs && node node_modules/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
