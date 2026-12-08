@@ -16,14 +16,15 @@ export type SafetyPropertyComplexity =
   | "decompilation"
   | "trusted-model";
 
-export interface ExperimentPosition {
-  x: ModelComplexity;
-  y: SafetyPropertyComplexity;
-}
-
 export interface ExperimentLink {
   label: string;
   url: string;
+}
+
+export interface ExperimentPopup {
+  explanation: string;
+  verified: string;
+  draw: (target: unknown) => void;
 }
 
 export interface ExperimentPage {
@@ -31,15 +32,15 @@ export interface ExperimentPage {
   explanation: string;
   verified: string;
   links?: readonly ExperimentLink[];
+  draw: (target: unknown) => void;
 }
 
 export interface ExperimentMetadata {
-  id: "A" | "B" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
+  id: string;
   title: string;
   status: ExperimentStatus;
-  position: ExperimentPosition;
-  popupText: string;
-  links: readonly ExperimentLink[];
+  modelComplexity: ModelComplexity;
+  safetyPropertyComplexity: SafetyPropertyComplexity;
+  popup: ExperimentPopup;
   page?: ExperimentPage;
-  draw: (target: unknown) => void;
 }
