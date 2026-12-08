@@ -81,7 +81,7 @@ Existing material:
 Small commits, one line each:
 
 1. [x] Implement a typescript hello world where `npm ci` installs dependencies and `npm run build` builds `dist/index.html`. Add `.gitignore` for `node_modules` and `dist`.
-2. [ ] Add experiment metadata type
+2. [x] Add experiment metadata type
 3. [ ] Add metadata modules for all experiments. Link to the resulting html pages from `index.html`, just a basic list for now.
 4. [ ] Add build script copying D3 and GSAP into dist
 5. [ ] Add serve script for localhost:8000
