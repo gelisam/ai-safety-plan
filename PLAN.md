@@ -80,33 +80,31 @@ Existing material:
 
 Small commits, one line each:
 
-1. [ ] Add .gitignore for node_modules and dist
-2. [ ] Add package.json and tsconfig
-3. [ ] Add experiment metadata type
-4. [ ] Add metadata modules for all experiments
-5. [ ] Add build script that emits index.html
-6. [ ] Add build script copying D3 and GSAP into dist
-7. [ ] Add serve script for localhost:8000
-8. [ ] Add site config with the placeholder name
-9. [ ] Render the plan map axes
-10. [ ] Place experiment icons by metadata
-11. [ ] Style completed and planned icons
-12. [ ] Add hover popups
-13. [ ] Pin popups on click
-14. [ ] Add Tab, Shift-Tab and Enter navigation
-15. [ ] Support tap on touch devices
-16. [ ] Pre-render the no-JavaScript text list
-17. [ ] Add GSAP timeline helper
-18. [ ] Animate Parity Bot icon
-19. [ ] Animate Sandbagging icon
-20. [ ] Honor prefers-reduced-motion with frame 0
-21. [ ] Pre-render experiment pages
-22. [ ] Write the Parity Bot page
-23. [ ] Write the Sandbagging page
-24. [ ] Write the Safe RL page with proposal link
-25. [ ] Add the evals and control paragraph
-26. [ ] Add about section and social links
-27. [ ] Add deploy script stub
-28. [ ] Add README with build and deploy instructions
+1. [ ] Implement a typescript hello world where `npm ci` installs dependencies and `npm run build` builds `dist/index.html`. Add `.gitignore` for `node_modules` and `dist`.
+2. [ ] Add experiment metadata type
+3. [ ] Add metadata modules for all experiments. Link to the resulting html pages from `index.html`, just a basic list for now.
+4. [ ] Add build script copying D3 and GSAP into dist
+5. [ ] Add serve script for localhost:8000
+6. [ ] Add site config with the placeholder name
+7. [ ] Render the plan map axes
+8. [ ] Place experiment icons by metadata
+9. [ ] Style completed and planned icons
+10. [ ] Add hover popups
+11. [ ] Pin popups on click
+12. [ ] Add Tab, Shift-Tab and Enter navigation
+13. [ ] Support tap on touch devices
+14. [ ] Pre-render the no-JavaScript text list
+15. [ ] Add GSAP timeline helper
+16. [ ] Animate Parity Bot icon
+17. [ ] Animate Sandbagging icon
+18. [ ] Honor prefers-reduced-motion with frame 0
+19. [ ] Pre-render experiment pages
+20. [ ] Write the Parity Bot page
+21. [ ] Write the Sandbagging page
+22. [ ] Write the Safe RL page with proposal link
+23. [ ] Add the evals and control paragraph
+24. [ ] Add about section and social links
+25. [ ] Add deploy script stub
+26. [ ] Add README with build and deploy instructions
 
 Later iterations: more icon artwork and the remaining pages.
