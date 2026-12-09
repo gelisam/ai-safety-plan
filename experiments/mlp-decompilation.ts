@@ -2,7 +2,7 @@ import type { ExperimentMetadata } from "../experiment.js";
 import { drawPlaceholder } from "./draw-placeholder.js";
 
 export const metadata = {
-  id: "mlp-decompilation-sleeper-agent",
+  id: "mlp-decompilation",
   title: "LLM decompiles MLP weights: sleeper-agent check",
   status: "planned",
   modelComplexity: "handcrafted-mlps",

@@ -4,7 +4,7 @@ import { metadata as sandbagging } from "./experiments/sandbagging.js";
 import { metadata as parityBotPiecewiseLinear } from "./experiments/parity-bot-piecewise-linear.js";
 import { metadata as nondeterministicGridworld } from "./experiments/nondeterministic-gridworld.js";
 import { metadata as safeRlSoftLtl } from "./experiments/safe-rl-soft-ltl.js";
-import { metadata as mlpDecompilationSleeperAgent } from "./experiments/mlp-decompilation-sleeper-agent.js";
+import { metadata as mlpDecompilationSleeperAgent } from "./experiments/mlp-decompilation.js";
 import { metadata as attentionLayernormDecompilation } from "./experiments/attention-layernorm-decompilation.js";
 import { metadata as tokenStreamEnvironment } from "./experiments/token-stream-environment.js";
 import { metadata as trustedModelApproval } from "./experiments/trusted-model-approval.js";
