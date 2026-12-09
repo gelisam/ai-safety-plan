@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { metadata as parityBot } from "./experiments/parity-bot.js";
 import { metadata as sandbagging } from "./experiments/sandbagging.js";
 import { metadata as parityBotPiecewiseLinear } from "./experiments/parity-bot-piecewise-linear.js";
@@ -62,6 +62,8 @@ const experimentPages = experiments.map((experiment) => {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(experiment.title)} | Statically Aligned</title>
+    <script src="../d3.min.js"></script>
+    <script src="../gsap.min.js"></script>
   </head>
   <body>
     <main>
@@ -84,6 +86,8 @@ const html = `<!doctype html>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Statically Aligned</title>
+    <script src="./d3.min.js"></script>
+    <script src="./gsap.min.js"></script>
   </head>
   <body>
     <main>
@@ -98,6 +102,10 @@ ${experimentList}
 </html>
 `;
 await mkdir("dist", { recursive: true });
+await Promise.all([
+  copyFile("node_modules/d3/dist/d3.min.js", "dist/d3.min.js"),
+  copyFile("node_modules/gsap/dist/gsap.min.js", "dist/gsap.min.js"),
+]);
 await writeFile("dist/index.html", html);
 await Promise.all(
   experimentPages.map(async ({ id, html: page }) => {

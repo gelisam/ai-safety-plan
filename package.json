@@ -5,6 +5,8 @@
     "build": "esbuild build.ts --bundle --platform=node --format=esm --outfile=node_modules/build.mjs && node node_modules/build.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "d3": "^7.9.2",
+    "esbuild": "^0.25.0",
+    "gsap": "^3.15.1"
   }
 }
