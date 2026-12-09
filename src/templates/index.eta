@@ -1,5 +1,5 @@
-<% layout("layout", { title: "Statically Aligned" }) %>
-      <h1>Statically Aligned</h1>
+<% layout("layout", { title: it.siteName }) %>
+      <h1><%= it.siteName %></h1>
       <p>A research program for proving AI models safe under all inputs by statically analyzing their weights.</p>
       <h2>Experiments</h2>
       <ul>
