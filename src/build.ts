@@ -1,5 +1,5 @@
 import { Eta } from "eta";
-import { copyFile, mkdir, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdir, writeFile } from "node:fs/promises";
 import { metadata as parityBot } from "./experiments/parity-bot.js";
 import { metadata as sandbagging } from "./experiments/sandbagging.js";
 import { metadata as parityBotPiecewiseLinear } from "./experiments/parity-bot-piecewise-linear.js";
@@ -40,6 +40,15 @@ const experimentPages = experiments.map((experiment) => ({
     links: experiment.page?.links ?? [],
   }),
 }));
+const vendoredFiles = [
+  "node_modules/d3/dist/d3.min.js",
+  "node_modules/gsap/dist/gsap.min.js",
+];
+for (const file of vendoredFiles) {
+  await access(file).catch(() => {
+    throw new Error(`${file} is missing; run \`npm ci\` first.`);
+  });
+}
 await mkdir("dist", { recursive: true });
 await writeFile("dist/index.html", html);
 await Promise.all([
