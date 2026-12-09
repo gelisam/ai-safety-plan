@@ -28,7 +28,7 @@ const experiments: readonly ExperimentMetadata[] = [
   staticallyAlignedLlm,
   safeSuccessorProgram,
 ];
-const eta = new Eta({ views: "templates" });
+const eta = new Eta({ views: "src/templates" });
 const html = eta.render("index", { experiments });
 const experimentPages = experiments.map((experiment) => ({
   id: experiment.id,
