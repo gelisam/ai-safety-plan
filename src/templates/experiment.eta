@@ -1,7 +1,10 @@
-<% layout("layout", { title: it.title + " | " + it.siteName }) %>
-      <p><a href="../index.html"><%= it.siteName %></a></p>
+<% layout("layout", { title: it.title + " | " + it.siteName, home: "../" }) %>
+      <div class="page-shell detail-page">
+      <a class="back-link" href="../index.html#experiments">← BACK TO EXPERIMENTS</a>
+      <p class="eyebrow"><span class="status-dot"></span> RESEARCH EXPERIMENT</p>
       <h1><%= it.title %></h1>
-      <p>Status: <%= it.status %></p>
+      <p class="experiment-status <%= it.status %>"><span></span><%= it.status === "done" ? "COMPLETED" : "PLANNED" %></p>
+      <div class="detail-content">
       <h2>Experiment</h2>
       <p><%= it.explanation %></p>
 <% if (it.boundedClaim) { %>
@@ -16,3 +19,5 @@
 <% } %>
       </ul>
 <% } %>
+      </div>
+      </div>
