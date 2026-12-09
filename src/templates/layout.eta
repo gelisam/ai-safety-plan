@@ -4,10 +4,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= it.title %></title>
+    <link rel="stylesheet" href="<%= it.home %>styles.css">
   </head>
   <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="<%= it.home %>index.html" aria-label="Statically Aligned home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>STATICALLY<span class="brand-light">ALIGNED</span></span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="<%= it.home %>index.html#plan-map-section">The plan</a>
+          <a href="<%= it.home %>index.html#experiments">Experiments</a>
+          <a href="<%= it.home %>index.html#approach">Approach</a>
+        </nav>
+        <a class="header-link" href="<%= it.home %>index.html#experiments">Explore research <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
     <main>
 <%~ it.body %>
     </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><span class="footer-mark" aria-hidden="true">◇</span> STATICALLY ALIGNED</span>
+        <span>A research program for AI safety.</span>
+        <a href="<%= it.home %>index.html">Back to the beginning ↑</a>
+      </div>
+    </footer>
   </body>
 </html>

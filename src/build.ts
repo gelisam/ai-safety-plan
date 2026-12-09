@@ -81,6 +81,7 @@ await writeFile("dist/index.html", html);
 await Promise.all([
   copyFile("node_modules/d3/dist/d3.min.js", "dist/d3.min.js"),
   copyFile("node_modules/gsap/dist/gsap.min.js", "dist/gsap.min.js"),
+  copyFile("src/styles.css", "dist/styles.css"),
 ]);
 await Promise.all(
   experimentPages.map(async ({ id, html: page }) => {

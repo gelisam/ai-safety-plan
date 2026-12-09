@@ -1,7 +1,37 @@
-<% layout("layout", { title: it.siteName }) %>
-      <h1><%= it.siteName %></h1>
-      <p>A research program for proving AI models safe under all inputs by statically analyzing their weights.</p>
-      <h2>Plan map</h2>
+<% layout("layout", { title: it.siteName, home: "./" }) %>
+      <div class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> A RESEARCH PROGRAM FOR AI SAFETY</p>
+          <h1>Safety shouldn't<br>be a <span>guess.</span></h1>
+          <p class="hero-description">A research program for proving AI models safe under all inputs by statically analyzing their weights.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#plan-map-section">Explore the plan <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#experiments">View experiments <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-grid"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="core"><span>∑</span></div>
+          <span class="visual-node node-one"></span><span class="visual-node node-two"></span><span class="visual-node node-three"></span>
+          <div class="visual-label label-top"><span></span> STATIC ANALYSIS</div>
+          <div class="visual-label label-bottom">INPUT <span>→</span> GUARANTEE</div>
+          <div class="visual-cross cross-one">+</div><div class="visual-cross cross-two">+</div>
+        </div>
+      </section>
+
+      <div class="signal-bar"><span><span class="signal-icon">✳</span> RESEARCH IN PROGRESS</span><span>FROM MODEL WEIGHTS TO SAFETY PROPERTIES</span><span>01 — 03</span></div>
+
+      <section class="section map-section" id="plan-map-section">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="section-number">01 /</span> THE ROADMAP</p><h2>A map of the work<span class="blue-period">.</span></h2></div>
+          <p>From simple models to more ambitious safety properties. Each point represents an experiment in the research program.</p>
+        </div>
+        <div class="map-panel">
+          <div class="panel-topline"><span><span class="blue-square"></span> RESEARCH LANDSCAPE</span><span>MODEL COMPLEXITY × SAFETY PROPERTY</span></div>
       <svg id="plan-map" width="960" height="640" viewBox="0 0 960 640" style="max-width: 100%; height: auto" role="img" aria-labelledby="plan-map-title plan-map-description">
         <title id="plan-map-title">Plan map axes</title>
         <desc id="plan-map-description">Model complexity increases from toy model to LLM. Safety property complexity increases from output is always within safe range to successor models remain aligned.</desc>
@@ -40,20 +70,48 @@
 <% for (const { id, title, x, y } of it.experimentIcons) { %>
         <g class="experiment-icon" data-experiment="<%= id %>">
           <title><%= title %></title>
-          <circle cx="<%= x %>" cy="<%= y %>" r="12" fill="#2878b5"/>
+          <circle cx="<%= x %>" cy="<%= y %>" r="12" fill="#1D4ED8"/>
         </g>
 <% } %>
       </svg>
-      <h2>Experiments</h2>
-      <ul>
+          <div class="panel-bottomline"><span><span class="legend-dot"></span> Research experiment</span><span>COMPLEXITY INCREASES ↗</span></div>
+        </div>
+      </section>
+
+      <section class="section experiments-section" id="experiments">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="section-number">02 /</span> THE RESEARCH</p><h2>Experiments, not assumptions<span class="blue-period">.</span></h2></div>
+          <p>Explore the individual steps, from completed experiments to ideas still on the horizon.</p>
+        </div>
+      <ul class="experiment-grid">
 <% for (const { id, title, status } of it.experiments) { %>
-        <li><a href="./<%= id %>/index.html"><%= title %></a> <span>(<%= status %>)</span></li>
+        <li><a class="experiment-card" href="./<%= id %>/index.html">
+          <span class="card-topline"><span class="card-icon" aria-hidden="true">⌁</span><span class="experiment-status <%= status %>"><span></span><%= status === "done" ? "COMPLETED" : "PLANNED" %></span></span>
+          <span class="card-title"><%= title %></span>
+          <span class="card-bottom">VIEW EXPERIMENT <span aria-hidden="true">↗</span></span>
+        </a></li>
 <% } %>
       </ul>
-      <h2>Animation test</h2>
-      <p>D3 draws this circle; GSAP moves it back and forth.</p>
+      </section>
+
+      <section class="section approach-section" id="approach">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="section-number">03 /</span> THE APPROACH</p><h2>Built on stronger foundations<span class="blue-period">.</span></h2></div>
+          <p>Placeholder content for the ideas and methods behind the research.</p>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-card"><span class="approach-number">01 <span>／</span> METHOD</span><h3>Look inside the model</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></article>
+          <article class="approach-card"><span class="approach-number">02 <span>／</span> PROPERTIES</span><h3>Define what matters</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p></article>
+          <article class="approach-card"><span class="approach-number">03 <span>／</span> VERIFICATION</span><h3>Reason about every input</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse.</p></article>
+        </div>
+      </section>
+
+      <section class="animation-section" aria-labelledby="animation-title">
+        <div><p class="eyebrow"><span class="section-number">●</span> VISUALIZATION EXPERIMENT</p><h2 id="animation-title">A little motion, a lot of logic.</h2><p>D3 draws this circle; GSAP moves it back and forth.</p></div>
       <svg id="animation-test" viewBox="0 0 400 80" width="400" height="80" role="img" aria-label="A circle moving back and forth">
       </svg>
+      </section>
+      </div>
       <script src="./d3.min.js"></script>
       <script src="./gsap.min.js"></script>
       <script>
@@ -62,13 +120,15 @@
           .attr("cx", 20)
           .attr("cy", 40)
           .attr("r", 12)
-          .attr("fill", "#2878b5")
+          .attr("fill", "#1D4ED8")
           .node();
-        gsap.to(testCircle, {
-          attr: { cx: 380 },
-          duration: 2,
-          ease: "sine.inOut",
-          repeat: -1,
-          yoyo: true
-        });
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          gsap.to(testCircle, {
+            attr: { cx: 380 },
+            duration: 2,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true
+          });
+        }
       </script>
