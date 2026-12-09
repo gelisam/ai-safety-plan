@@ -29,8 +29,29 @@ const experiments: readonly ExperimentMetadata[] = [
   staticallyAlignedLlm,
   safeSuccessorProgram,
 ];
+const modelComplexityAxis = [
+  { x: 180, lines: ["Dynamic", "programming", "(no neural network)"] },
+  { x: 297, lines: ["Handcrafted MLPs"] },
+  { x: 414, lines: ["Trained MLPs"] },
+  { x: 531, lines: ["Attention and", "layer norms"] },
+  { x: 648, lines: ["GridWorld agents"] },
+  { x: 765, lines: ["Language models"] },
+  { x: 882, lines: ["Large models"] },
+];
+const safetyPropertyComplexityAxis = [
+  { y: 500, lines: ["Range analysis"] },
+  { y: 395, lines: ["Piecewise-linear", "decomposition"] },
+  { y: 290, lines: ["Temporal logic"] },
+  { y: 185, lines: ["Decompilation"] },
+  { y: 80, lines: ["Trusted model"] },
+];
 const eta = new Eta({ views: "src/templates" });
-const html = eta.render("index", { experiments, siteName: siteConfig.name });
+const html = eta.render("index", {
+  experiments,
+  siteName: siteConfig.name,
+  modelComplexityAxis,
+  safetyPropertyComplexityAxis,
+});
 const experimentPages = experiments.map((experiment) => ({
   id: experiment.id,
   html: eta.render("experiment", {
