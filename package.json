@@ -9,5 +9,8 @@
     "@types/node": "^26.6.11",
     "esbuild": "^0.25.0",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "eta": "^4.6.1"
   }
 }

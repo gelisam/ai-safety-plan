@@ -1,0 +1,18 @@
+<% layout("layout", { title: it.title + " | Statically Aligned" }) %>
+      <p><a href="../index.html">Statically Aligned</a></p>
+      <h1><%= it.title %></h1>
+      <p>Status: <%= it.status %></p>
+      <h2>Experiment</h2>
+      <p><%= it.explanation %></p>
+<% if (it.verified) { %>
+      <h2>What's verified and what isn't</h2>
+      <p><%= it.verified %></p>
+<% } %>
+<% if (it.links.length > 0) { %>
+      <h2>Links</h2>
+      <ul>
+<% for (const { label, url } of it.links) { %>
+        <li><a href="<%= url %>"><%= label %></a></li>
+<% } %>
+      </ul>
+<% } %>

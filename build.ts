@@ -1,3 +1,4 @@
+import { Eta } from "eta";
 import { mkdir, writeFile } from "node:fs/promises";
 import { metadata as parityBot } from "./experiments/parity-bot.js";
 import { metadata as sandbagging } from "./experiments/sandbagging.js";
@@ -27,74 +28,18 @@ const experiments: readonly ExperimentMetadata[] = [
   staticallyAlignedLlm,
   safeSuccessorProgram,
 ];
-const escapeHtml = (text: string): string =>
-  text.replace(/[&<>"']/g, (character) => {
-    const entities: Record<string, string> = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    };
-    return entities[character];
-  });
-const experimentList = experiments
-  .map(
-    ({ id, title, status }) =>
-      `      <li><a href="./${escapeHtml(id)}/index.html">${escapeHtml(title)}</a> <span>(${status})</span></li>`,
-  )
-  .join("\n");
-const experimentPages = experiments.map((experiment) => {
-  const explanation =
-    experiment.page?.explanation ?? experiment.popup.explanation;
-  const verified = experiment.page?.verified;
-  const links = (experiment.page?.links ?? [])
-    .map(
-      ({ label, url }) =>
-        `      <li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`,
-    )
-    .join("\n");
-  return {
-    id: experiment.id,
-    html: `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${escapeHtml(experiment.title)} | Statically Aligned</title>
-  </head>
-  <body>
-    <main>
-      <p><a href="../index.html">Statically Aligned</a></p>
-      <h1>${escapeHtml(experiment.title)}</h1>
-      <p>Status: ${escapeHtml(experiment.status)}</p>
-      <h2>Experiment</h2>
-      <p>${escapeHtml(explanation)}</p>
-${verified ? `      <h2>What's verified and what isn't</h2>\n      <p>${escapeHtml(verified)}</p>\n` : ""}${links ? `      <h2>Links</h2>\n      <ul>\n${links}\n      </ul>\n` : ""}    </main>
-  </body>
-</html>
-`,
-  };
-});
-const html = `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Statically Aligned</title>
-  </head>
-  <body>
-    <main>
-      <h1>Statically Aligned</h1>
-      <p>A research program for proving AI models safe under all inputs by statically analyzing their weights.</p>
-      <h2>Experiments</h2>
-      <ul>
-${experimentList}
-      </ul>
-    </main>
-  </body>
-</html>
-`;
+const eta = new Eta({ views: "templates" });
+const html = eta.render("index", { experiments });
+const experimentPages = experiments.map((experiment) => ({
+  id: experiment.id,
+  html: eta.render("experiment", {
+    title: experiment.title,
+    status: experiment.status,
+    explanation: experiment.page?.explanation ?? experiment.popup.explanation,
+    verified: experiment.page?.verified,
+    links: experiment.page?.links ?? [],
+  }),
+}));
 await mkdir("dist", { recursive: true });
 await writeFile("dist/index.html", html);
 await Promise.all(

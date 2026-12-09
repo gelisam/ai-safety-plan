@@ -1,0 +1,9 @@
+<% layout("layout", { title: "Statically Aligned" }) %>
+      <h1>Statically Aligned</h1>
+      <p>A research program for proving AI models safe under all inputs by statically analyzing their weights.</p>
+      <h2>Experiments</h2>
+      <ul>
+<% for (const { id, title, status } of it.experiments) { %>
+        <li><a href="./<%= id %>/index.html"><%= title %></a> <span>(<%= status %>)</span></li>
+<% } %>
+      </ul>
