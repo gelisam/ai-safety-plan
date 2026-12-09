@@ -36,7 +36,7 @@ const experimentPages = experiments.map((experiment) => ({
     title: experiment.title,
     status: experiment.status,
     explanation: experiment.page?.explanation ?? experiment.popup.explanation,
-    verified: experiment.page?.verified,
+    boundedClaim: experiment.page?.boundedClaim,
     links: experiment.page?.links ?? [],
   }),
 }));

@@ -4,9 +4,9 @@
       <p>Status: <%= it.status %></p>
       <h2>Experiment</h2>
       <p><%= it.explanation %></p>
-<% if (it.verified) { %>
+<% if (it.boundedClaim) { %>
       <h2>What's verified and what isn't</h2>
-      <p><%= it.verified %></p>
+      <p><%= it.boundedClaim %></p>
 <% } %>
 <% if (it.links.length > 0) { %>
       <h2>Links</h2>

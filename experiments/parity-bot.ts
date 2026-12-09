@@ -15,7 +15,7 @@ export const metadata = {
   page: {
     explanation:
       "The Parity Bot project applies static analysis to a trained multilayer perceptron.",
-    verified:
+    boundedClaim:
       "The experiment is marked complete in the research plan. Details of the verified property will be added with the experiment page.",
     links: [
       { label: "Demo", url: "https://gelisam.com/parity-bot" },

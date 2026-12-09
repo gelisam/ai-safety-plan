@@ -15,7 +15,7 @@ export const metadata = {
   page: {
     explanation:
       "The project explores detecting a sleeper-agent-style model with static analysis.",
-    verified:
+    boundedClaim:
       "The experiment is marked complete in the research plan. Details of the verified property will be added with the experiment page.",
     links: [
       { label: "Demo", url: "https://gelisam.com/sandbagging" },

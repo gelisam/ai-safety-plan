@@ -15,7 +15,7 @@ export const metadata = {
   page: {
     explanation:
       "A proposed approach to safe reinforcement learning using a differentiable temporal-logic verifier.",
-    verified:
+    boundedClaim:
       "This was a proposal, not a completed experiment. No verification result is claimed.",
     links: [
       {

@@ -28,7 +28,7 @@ export interface ExperimentPopup {
 
 export interface ExperimentPage {
   explanation: string;
-  verified: string;
+  boundedClaim: string;
   links?: readonly ExperimentLink[];
   draw: (target: unknown) => void;
 }
