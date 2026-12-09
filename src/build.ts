@@ -1,5 +1,5 @@
 import { Eta } from "eta";
-import { mkdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { metadata as parityBot } from "./experiments/parity-bot.js";
 import { metadata as sandbagging } from "./experiments/sandbagging.js";
 import { metadata as parityBotPiecewiseLinear } from "./experiments/parity-bot-piecewise-linear.js";
@@ -42,6 +42,10 @@ const experimentPages = experiments.map((experiment) => ({
 }));
 await mkdir("dist", { recursive: true });
 await writeFile("dist/index.html", html);
+await Promise.all([
+  copyFile("node_modules/d3/dist/d3.min.js", "dist/d3.min.js"),
+  copyFile("node_modules/gsap/dist/gsap.min.js", "dist/gsap.min.js"),
+]);
 await Promise.all(
   experimentPages.map(async ({ id, html: page }) => {
     const directory = `dist/${id}`;

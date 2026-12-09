@@ -83,7 +83,7 @@ Small commits, one line each:
 1. [x] Implement a typescript hello world where `npm ci` installs dependencies and `npm run build` builds `dist/index.html`. Add `.gitignore` for `node_modules` and `dist`.
 2. [x] Add experiment metadata type
 3. [x] Add metadata modules for all experiments. Link to the resulting html pages from `index.html`, just a basic list for now.
-4. [ ] Add build script copying D3 and GSAP into dist, and add a test animation to `index.html`
+4. [x] Add build script copying D3 and GSAP into dist, and add a test animation to `index.html`
 5. [ ] Add serve script for localhost:8000
 6. [ ] Add site config with the placeholder name
 7. [ ] Render the plan map axes
