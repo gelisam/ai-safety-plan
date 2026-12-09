@@ -70,7 +70,7 @@ Existing material:
 
 ## Tooling
 
-- Plain TypeScript build script using `esbuild` for bundling; no Astro, no Vite and no client-side router.
+- TypeScript. Prefer lightweight libraries, don't reinvent the wheel.
 - Each experiment is one TypeScript module exporting metadata (title, status, position, popup text, links, optional page text) and a function that draws its animation.
 - The build pre-renders `index.html` and one `<experiment>/index.html` per experiment, plus the no-JavaScript text list, from that metadata.
 - All paths are relative, so the output works from `localhost:8000`, `gelisam.com/statically-aligned/` and a future domain root.
