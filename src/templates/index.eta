@@ -4,9 +4,10 @@
       <h2>Plan map</h2>
       <svg id="plan-map" width="960" height="640" viewBox="0 0 960 640" style="max-width: 100%; height: auto" role="img" aria-labelledby="plan-map-title plan-map-description">
         <title id="plan-map-title">Plan map axes</title>
-        <desc id="plan-map-description">Model complexity increases from left to right. Safety property complexity increases from bottom to top.</desc>
+        <desc id="plan-map-description">Model complexity increases from toy model to LLM. Safety property complexity increases from output is always within safe range to successor models remain aligned.</desc>
         <g fill="none" stroke="currentColor" stroke-width="2">
           <path d="M 145 80 V 500 H 900"/>
+          <path d="M 139 88 L 145 80 L 151 88 M 892 494 L 900 500 L 892 506"/>
 <% for (const { x } of it.modelComplexityAxis) { %>
           <path d="M <%= x %> 500 v 8"/>
 <% } %>

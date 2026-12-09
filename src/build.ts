@@ -30,20 +30,12 @@ const experiments: readonly ExperimentMetadata[] = [
   safeSuccessorProgram,
 ];
 const modelComplexityAxis = [
-  { x: 180, lines: ["Dynamic", "programming", "(no neural network)"] },
-  { x: 297, lines: ["Handcrafted MLPs"] },
-  { x: 414, lines: ["Trained MLPs"] },
-  { x: 531, lines: ["Attention and", "layer norms"] },
-  { x: 648, lines: ["GridWorld agents"] },
-  { x: 765, lines: ["Language models"] },
-  { x: 882, lines: ["Large models"] },
+  { x: 180, lines: ["toy model"] },
+  { x: 882, lines: ["LLM"] },
 ];
 const safetyPropertyComplexityAxis = [
-  { y: 500, lines: ["Range analysis"] },
-  { y: 395, lines: ["Piecewise-linear", "decomposition"] },
-  { y: 290, lines: ["Temporal logic"] },
-  { y: 185, lines: ["Decompilation"] },
-  { y: 80, lines: ["Trusted model"] },
+  { y: 440, lines: ["output is always", "within safe range"] },
+  { y: 110, lines: ["successor models", "remain aligned"] },
 ];
 const eta = new Eta({ views: "src/templates" });
 const html = eta.render("index", {
