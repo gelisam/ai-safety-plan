@@ -2,9 +2,12 @@
   "name": "statically-aligned",
   "private": true,
   "scripts": {
-    "build": "esbuild build.ts --bundle --platform=node --format=esm --outfile=node_modules/build.mjs && node node_modules/build.mjs"
+    "build": "esbuild build.ts --bundle --platform=node --format=esm --outfile=node_modules/build.mjs && node node_modules/build.mjs",
+    "typecheck": "tsc"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.25.0",
+    "typescript": "^7.0.2"
   }
 }
