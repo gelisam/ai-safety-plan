@@ -13,6 +13,11 @@ import { metadata as largeModelDecompilation } from "./experiments/large-model-d
 import { metadata as staticallyAlignedLlm } from "./experiments/statically-aligned-llm.js";
 import { metadata as safeSuccessorProgram } from "./experiments/safe-successor-program.js";
 import type { ExperimentMetadata } from "./data-model.js";
+import {
+  experimentPosition,
+  modelComplexityX,
+  safetyPropertyComplexityY,
+} from "./plan-map.js";
 import { siteConfig } from "./site-config.js";
 
 const experiments: readonly ExperimentMetadata[] = [
@@ -30,15 +35,21 @@ const experiments: readonly ExperimentMetadata[] = [
   safeSuccessorProgram,
 ];
 const modelComplexityAxis = [
-  { x: 180, lines: ["toy model"] },
-  { x: 882, lines: ["LLM"] },
+  { x: modelComplexityX(1), lines: ["toy model"] },
+  { x: modelComplexityX(7), lines: ["LLM"] },
 ];
 const safetyPropertyComplexityAxis = [
-  { y: 440, lines: ["output is always", "within safe range"] },
-  { y: 110, lines: ["successor models", "remain aligned"] },
+  { y: safetyPropertyComplexityY(1), lines: ["output is always", "within safe range"] },
+  { y: safetyPropertyComplexityY(5), lines: ["successor models", "remain aligned"] },
 ];
+const experimentIcons = experiments.map((experiment) => ({
+  id: experiment.id,
+  title: experiment.title,
+  ...experimentPosition(experiment),
+}));
 const eta = new Eta({ views: "src/templates" });
 const html = eta.render("index", {
+  experimentIcons,
   experiments,
   siteName: siteConfig.name,
   modelComplexityAxis,
