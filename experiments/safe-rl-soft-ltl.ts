@@ -13,7 +13,6 @@ export const metadata = {
     draw: drawPlaceholder,
   },
   page: {
-    illustration: "Safe RL via soft LTL proposal",
     explanation:
       "A proposed approach to safe reinforcement learning using a differentiable temporal-logic verifier.",
     verified:

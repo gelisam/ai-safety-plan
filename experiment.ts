@@ -27,7 +27,6 @@ export interface ExperimentPopup {
 }
 
 export interface ExperimentPage {
-  illustration: string;
   explanation: string;
   verified: string;
   links?: readonly ExperimentLink[];

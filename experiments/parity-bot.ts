@@ -13,7 +13,6 @@ export const metadata = {
     draw: drawPlaceholder,
   },
   page: {
-    illustration: "Parity Bot range-analysis demo",
     explanation:
       "The Parity Bot project applies static analysis to a trained multilayer perceptron.",
     verified:

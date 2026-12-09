@@ -13,7 +13,6 @@ export const metadata = {
     draw: drawPlaceholder,
   },
   page: {
-    illustration: "Sandbagging detection demo",
     explanation:
       "The project explores detecting a sleeper-agent-style model with static analysis.",
     verified:
