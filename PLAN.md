@@ -87,7 +87,7 @@ Small commits, one line each:
 5. [x] Add serve script for localhost:8000
 6. [x] Add site config with the placeholder name
 7. [x] Render the plan map axes
-8. [ ] Place experiment icons by metadata
+8. [x] Place experiment icons by metadata
 9. [ ] Style completed and planned icons
 10. [ ] Add hover popups
 11. [ ] Pin popups on click
