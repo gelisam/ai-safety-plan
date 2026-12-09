@@ -29,8 +29,21 @@ const experiments: readonly ExperimentMetadata[] = [
   staticallyAlignedLlm,
   safeSuccessorProgram,
 ];
+const modelComplexityAxis = [
+  { x: 180, lines: ["toy model"] },
+  { x: 882, lines: ["LLM"] },
+];
+const safetyPropertyComplexityAxis = [
+  { y: 440, lines: ["output is always", "within safe range"] },
+  { y: 110, lines: ["successor models", "remain aligned"] },
+];
 const eta = new Eta({ views: "src/templates" });
-const html = eta.render("index", { experiments, siteName: siteConfig.name });
+const html = eta.render("index", {
+  experiments,
+  siteName: siteConfig.name,
+  modelComplexityAxis,
+  safetyPropertyComplexityAxis,
+});
 const experimentPages = experiments.map((experiment) => ({
   id: experiment.id,
   html: eta.render("experiment", {

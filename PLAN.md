@@ -86,7 +86,7 @@ Small commits, one line each:
 4. [x] Add build script copying D3 and GSAP into dist, and add a test animation to `index.html`
 5. [x] Add serve script for localhost:8000
 6. [x] Add site config with the placeholder name
-7. [ ] Render the plan map axes
+7. [x] Render the plan map axes
 8. [ ] Place experiment icons by metadata
 9. [ ] Style completed and planned icons
 10. [ ] Add hover popups
