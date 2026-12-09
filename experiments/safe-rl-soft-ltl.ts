@@ -10,8 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "Explore safe reinforcement learning with a differentiable verifier based on soft linear temporal logic.",
-    verified:
-      "The proposal was not funded; no experiment result is claimed.",
     draw: drawPlaceholder,
   },
   page: {

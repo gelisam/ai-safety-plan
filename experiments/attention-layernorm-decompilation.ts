@@ -10,7 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "Extend weight-to-code decompilation to models with attention and layer normalization.",
-    verified: "Not started; this is a proposed experiment, not a result.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

@@ -10,8 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "A trained multilayer perceptron demonstrates range analysis as a way to reason about a model's outputs.",
-    verified:
-      "This experiment is marked complete in the research plan. The site does not yet describe its formal guarantee.",
     draw: drawPlaceholder,
   },
   page: {

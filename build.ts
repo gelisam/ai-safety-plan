@@ -47,7 +47,7 @@ const experimentList = experiments
 const experimentPages = experiments.map((experiment) => {
   const explanation =
     experiment.page?.explanation ?? experiment.popup.explanation;
-  const verified = experiment.page?.verified ?? experiment.popup.verified;
+  const verified = experiment.page?.verified;
   const links = (experiment.page?.links ?? [])
     .map(
       ({ label, url }) =>
@@ -70,9 +70,7 @@ const experimentPages = experiments.map((experiment) => {
       <p>Status: ${escapeHtml(experiment.status)}</p>
       <h2>Experiment</h2>
       <p>${escapeHtml(explanation)}</p>
-      <h2>What's verified and what isn't</h2>
-      <p>${escapeHtml(verified)}</p>
-${links ? `      <h2>Links</h2>\n      <ul>\n${links}\n      </ul>\n` : ""}    </main>
+${verified ? `      <h2>What's verified and what isn't</h2>\n      <p>${escapeHtml(verified)}</p>\n` : ""}${links ? `      <h2>Links</h2>\n      <ul>\n${links}\n      </ul>\n` : ""}    </main>
   </body>
 </html>
 `,

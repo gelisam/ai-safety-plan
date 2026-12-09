@@ -10,7 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "Replace the GridWorld with a token-stream environment to study temporal-logic properties of language models.",
-    verified: "Not started; this is a proposed experiment, not a result.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

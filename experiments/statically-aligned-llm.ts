@@ -10,7 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "Combine the research program's techniques toward a statically verified language model.",
-    verified: "Not started; this is a proposed goal, not a result.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

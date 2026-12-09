@@ -10,8 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "A static-analysis demonstration of sandbagging: a model behaves differently across contexts while retaining its capabilities in at least one context.",
-    verified:
-      "This experiment is marked complete in the research plan. The site does not yet describe its formal guarantee.",
     draw: drawPlaceholder,
   },
   page: {

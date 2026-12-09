@@ -10,7 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "Ask an LLM to turn a handcrafted MLP's weights into code, then inspect the code for sleeper-agent behavior.",
-    verified: "Not started; this is a proposed experiment, not a result.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

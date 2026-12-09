@@ -10,7 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "Study a simplified property requiring a trusted model to approve an agent's behavior.",
-    verified: "Not started; this is a proposed experiment, not a result.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

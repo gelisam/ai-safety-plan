@@ -23,7 +23,6 @@ export interface ExperimentLink {
 
 export interface ExperimentPopup {
   explanation: string;
-  verified: string;
   draw: (target: unknown) => void;
 }
 

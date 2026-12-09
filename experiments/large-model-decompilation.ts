@@ -10,7 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "Investigate whether decompilation is the only technique in this research program that might scale to large models.",
-    verified: "Not started; this is a proposed experiment, not a result.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

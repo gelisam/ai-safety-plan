@@ -10,7 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "Use dynamic programming to check a temporal-logic predicate in a non-deterministic GridWorld.",
-    verified: "Not started; this is a proposed experiment, not a result.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

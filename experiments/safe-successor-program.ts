@@ -10,7 +10,6 @@ export const metadata = {
   popup: {
     explanation:
       "Explore whether types inspired by Pfenning-Davies box modal type theory can guarantee that a program's successor, and all its descendants, are safe.",
-    verified: "Not started; this is a proposed direction, not a result.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;
