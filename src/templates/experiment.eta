@@ -1,5 +1,5 @@
-<% layout("layout", { title: it.title + " | Statically Aligned" }) %>
-      <p><a href="../index.html">Statically Aligned</a></p>
+<% layout("layout", { title: it.title + " | " + it.siteName }) %>
+      <p><a href="../index.html"><%= it.siteName %></a></p>
       <h1><%= it.title %></h1>
       <p>Status: <%= it.status %></p>
       <h2>Experiment</h2>

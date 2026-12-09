@@ -13,6 +13,7 @@ import { metadata as largeModelDecompilation } from "./experiments/large-model-d
 import { metadata as staticallyAlignedLlm } from "./experiments/statically-aligned-llm.js";
 import { metadata as safeSuccessorProgram } from "./experiments/safe-successor-program.js";
 import type { ExperimentMetadata } from "./data-model.js";
+import { siteConfig } from "./site-config.js";
 
 const experiments: readonly ExperimentMetadata[] = [
   parityBot,
@@ -29,10 +30,11 @@ const experiments: readonly ExperimentMetadata[] = [
   safeSuccessorProgram,
 ];
 const eta = new Eta({ views: "src/templates" });
-const html = eta.render("index", { experiments });
+const html = eta.render("index", { experiments, siteName: siteConfig.name });
 const experimentPages = experiments.map((experiment) => ({
   id: experiment.id,
   html: eta.render("experiment", {
+    siteName: siteConfig.name,
     title: experiment.title,
     status: experiment.status,
     explanation: experiment.page?.explanation ?? experiment.popup.explanation,
