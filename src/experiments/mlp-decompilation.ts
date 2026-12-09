@@ -1,4 +1,4 @@
-import type { ExperimentMetadata } from "../experiment.js";
+import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "./draw-placeholder.js";
 
 export const metadata = {

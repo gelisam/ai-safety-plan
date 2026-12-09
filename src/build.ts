@@ -12,7 +12,7 @@ import { metadata as trustedModelApproval } from "./experiments/trusted-model-ap
 import { metadata as largeModelDecompilation } from "./experiments/large-model-decompilation.js";
 import { metadata as staticallyAlignedLlm } from "./experiments/statically-aligned-llm.js";
 import { metadata as safeSuccessorProgram } from "./experiments/safe-successor-program.js";
-import type { ExperimentMetadata } from "./experiment.js";
+import type { ExperimentMetadata } from "./data-model.js";
 
 const experiments: readonly ExperimentMetadata[] = [
   parityBot,
