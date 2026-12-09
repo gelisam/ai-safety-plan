@@ -1,5 +1,5 @@
 import { Eta } from "eta";
-import { access, copyFile, mkdir, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { metadata as parityBot } from "./experiments/parity-bot.js";
 import { metadata as sandbagging } from "./experiments/sandbagging.js";
 import { metadata as parityBotPiecewiseLinear } from "./experiments/parity-bot-piecewise-linear.js";
@@ -49,6 +49,7 @@ for (const file of vendoredFiles) {
     throw new Error(`${file} is missing; run \`npm ci\` first.`);
   });
 }
+await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await writeFile("dist/index.html", html);
 await Promise.all([
