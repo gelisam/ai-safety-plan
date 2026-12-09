@@ -43,4 +43,5 @@ jobs:
         ssh ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }} "mkdir -p ${{ secrets.MASTER_DEPLOY_PATH }}"
         
         # Copy dist folder to server
-        scp -r dist/* ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.MASTER_DEPLOY_PATH }}/
+        # pr-* directories are excluded so they survive a master deploy.
+        rsync -av --delete --exclude 'pr-*' dist/ ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.MASTER_DEPLOY_PATH }}/
