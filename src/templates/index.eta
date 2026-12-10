@@ -65,14 +65,15 @@
           <text x="522" y="610">Model complexity</text>
           <text transform="translate(30 290) rotate(-90)">Safety property complexity</text>
         </g>
-<% for (const { id, title, x, y } of it.experimentIcons) { %>
-        <g class="experiment-icon" data-experiment="<%= id %>">
+<% for (const { id, title, status, icon, x, y } of it.experimentIcons) { %>
+        <g class="experiment-icon <%= status %>" data-experiment="<%= id %>" transform="translate(<%= x %> <%= y %>)">
           <title><%= title %></title>
-          <circle cx="<%= x %>" cy="<%= y %>" r="12" fill="#1D4ED8"/>
+          <rect class="icon-badge" x="-26" y="-26" width="52" height="52" rx="12"/>
+          <g class="icon-art" transform="scale(1.4)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><%~ icon %></g>
         </g>
 <% } %>
       </svg>
-          <div class="panel-bottomline"><span><span class="legend-dot"></span> Research experiment</span><span>COMPLEXITY INCREASES ↗</span></div>
+          <div class="panel-bottomline"><span><span class="legend-dot"></span> Completed <span class="legend-dot planned"></span> Planned</span><span>COMPLEXITY INCREASES ↗</span></div>
         </div>
       </section>
 

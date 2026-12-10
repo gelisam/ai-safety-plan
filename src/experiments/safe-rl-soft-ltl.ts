@@ -1,10 +1,12 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
+import { safeRlSoftLtlIcon } from "../icons.js";
 
 export const metadata = {
   id: "safe-rl-soft-ltl",
   title: "Safe RL via soft LTL",
   status: "planned",
+  icon: safeRlSoftLtlIcon,
   modelComplexity: "gridworld-agents",
   safetyPropertyComplexity: "temporal-logic",
   popup: {

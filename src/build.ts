@@ -45,6 +45,8 @@ const safetyPropertyComplexityAxis = [
 const experimentIcons = experiments.map((experiment) => ({
   id: experiment.id,
   title: experiment.title,
+  status: experiment.status,
+  icon: experiment.icon,
   ...experimentPosition(experiment),
 }));
 const eta = new Eta({ views: "src/templates" });

@@ -1,10 +1,12 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
+import { sandbaggingIcon } from "../icons.js";
 
 export const metadata = {
   id: "sandbagging",
   title: "Sandbagging",
   status: "done",
+  icon: sandbaggingIcon,
   modelComplexity: "handcrafted-mlps",
   safetyPropertyComplexity: "range-analysis",
   popup: {

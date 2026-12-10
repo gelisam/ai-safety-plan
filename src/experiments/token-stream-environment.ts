@@ -1,10 +1,12 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
+import { tokenStreamEnvironmentIcon } from "../icons.js";
 
 export const metadata = {
   id: "token-stream-environment",
   title: "Token-stream environment instead of GridWorld",
   status: "planned",
+  icon: tokenStreamEnvironmentIcon,
   modelComplexity: "language-models",
   safetyPropertyComplexity: "temporal-logic",
   popup: {

@@ -1,10 +1,12 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
+import { safeSuccessorProgramIcon } from "../icons.js";
 
 export const metadata = {
   id: "safe-successor-program",
   title: "A program that builds its safe successor",
   status: "planned",
+  icon: safeSuccessorProgramIcon,
   modelComplexity: "dynamic-programming",
   safetyPropertyComplexity: "trusted-model",
   popup: {

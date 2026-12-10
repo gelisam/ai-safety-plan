@@ -1,10 +1,12 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
+import { parityBotIcon } from "../icons.js";
 
 export const metadata = {
   id: "parity-bot",
   title: "Parity Bot",
   status: "done",
+  icon: parityBotIcon,
   modelComplexity: "trained-mlps",
   safetyPropertyComplexity: "range-analysis",
   popup: {

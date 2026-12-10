@@ -1,10 +1,12 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
+import { nondeterministicGridworldIcon } from "../icons.js";
 
 export const metadata = {
   id: "nondeterministic-gridworld",
   title: "Non-deterministic GridWorld with a temporal-logic predicate",
   status: "planned",
+  icon: nondeterministicGridworldIcon,
   modelComplexity: "dynamic-programming",
   safetyPropertyComplexity: "temporal-logic",
   popup: {
