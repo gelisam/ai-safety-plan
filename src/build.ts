@@ -35,7 +35,7 @@ const experiments: readonly ExperimentMetadata[] = [
   safeSuccessorProgram,
 ];
 const modelComplexityAxis = [
-  { x: modelComplexityX(1), lines: ["toy model"] },
+  { x: modelComplexityX(1), lines: ["MLP"] },
   { x: modelComplexityX(7), lines: ["LLM"] },
 ];
 const safetyPropertyComplexityAxis = [
