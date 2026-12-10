@@ -69,12 +69,34 @@ h1, h2, h3, p { margin-top: 0; }
 .section-heading h2 { font-size: clamp(30px, 3.2vw, 43px); letter-spacing: -.045em; line-height: 1.15; margin: 12px 0 0; }
 .section-heading > p { max-width: 360px; color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; }
 .section-number, .blue-period { color: var(--highlight); }
-.map-panel { border: 1px solid var(--border); background-color: var(--surface); background-image: linear-gradient(rgba(38, 50, 77, .26) 1px, transparent 1px), linear-gradient(90deg, rgba(38, 50, 77, .26) 1px, transparent 1px); background-size: 48px 48px; }
+.map-panel { position: relative; border: 1px solid var(--border); background-color: var(--surface); background-image: linear-gradient(rgba(38, 50, 77, .26) 1px, transparent 1px), linear-gradient(90deg, rgba(38, 50, 77, .26) 1px, transparent 1px); background-size: 48px 48px; }
 .panel-topline, .panel-bottomline { display: flex; justify-content: space-between; gap: 15px; padding: 20px 24px; color: var(--muted); font: 9px ui-monospace, monospace; letter-spacing: .1em; }
 .panel-topline { border-bottom: 1px solid var(--border); }.panel-bottomline { border-top: 1px solid var(--border); }
 .blue-square { display: inline-block; width: 7px; height: 7px; background: var(--highlight); margin-right: 8px; box-shadow: 0 0 10px var(--blue); }
 #plan-map { display: block; margin: 0 auto; color: var(--muted); }
 #plan-map .experiment-icon circle { stroke: #76a8ff; stroke-width: 2; filter: drop-shadow(0 0 8px rgba(59, 130, 246, .75)); }
+#plan-map .experiment-icon { cursor: help; }
+.experiment-popup {
+  position: absolute;
+  z-index: 10;
+  width: 280px;
+  max-width: calc(100% - 24px);
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #101727;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .42);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity .12s ease, transform .12s ease, visibility .12s;
+}
+.experiment-popup.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.experiment-popup-status { margin-bottom: 7px; color: var(--mint); font: 800 9px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.experiment-popup-status.planned { color: var(--muted); }
+.experiment-popup-title { display: block; font-size: 14px; line-height: 1.35; }
+.experiment-popup-explanation { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .experiment-grid { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .experiment-card { min-height: 190px; height: 100%; padding: 22px; display: flex; flex-direction: column; border: 1px solid var(--border); background: var(--surface); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
 .experiment-card:hover { border-color: var(--blue); box-shadow: 0 0 24px rgba(29, 78, 216, .15); transform: translateY(-2px); }
