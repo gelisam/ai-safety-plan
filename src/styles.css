@@ -83,7 +83,11 @@ h1, h2, h3, p { margin-top: 0; }
 .experiment-card { min-height: 190px; height: 100%; padding: 22px; display: flex; flex-direction: column; border: 1px solid var(--border); background: var(--surface); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
 .experiment-card:hover { border-color: var(--blue); box-shadow: 0 0 24px rgba(29, 78, 216, .15); transform: translateY(-2px); }
 .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.card-icon { display: grid; place-items: center; width: 35px; height: 35px; color: var(--highlight); background: rgba(29, 78, 216, .12); border: 1px solid rgba(59, 130, 246, .2); font-size: 21px; }
+.card-icon { display: grid; place-items: center; width: 35px; height: 35px; }
+.card-icon svg { display: block; width: 100%; height: 100%; }
+.card-icon .icon-badge { fill: var(--background); stroke: var(--highlight); stroke-width: 1.5; }
+.card-icon.planned { filter: grayscale(1); opacity: .65; }
+.card-icon.planned .icon-badge { stroke: var(--muted); }
 .experiment-status { color: var(--muted); font: 700 9px ui-monospace, monospace; letter-spacing: .09em; white-space: nowrap; }
 .experiment-status span { width: 6px; height: 6px; background: var(--muted); box-shadow: none; }
 .experiment-status.done { color: var(--mint); }.experiment-status.done span { background: var(--mint); box-shadow: 0 0 8px rgba(16, 185, 129, .5); }
