@@ -122,14 +122,16 @@ h1, h2, h3, p { margin-top: 0; }
 .experiment-popup-title { display: block; font-size: 14px; line-height: 1.35; }
 .experiment-popup-explanation { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .experiment-grid { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.experiment-card { min-height: 190px; height: 100%; padding: 22px; display: flex; flex-direction: column; border: 1px solid var(--border); background: var(--surface); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
-.experiment-card:hover { border-color: var(--blue); box-shadow: 0 0 24px rgba(29, 78, 216, .15); transform: translateY(-2px); }
+.experiment-card { min-height: 190px; height: 100%; padding: 22px; display: flex; flex-direction: column; border: 1px solid var(--border); background: var(--surface); }
+a.experiment-card { text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
+a.experiment-card:hover { border-color: var(--blue); box-shadow: 0 0 24px rgba(29, 78, 216, .15); transform: translateY(-2px); }
 .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .card-icon { display: grid; place-items: center; width: 35px; height: 35px; color: var(--highlight); background: rgba(29, 78, 216, .12); border: 1px solid rgba(59, 130, 246, .2); font-size: 21px; }
 .experiment-status { color: var(--muted); font: 700 9px ui-monospace, monospace; letter-spacing: .09em; white-space: nowrap; }
 .experiment-status span { width: 6px; height: 6px; background: var(--muted); box-shadow: none; }
 .experiment-status.done { color: var(--mint); }.experiment-status.done span { background: var(--mint); box-shadow: 0 0 8px rgba(16, 185, 129, .5); }
-.card-title { font-size: 16px; font-weight: 700; line-height: 1.4; margin: 22px 0; }
+.card-title { font-size: 16px; font-weight: 700; line-height: 1.4; margin: 22px 0 8px; }
+.card-description { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
 .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; color: var(--muted); font: 700 9px ui-monospace, monospace; letter-spacing: .08em; }
 .card-bottom span { color: var(--highlight); font-size: 15px; }
 .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); }

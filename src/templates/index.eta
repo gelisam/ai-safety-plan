@@ -113,12 +113,23 @@
           <p>Explore the individual steps, from completed experiments to ideas still on the horizon.</p>
         </div>
       <ul class="experiment-grid">
-<% for (const { id, title, status } of it.experiments) { %>
-        <li><a class="experiment-card" href="./<%= id %>/index.html">
+<% for (const { id, title, status, popup, page } of it.experiments) { %>
+        <li>
+<% if (page) { %>
+          <a class="experiment-card" href="./<%= id %>/index.html">
+<% } else { %>
+          <article class="experiment-card">
+<% } %>
           <span class="card-topline"><span class="card-icon" aria-hidden="true">⌁</span><span class="experiment-status <%= status %>"><span></span><%= status === "done" ? "COMPLETED" : "PLANNED" %></span></span>
           <span class="card-title"><%= title %></span>
+          <p class="card-description"><%= popup.explanation %></p>
+<% if (page) { %>
           <span class="card-bottom">VIEW EXPERIMENT <span aria-hidden="true">↗</span></span>
-        </a></li>
+          </a>
+<% } else { %>
+          </article>
+<% } %>
+        </li>
 <% } %>
       </ul>
       </section>

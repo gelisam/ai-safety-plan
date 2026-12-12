@@ -12,6 +12,7 @@ export const metadata = {
       "Verifying that no backdoor or context unlocks the ability to compute a specific, known function.",
     draw: drawPlaceholder,
   },
+  /*
   page: {
     explanation:
       "Verifying that no backdoor or context unlocks the ability to compute a specific, known function.",
@@ -38,4 +39,5 @@ export const metadata = {
     ],
     draw: drawPlaceholder,
   },
+  */
 } satisfies ExperimentMetadata;
