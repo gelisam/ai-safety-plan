@@ -123,32 +123,10 @@
       </ul>
       </section>
 
-      <section class="animation-section" aria-labelledby="animation-title">
-        <div><p class="eyebrow"><span class="section-number">●</span> VISUALIZATION EXPERIMENT</p><h2 id="animation-title">A little motion, a lot of logic.</h2><p>D3 draws this circle; GSAP moves it back and forth.</p></div>
-      <svg id="animation-test" viewBox="0 0 400 80" width="400" height="80" role="img" aria-label="A circle moving back and forth">
-      </svg>
-      </section>
       </div>
       <script src="./d3.min.js"></script>
       <script src="./gsap.min.js"></script>
       <script>
-        const testCircle = d3.select("#animation-test")
-          .append("circle")
-          .attr("cx", 20)
-          .attr("cy", 40)
-          .attr("r", 12)
-          .attr("fill", "#1D4ED8")
-          .node();
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          gsap.to(testCircle, {
-            attr: { cx: 380 },
-            duration: 2,
-            ease: "sine.inOut",
-            repeat: -1,
-            yoyo: true
-          });
-        }
-
         const planMap = document.querySelector("#plan-map");
         const mapPanel = document.querySelector(".map-panel");
         const popup = document.querySelector("#experiment-popup");
