@@ -2,7 +2,6 @@ import { Eta } from "eta";
 import { access, copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { metadata as parityBot } from "./experiments/parity-bot.js";
 import { metadata as sandbagging } from "./experiments/sandbagging.js";
-import { metadata as parityBotPiecewiseLinear } from "./experiments/parity-bot-piecewise-linear.js";
 import { metadata as nondeterministicGridworld } from "./experiments/nondeterministic-gridworld.js";
 import { metadata as safeRlSoftLtl } from "./experiments/safe-rl-soft-ltl.js";
 import { metadata as mlpDecompilationSleeperAgent } from "./experiments/mlp-decompilation.js";
@@ -23,7 +22,6 @@ import { siteConfig } from "./site-config.js";
 const experiments: readonly ExperimentMetadata[] = [
   parityBot,
   sandbagging,
-  parityBotPiecewiseLinear,
   nondeterministicGridworld,
   safeRlSoftLtl,
   mlpDecompilationSleeperAgent,

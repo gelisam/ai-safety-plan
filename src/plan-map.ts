@@ -16,10 +16,9 @@ const modelComplexityLevels: Record<ModelComplexity, number> = {
 
 const safetyPropertyComplexityLevels: Record<SafetyPropertyComplexity, number> = {
   "range-analysis": 1,
-  "piecewise-linear-decomposition": 2,
-  "temporal-logic": 3,
-  decompilation: 4,
-  "trusted-model": 5,
+  "temporal-logic": 2,
+  decompilation: 3,
+  "trusted-model": 4,
 };
 
 const modelComplexityFirstX = 180;

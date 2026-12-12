@@ -11,7 +11,6 @@ export type ModelComplexity =
 
 export type SafetyPropertyComplexity =
   | "range-analysis"
-  | "piecewise-linear-decomposition"
   | "temporal-logic"
   | "decompilation"
   | "trusted-model";
