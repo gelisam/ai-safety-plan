@@ -7,6 +7,7 @@ export const metadata = {
   status: "done",
   modelComplexity: "trained-mlps",
   safetyPropertyComplexity: "range-analysis",
+  prerequisites: ["sandbagging"],
   popup: {
     explanation:
       "Steering the weights towards being accepted by a verifier which checks an exponential number of inputs in linear time.",

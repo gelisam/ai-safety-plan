@@ -5,7 +5,7 @@ export const metadata = {
   id: "nondeterministic-gridworld",
   title: "Verifying a Gridworld agent",
   status: "planned",
-  modelComplexity: "dynamic-programming",
+  modelComplexity: "no-neurons",
   safetyPropertyComplexity: "temporal-logic",
   popup: {
     explanation:

@@ -5,7 +5,7 @@ import type {
 } from "./data-model.js";
 
 const modelComplexityLevels: Record<ModelComplexity, number> = {
-  "dynamic-programming": 1,
+  "no-neurons": 1,
   "handcrafted-mlps": 2,
   "trained-mlps": 3,
   "attention-and-layer-norms": 4,

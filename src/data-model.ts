@@ -1,7 +1,7 @@
 export type ExperimentStatus = "done" | "planned";
 
 export type ModelComplexity =
-  | "dynamic-programming"
+  | "no-neurons"
   | "handcrafted-mlps"
   | "trained-mlps"
   | "attention-and-layer-norms"

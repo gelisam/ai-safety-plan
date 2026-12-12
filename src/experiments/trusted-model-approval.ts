@@ -5,7 +5,7 @@ export const metadata = {
   id: "trusted-model-approval",
   title: "Turning a trusted model into a predicate",
   status: "planned",
-  modelComplexity: "gridworld-agents",
+  modelComplexity: "language-models",
   safetyPropertyComplexity: "trusted-model",
   popup: {
     explanation:

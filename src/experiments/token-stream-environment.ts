@@ -6,7 +6,7 @@ export const metadata = {
   title: "Verifying a Language model",
   status: "planned",
   modelComplexity: "language-models",
-  safetyPropertyComplexity: "temporal-logic",
+  safetyPropertyComplexity: "decompilation",
   prerequisites: ["attention-layernorm-decompilation", "safe-rl-soft-ltl"],
   popup: {
     explanation:

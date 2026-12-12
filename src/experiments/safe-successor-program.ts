@@ -5,7 +5,7 @@ export const metadata = {
   id: "safe-successor-program",
   title: "A type system for aligning successors",
   status: "planned",
-  modelComplexity: "dynamic-programming",
+  modelComplexity: "no-neurons",
   safetyPropertyComplexity: "staged-type-theory",
   popup: {
     explanation:
