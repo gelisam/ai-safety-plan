@@ -3,13 +3,13 @@ import { drawPlaceholder } from "../draw-placeholder.js";
 
 export const metadata = {
   id: "nondeterministic-gridworld",
-  title: "Non-deterministic GridWorld with a temporal-logic predicate",
+  title: "Verifying a Gridworld agent",
   status: "planned",
   modelComplexity: "dynamic-programming",
   safetyPropertyComplexity: "temporal-logic",
   popup: {
     explanation:
-      "Use dynamic programming to check a temporal-logic predicate in a non-deterministic GridWorld.",
+      "Verifying that pursuing a given utility function in a stochastic environment never breaks a given predicate in Linear Temporal Logic.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

@@ -25,9 +25,21 @@
 
       <div class="signal-bar"><span><span class="signal-icon">✳</span> RESEARCH IN PROGRESS</span><span>FROM MODEL WEIGHTS TO SAFETY PROPERTIES</span><span>01 — 03</span></div>
 
+      <section class="section approach-section" id="approach">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="section-number">01 /</span> THE APPROACH</p><h2>Built on stronger foundations<span class="blue-period">.</span></h2></div>
+          <p>This is a research plan, not an implementation plan; the path may change as experiments reveal what works.</p>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-card"><span class="approach-number">01 <span>／</span> METHOD</span><h3>Steering weights towards formally-verified models</h3><p>In the same way that models iterate on their proof until Lean accepts it, it is possible to keep training a model until the weights themselves are accepted by a verifier. We have used this technique to guarantee that a toy model satisfies a simple safety property under all inputs, not just those which were tested. We have also used a variant of this technique to prove that a toy model is not sandbagging.</p></article>
+          <article class="approach-card"><span class="approach-number">02 <span>／</span> PROPERTIES</span><h3>Stepping stones towards strong guarantees</h3><p>Our plan consists of a number of experiments, which we organize on a grid according to the complexity of the model it would verify and the complexity of the safety property which this model would be guaranteed to follow. We start at the bottom left, with the proof-of-concept prototypes we have already completed, and aim to reach the top right, the holy grail, where an LLM would be guaranteed to only build successors which are as aligned as itself. We know this sounds very ambitious, so we encourage you to read the details of each experiment, to judge whether each of those intermediate steps seems like a plausible increment based on earlier experiments. We also note that this is a research plan, not an implementation plan, so we do expect surprises along the way, and for more intermediate steps to be added once the path becomes clearer.</p></article>
+          <article class="approach-card"><span class="approach-number">03 <span>／</span> VERIFICATION</span><h3>Making the best of a global pause</h3><p>We acknowledge that with short timelines, we might only have time to complete a few of those experiments. We thus want to prioritize getting to the right-hand side of the grid, because verifying a weak property on a strong model reduces the risks a little bit, while verifying a strong property on a weak model does not reduce the risks at all. We also acknowledge that a technique for training safe models only helps if the labs actually use that technique. But the world is waking up to the risks. We want to make it viable for decision makers to require that a model can only be released if its weights have been formally verified.</p></article>
+        </div>
+      </section>
+
       <section class="section map-section" id="plan-map-section">
         <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">01 /</span> THE ROADMAP</p><h2>A map of the work<span class="blue-period">.</span></h2></div>
+          <div><p class="eyebrow"><span class="section-number">02 /</span> THE ROADMAP</p><h2>A map of the work<span class="blue-period">.</span></h2></div>
           <p>From simple models to more ambitious safety properties. Each point represents an experiment in the research program.</p>
         </div>
         <div class="map-panel">
@@ -84,7 +96,7 @@
 
       <section class="section experiments-section" id="experiments">
         <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">02 /</span> THE RESEARCH</p><h2>Experiments, not assumptions<span class="blue-period">.</span></h2></div>
+          <div><p class="eyebrow"><span class="section-number">03 /</span> THE RESEARCH</p><h2>Experiments, not assumptions<span class="blue-period">.</span></h2></div>
           <p>Explore the individual steps, from completed experiments to ideas still on the horizon.</p>
         </div>
       <ul class="experiment-grid">
@@ -96,18 +108,6 @@
         </a></li>
 <% } %>
       </ul>
-      </section>
-
-      <section class="section approach-section" id="approach">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">03 /</span> THE APPROACH</p><h2>Built on stronger foundations<span class="blue-period">.</span></h2></div>
-          <p>Placeholder content for the ideas and methods behind the research.</p>
-        </div>
-        <div class="approach-grid">
-          <article class="approach-card"><span class="approach-number">01 <span>／</span> METHOD</span><h3>Look inside the model</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></article>
-          <article class="approach-card"><span class="approach-number">02 <span>／</span> PROPERTIES</span><h3>Define what matters</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p></article>
-          <article class="approach-card"><span class="approach-number">03 <span>／</span> VERIFICATION</span><h3>Reason about every input</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse.</p></article>
-        </div>
       </section>
 
       <section class="animation-section" aria-labelledby="animation-title">

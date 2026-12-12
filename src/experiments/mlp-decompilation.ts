@@ -3,13 +3,13 @@ import { drawPlaceholder } from "../draw-placeholder.js";
 
 export const metadata = {
   id: "mlp-decompilation",
-  title: "LLM decompiles MLP weights: sleeper-agent check",
+  title: "MLP weight decompilation",
   status: "planned",
   modelComplexity: "handcrafted-mlps",
   safetyPropertyComplexity: "decompilation",
   popup: {
     explanation:
-      "Ask an LLM to turn a handcrafted MLP's weights into code, then inspect the code for sleeper-agent behavior.",
+      "Translating between the weight-space and code modalities, using a dataset of small programs and their MLP equivalent.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

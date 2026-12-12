@@ -27,10 +27,10 @@ const experiments: readonly ExperimentMetadata[] = [
   mlpDecompilationSleeperAgent,
   attentionLayernormDecompilation,
   tokenStreamEnvironment,
-  trustedModelApproval,
-  largeModelDecompilation,
-  staticallyAlignedLlm,
   safeSuccessorProgram,
+  largeModelDecompilation,
+  trustedModelApproval,
+  staticallyAlignedLlm,
 ];
 const modelComplexityAxis = [
   { x: modelComplexityX(1), lines: ["MLP"] },

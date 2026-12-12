@@ -3,13 +3,13 @@ import { drawPlaceholder } from "../draw-placeholder.js";
 
 export const metadata = {
   id: "attention-layernorm-decompilation",
-  title: "Decompilation with attention and layer norms",
+  title: "Attention weight decompilation",
   status: "planned",
   modelComplexity: "attention-and-layer-norms",
   safetyPropertyComplexity: "decompilation",
   popup: {
     explanation:
-      "Extend weight-to-code decompilation to models with attention and layer normalization.",
+      "Iterating on the decompilation of weights to code, focusing on the attention layers, as without decompilation, they make static analysis difficult.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

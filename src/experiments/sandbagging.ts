@@ -3,18 +3,18 @@ import { drawPlaceholder } from "../draw-placeholder.js";
 
 export const metadata = {
   id: "sandbagging",
-  title: "Sandbagging",
+  title: "Verifying Sandbagging",
   status: "done",
   modelComplexity: "handcrafted-mlps",
   safetyPropertyComplexity: "range-analysis",
   popup: {
     explanation:
-      "A static-analysis demonstration of sandbagging: a model behaves differently across contexts while retaining its capabilities in at least one context.",
+      "Verifying that no backdoor or context unlocks the ability to compute a specific, known function.",
     draw: drawPlaceholder,
   },
   page: {
     explanation:
-      "The project explores detecting a sleeper-agent-style model with static analysis.",
+      "Verifying that no backdoor or context unlocks the ability to compute a specific, known function.",
     boundedClaim:
       "The experiment is marked complete in the research plan. Details of the verified property will be added with the experiment page.",
     links: [
