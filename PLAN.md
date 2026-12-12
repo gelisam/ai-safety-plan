@@ -47,7 +47,7 @@ Small commits, one line each:
 7. [x] Render the plan map axes
 8. [x] Place experiment icons by metadata
 10. [x] Add hover popups
-11. [ ] Pin popups on click
+11. [x] Pin popups on click
 12. [ ] Add Tab, Shift-Tab and Enter navigation
 13. [ ] Support tap on touch devices
 14. [ ] Pre-render the no-JavaScript text list

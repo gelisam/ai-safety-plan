@@ -73,6 +73,7 @@
 <% } %>
       </svg>
       <div id="experiment-popup" class="experiment-popup" role="tooltip" aria-hidden="true">
+        <button class="experiment-popup-close" type="button" aria-label="Close experiment popup">×</button>
         <div class="experiment-popup-status"></div>
         <strong class="experiment-popup-title"></strong>
         <p class="experiment-popup-explanation"></p>
@@ -141,6 +142,8 @@
         const popupStatus = popup.querySelector(".experiment-popup-status");
         const popupTitle = popup.querySelector(".experiment-popup-title");
         const popupExplanation = popup.querySelector(".experiment-popup-explanation");
+        const popupClose = popup.querySelector(".experiment-popup-close");
+        let pinnedIcon = null;
 
         const positionPopup = (icon) => {
           const iconBounds = icon.querySelector("circle").getBoundingClientRect();
@@ -159,22 +162,46 @@
           popup.style.left = `${left}px`;
           popup.style.top = `${top}px`;
         };
+        const showPopup = (icon) => {
+          const status = icon.dataset.status;
+          popupStatus.textContent = status === "done" ? "Completed" : "Not started";
+          popupStatus.className = `experiment-popup-status ${status}`;
+          popupTitle.textContent = icon.dataset.title;
+          popupExplanation.textContent = icon.dataset.explanation;
+          popup.classList.add("visible");
+          popup.setAttribute("aria-hidden", "false");
+          positionPopup(icon);
+        };
+        const hidePopup = () => {
+          popup.classList.remove("visible");
+          popup.setAttribute("aria-hidden", "true");
+        };
+        const closePopup = () => {
+          pinnedIcon = null;
+          popup.classList.remove("pinned");
+          hidePopup();
+        };
 
         d3.select(planMap)
           .selectAll(".experiment-icon")
           .on("mouseenter", function () {
-            const icon = this;
-            const status = icon.dataset.status;
-            popupStatus.textContent = status === "done" ? "Completed" : "Not started";
-            popupStatus.className = `experiment-popup-status ${status}`;
-            popupTitle.textContent = icon.dataset.title;
-            popupExplanation.textContent = icon.dataset.explanation;
-            popup.classList.add("visible");
-            popup.setAttribute("aria-hidden", "false");
-            positionPopup(icon);
+            if (!pinnedIcon) showPopup(this);
           })
           .on("mouseleave", function () {
-            popup.classList.remove("visible");
-            popup.setAttribute("aria-hidden", "true");
+            if (!pinnedIcon) hidePopup();
+          })
+          .on("click", function (event) {
+            event.preventDefault();
+            if (pinnedIcon === this) {
+              closePopup();
+              return;
+            }
+            pinnedIcon = this;
+            popup.classList.add("pinned");
+            showPopup(this);
           });
+        popupClose.addEventListener("click", closePopup);
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && popup.classList.contains("visible")) closePopup();
+        });
       </script>
