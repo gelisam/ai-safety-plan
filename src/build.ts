@@ -33,12 +33,12 @@ const experiments: readonly ExperimentMetadata[] = [
   staticallyAlignedLlm,
 ];
 const modelComplexityAxis = [
-  { x: modelComplexityX(1), lines: ["MLP"] },
+  { x: modelComplexityX(2), lines: ["MLP"] },
   { x: modelComplexityX(7), lines: ["LLM"] },
 ];
 const safetyPropertyComplexityAxis = [
   { y: safetyPropertyComplexityY(1), lines: ["output is always", "within safe range"] },
-  { y: safetyPropertyComplexityY(5), lines: ["successor models", "remain aligned"] },
+  { y: safetyPropertyComplexityY(4.5), lines: ["successor models", "remain aligned"] },
 ];
 const experimentIcons = experiments.map((experiment) => ({
   id: experiment.id,
