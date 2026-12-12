@@ -13,6 +13,7 @@ export const metadata = {
       "Steering the weights towards being accepted by a verifier which checks an exponential number of inputs in linear time.",
     draw: drawPlaceholder,
   },
+  /*
   page: {
     explanation:
       "Steering the weights towards being accepted by a verifier which checks an exponential number of inputs in linear time.",
@@ -27,4 +28,5 @@ export const metadata = {
     ],
     draw: drawPlaceholder,
   },
+  */
 } satisfies ExperimentMetadata;

@@ -81,17 +81,23 @@ const html = eta.render("index", {
   modelComplexityAxis,
   safetyPropertyComplexityAxis,
 });
-const experimentPages = experiments.map((experiment) => ({
-  id: experiment.id,
-  html: eta.render("experiment", {
-    siteName: siteConfig.name,
-    title: experiment.title,
-    status: experiment.status,
-    explanation: experiment.page?.explanation ?? experiment.popup.explanation,
-    boundedClaim: experiment.page?.boundedClaim,
-    links: experiment.page?.links ?? [],
-  }),
-}));
+const experimentPages = experiments.flatMap((experiment) =>
+  experiment.page
+    ? [
+        {
+          id: experiment.id,
+          html: eta.render("experiment", {
+            siteName: siteConfig.name,
+            title: experiment.title,
+            status: experiment.status,
+            explanation: experiment.page.explanation,
+            boundedClaim: experiment.page.boundedClaim,
+            links: experiment.page.links ?? [],
+          }),
+        },
+      ]
+    : [],
+);
 const vendoredFiles = [
   "node_modules/d3/dist/d3.min.js",
   "node_modules/gsap/dist/gsap.min.js",

@@ -13,6 +13,7 @@ export const metadata = {
       "Steering the weights towards an agent which optimizes a utility function under the constraint of a Linear Temporal Logic predicate.",
     draw: drawPlaceholder,
   },
+  /*
   page: {
     explanation:
       "Steering the weights towards an agent which optimizes a utility function under the constraint of a Linear Temporal Logic predicate.",
@@ -26,4 +27,5 @@ export const metadata = {
     ],
     draw: drawPlaceholder,
   },
+  */
 } satisfies ExperimentMetadata;
