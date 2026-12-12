@@ -13,6 +13,7 @@ export type SafetyPropertyComplexity =
   | "range-analysis"
   | "temporal-logic"
   | "decompilation"
+  | "staged-type-theory"
   | "trusted-model";
 
 export interface ExperimentLink {

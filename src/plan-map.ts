@@ -18,7 +18,8 @@ const safetyPropertyComplexityLevels: Record<SafetyPropertyComplexity, number> =
   "range-analysis": 1,
   "temporal-logic": 2,
   decompilation: 3,
-  "trusted-model": 4,
+  "staged-type-theory": 4,
+  "trusted-model": 5,
 };
 
 const modelComplexityFirstX = 180;
