@@ -32,6 +32,30 @@ const experiments: readonly ExperimentMetadata[] = [
   trustedModelApproval,
   staticallyAlignedLlm,
 ];
+const experimentsById = new Map(experiments.map((experiment) => [experiment.id, experiment]));
+const prerequisiteArrows = experiments.flatMap((experiment) =>
+  (experiment.prerequisites ?? []).map((prerequisiteId) => {
+    const prerequisite = experimentsById.get(prerequisiteId);
+    if (!prerequisite) {
+      throw new Error(
+        `Experiment "${experiment.id}" references unknown prerequisite "${prerequisiteId}".`,
+      );
+    }
+
+    const start = experimentPosition(prerequisite);
+    const end = experimentPosition(experiment);
+    const distance = Math.hypot(end.x - start.x, end.y - start.y);
+    const inset = 15;
+    const dx = ((end.x - start.x) / distance) * inset;
+    const dy = ((end.y - start.y) / distance) * inset;
+    return {
+      x1: start.x + dx,
+      y1: start.y + dy,
+      x2: end.x - dx,
+      y2: end.y - dy,
+    };
+  }),
+);
 const modelComplexityAxis = [
   { x: modelComplexityX(2), lines: ["MLP"] },
   { x: modelComplexityX(7), lines: ["LLM"] },
@@ -50,6 +74,7 @@ const experimentIcons = experiments.map((experiment) => ({
 const eta = new Eta({ views: "src/templates" });
 const html = eta.render("index", {
   experimentIcons,
+  prerequisiteArrows,
   experiments,
   siteName: siteConfig.name,
   modelComplexityAxis,

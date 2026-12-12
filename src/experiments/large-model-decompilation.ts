@@ -7,6 +7,7 @@ export const metadata = {
   status: "planned",
   modelComplexity: "large-models",
   safetyPropertyComplexity: "staged-type-theory",
+  prerequisites: ["safe-successor-program", "token-stream-environment"],
   popup: {
     explanation:
       "Combining the ability to turn language models into code, and a type system which guarantees that well-typed programs generate well-typed program, to verify that well-behaved language models produce well-behaved language models.",

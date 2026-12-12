@@ -39,6 +39,7 @@ export interface ExperimentMetadata {
   status: ExperimentStatus;
   modelComplexity: ModelComplexity;
   safetyPropertyComplexity: SafetyPropertyComplexity;
+  prerequisites?: readonly string[];
   popup: ExperimentPopup;
   page?: ExperimentPage;
 }

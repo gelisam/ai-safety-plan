@@ -7,6 +7,7 @@ export const metadata = {
   status: "planned",
   modelComplexity: "language-models",
   safetyPropertyComplexity: "temporal-logic",
+  prerequisites: ["attention-layernorm-decompilation", "safe-rl-soft-ltl"],
   popup: {
     explanation:
       "Combining the ability to turn attention layers into code, and the ability to verify agents which perform a sequence of actions, to verify language models who output a sequence of tokens.",
