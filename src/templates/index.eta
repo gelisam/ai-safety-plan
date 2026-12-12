@@ -65,13 +65,18 @@
           <text x="522" y="610">Model complexity</text>
           <text transform="translate(30 290) rotate(-90)">Safety property complexity</text>
         </g>
-<% for (const { id, title, x, y } of it.experimentIcons) { %>
-        <g class="experiment-icon" data-experiment="<%= id %>">
+<% for (const { id, title, status, explanation, x, y } of it.experimentIcons) { %>
+        <g class="experiment-icon" data-experiment="<%= id %>" data-status="<%= status %>" data-title="<%= title %>" data-explanation="<%= explanation %>" aria-label="<%= title %>: <%= explanation %>">
           <title><%= title %></title>
           <circle cx="<%= x %>" cy="<%= y %>" r="12" fill="#1D4ED8"/>
         </g>
 <% } %>
       </svg>
+      <div id="experiment-popup" class="experiment-popup" role="tooltip" aria-hidden="true">
+        <div class="experiment-popup-status"></div>
+        <strong class="experiment-popup-title"></strong>
+        <p class="experiment-popup-explanation"></p>
+      </div>
           <div class="panel-bottomline"><span><span class="legend-dot"></span> Research experiment</span><span>COMPLEXITY INCREASES ↗</span></div>
         </div>
       </section>
@@ -129,4 +134,47 @@
             yoyo: true
           });
         }
+
+        const planMap = document.querySelector("#plan-map");
+        const mapPanel = document.querySelector(".map-panel");
+        const popup = document.querySelector("#experiment-popup");
+        const popupStatus = popup.querySelector(".experiment-popup-status");
+        const popupTitle = popup.querySelector(".experiment-popup-title");
+        const popupExplanation = popup.querySelector(".experiment-popup-explanation");
+
+        const positionPopup = (icon) => {
+          const iconBounds = icon.querySelector("circle").getBoundingClientRect();
+          const panelBounds = mapPanel.getBoundingClientRect();
+          const popupBounds = popup.getBoundingClientRect();
+          const iconCenterX = iconBounds.left + iconBounds.width / 2 - panelBounds.left;
+          const iconBottomY = iconBounds.bottom - panelBounds.top;
+          const left = Math.max(12, Math.min(
+            iconCenterX - popupBounds.width / 2,
+            panelBounds.width - popupBounds.width - 12
+          ));
+          const preferredTop = iconBottomY + 14;
+          const top = preferredTop + popupBounds.height <= panelBounds.height - 12
+            ? preferredTop
+            : Math.max(12, iconBounds.top - panelBounds.top - popupBounds.height - 14);
+          popup.style.left = `${left}px`;
+          popup.style.top = `${top}px`;
+        };
+
+        d3.select(planMap)
+          .selectAll(".experiment-icon")
+          .on("mouseenter", function () {
+            const icon = this;
+            const status = icon.dataset.status;
+            popupStatus.textContent = status === "done" ? "Completed" : "Not started";
+            popupStatus.className = `experiment-popup-status ${status}`;
+            popupTitle.textContent = icon.dataset.title;
+            popupExplanation.textContent = icon.dataset.explanation;
+            popup.classList.add("visible");
+            popup.setAttribute("aria-hidden", "false");
+            positionPopup(icon);
+          })
+          .on("mouseleave", function () {
+            popup.classList.remove("visible");
+            popup.setAttribute("aria-hidden", "true");
+          });
       </script>
