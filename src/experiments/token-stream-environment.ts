@@ -3,13 +3,13 @@ import { drawPlaceholder } from "../draw-placeholder.js";
 
 export const metadata = {
   id: "token-stream-environment",
-  title: "Token-stream environment instead of GridWorld",
+  title: "Verifying a Language model",
   status: "planned",
   modelComplexity: "language-models",
   safetyPropertyComplexity: "temporal-logic",
   popup: {
     explanation:
-      "Replace the GridWorld with a token-stream environment to study temporal-logic properties of language models.",
+      "Combining the ability to turn attention layers into code, and the ability to verify agents which perform a sequence of actions, to verify language models who output a sequence of tokens.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

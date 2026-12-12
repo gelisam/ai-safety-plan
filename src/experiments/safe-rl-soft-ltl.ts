@@ -3,18 +3,18 @@ import { drawPlaceholder } from "../draw-placeholder.js";
 
 export const metadata = {
   id: "safe-rl-soft-ltl",
-  title: "Safe RL via soft LTL",
+  title: "Verifying Reinforcement Learning",
   status: "planned",
   modelComplexity: "gridworld-agents",
   safetyPropertyComplexity: "temporal-logic",
   popup: {
     explanation:
-      "Explore safe reinforcement learning with a differentiable verifier based on soft linear temporal logic.",
+      "Steering the weights towards an agent which optimizes a utility function under the constraint of a Linear Temporal Logic predicate.",
     draw: drawPlaceholder,
   },
   page: {
     explanation:
-      "A proposed approach to safe reinforcement learning using a differentiable temporal-logic verifier.",
+      "Steering the weights towards an agent which optimizes a utility function under the constraint of a Linear Temporal Logic predicate.",
     boundedClaim:
       "This was a proposal, not a completed experiment. No verification result is claimed.",
     links: [

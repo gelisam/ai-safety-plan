@@ -3,13 +3,13 @@ import { drawPlaceholder } from "../draw-placeholder.js";
 
 export const metadata = {
   id: "large-model-decompilation",
-  title: "Decompilation at scale",
+  title: "Aligning successor LLMs using type theory",
   status: "planned",
   modelComplexity: "large-models",
   safetyPropertyComplexity: "decompilation",
   popup: {
     explanation:
-      "Investigate whether decompilation is the only technique in this research program that might scale to large models.",
+      "Combining the ability to turn language models into code, and a type system which guarantees that well-typed programs generate well-typed program, to verify that well-behaved language models produce well-behaved language models.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;
