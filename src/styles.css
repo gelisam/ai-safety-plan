@@ -74,9 +74,11 @@ h1, h2, h3, p { margin-top: 0; }
 .panel-topline { border-bottom: 1px solid var(--border); }.panel-bottomline { border-top: 1px solid var(--border); }
 .blue-square { display: inline-block; width: 7px; height: 7px; background: var(--highlight); margin-right: 8px; box-shadow: 0 0 10px var(--blue); }
 #plan-map { display: block; margin: 0 auto; color: var(--muted); }
-#plan-map .experiment-icon circle { stroke: #76a8ff; stroke-width: 2; filter: drop-shadow(0 0 8px rgba(59, 130, 246, .75)); }
+#plan-map .experiment-icon circle { fill: #1d4ed8; stroke: #76a8ff; stroke-width: 2; filter: drop-shadow(0 0 8px rgba(59, 130, 246, .75)); }
+#plan-map .experiment-icon.planned circle { fill: #334155; stroke: #64748b; filter: none; }
 #plan-map .experiment-icon { cursor: help; }
 #plan-map .prerequisite-arrows path { fill: none; stroke: var(--muted); stroke-width: 2; opacity: .9; }
+#plan-map .prerequisite-arrows path.planned-source { stroke: #475569; }
 .prerequisite-arrow-legend { color: var(--muted); font-size: 14px; margin-right: 6px; }
 .experiment-popup {
   position: absolute;
