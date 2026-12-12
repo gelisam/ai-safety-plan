@@ -53,6 +53,7 @@ const prerequisiteArrows = experiments.flatMap((experiment) =>
       y1: start.y + dy,
       x2: end.x - dx,
       y2: end.y - dy,
+      sourceStatus: prerequisite.status,
     };
   }),
 );
