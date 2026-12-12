@@ -45,8 +45,13 @@
         <div class="map-panel">
           <div class="panel-topline"><span><span class="blue-square"></span> RESEARCH LANDSCAPE</span><span>MODEL COMPLEXITY × SAFETY PROPERTY</span></div>
       <svg id="plan-map" width="960" height="640" viewBox="0 0 960 640" style="max-width: 100%; height: auto" role="img" aria-labelledby="plan-map-title plan-map-description">
-        <title id="plan-map-title">Plan map axes</title>
-        <desc id="plan-map-description">Model complexity increases from toy model to LLM. Safety property complexity increases from output is always within safe range to successor models remain aligned.</desc>
+        <title id="plan-map-title">Experiment plan map with prerequisite arrows</title>
+        <desc id="plan-map-description">Model complexity increases from toy model to LLM. Safety property complexity increases from output is always within safe range to successor models remain aligned. Arrows point from prerequisite experiments to experiments that depend on them.</desc>
+        <defs>
+          <marker id="prerequisite-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+          </marker>
+        </defs>
         <g fill="none" stroke="currentColor" stroke-width="2">
           <path d="M 145 80 V 500 H 900"/>
           <path d="M 139 88 L 145 80 L 151 88 M 892 494 L 900 500 L 892 506"/>
@@ -55,6 +60,11 @@
 <% } %>
 <% for (const { y } of it.safetyPropertyComplexityAxis) { %>
           <path d="M 137 <%= y %> h 8"/>
+<% } %>
+        </g>
+        <g class="prerequisite-arrows" aria-label="Prerequisite relationships">
+<% for (const { x1, y1, x2, y2 } of it.prerequisiteArrows) { %>
+          <path d="M <%= x1 %> <%= y1 %> L <%= x2 %> <%= y2 %>" marker-end="url(#prerequisite-arrowhead)"/>
 <% } %>
         </g>
         <g fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle">
@@ -90,7 +100,7 @@
         <strong class="experiment-popup-title"></strong>
         <p class="experiment-popup-explanation"></p>
       </div>
-          <div class="panel-bottomline"><span><span class="legend-dot"></span> Research experiment</span><span>COMPLEXITY INCREASES ↗</span></div>
+          <div class="panel-bottomline"><span><span class="legend-dot"></span> Research experiment</span><span><span class="prerequisite-arrow-legend">→</span> Prerequisite direction</span><span>COMPLEXITY INCREASES ↗</span></div>
         </div>
       </section>
 

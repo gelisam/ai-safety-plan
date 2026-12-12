@@ -76,6 +76,8 @@ h1, h2, h3, p { margin-top: 0; }
 #plan-map { display: block; margin: 0 auto; color: var(--muted); }
 #plan-map .experiment-icon circle { stroke: #76a8ff; stroke-width: 2; filter: drop-shadow(0 0 8px rgba(59, 130, 246, .75)); }
 #plan-map .experiment-icon { cursor: help; }
+#plan-map .prerequisite-arrows path { fill: none; stroke: var(--orange); stroke-width: 2; opacity: .9; }
+.prerequisite-arrow-legend { color: var(--orange); font-size: 14px; margin-right: 6px; }
 .experiment-popup {
   position: absolute;
   z-index: 10;

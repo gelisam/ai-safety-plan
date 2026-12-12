@@ -7,6 +7,7 @@ export const metadata = {
   status: "planned",
   modelComplexity: "gridworld-agents",
   safetyPropertyComplexity: "temporal-logic",
+  prerequisites: ["nondeterministic-gridworld"],
   popup: {
     explanation:
       "Steering the weights towards an agent which optimizes a utility function under the constraint of a Linear Temporal Logic predicate.",
