@@ -1,10 +1,23 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
-import { blue, mint } from "../icons.js";
+// Clawd, Claude's avatar, keeps its own orange.
+const clawd = "#d97757";
+const eyes = "#0b0f17";
 
 const icon = `
-<circle cx="0" cy="0" r="11" stroke="${blue}"/>
-<path d="M -5.5 0.5 L -1.5 4.5 L 6 -4" stroke="${mint}" stroke-width="2.5"/>`;
+<g fill="${clawd}" stroke="none">
+<rect x="-9" y="-8" width="18" height="13"/>
+<rect x="-12" y="-3" width="3" height="4"/>
+<rect x="9" y="-3" width="3" height="4"/>
+<rect x="-7" y="5" width="2" height="3"/>
+<rect x="-3" y="5" width="2" height="3"/>
+<rect x="1" y="5" width="2" height="3"/>
+<rect x="5" y="5" width="2" height="3"/>
+</g>
+<g fill="${eyes}" stroke="none">
+<rect x="-5" y="-6" width="2" height="5"/>
+<rect x="3" y="-6" width="2" height="5"/>
+</g>`;
 
 export const metadata = {
   id: "trusted-model-approval",

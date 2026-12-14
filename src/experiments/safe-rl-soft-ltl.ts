@@ -1,10 +1,8 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
-import { blue, orange } from "../icons.js";
+import { grid, withForall } from "../icons.js";
 
-const icon = `
-<path d="M 0 -12 L 10 -8 V 1 C 10 7 5 11 0 13 C -5 11 -10 7 -10 1 V -8 Z" stroke="${blue}"/>
-<path d="M 0 -5 A 5 5 0 1 0 5 0 M 2.8 1.8 L 5 -0.5 L 7.2 1.8" stroke="${orange}"/>`;
+const icon = withForall(grid, 0.85);
 
 export const metadata = {
   id: "safe-rl-soft-ltl",

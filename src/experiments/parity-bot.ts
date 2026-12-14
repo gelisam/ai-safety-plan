@@ -1,14 +1,8 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
-import { blue, dot, mint, orange } from "../icons.js";
+import { mlp, withForall } from "../icons.js";
 
-const icon = `
-<rect x="-10" y="-6" width="20" height="17" rx="4" stroke="${blue}"/>
-<path d="M 0 -6 V -11 M -10 2 H -13 M 10 2 H 13" stroke="${blue}"/>
-${dot(0, -12, 2, mint)}
-${dot(-4, 2, 2, orange)}
-${dot(4, 2, 2, orange)}
-<path d="M -4 7 H 4" stroke="${mint}"/>`;
+const icon = withForall(mlp, 0.9);
 
 export const metadata = {
   id: "parity-bot",

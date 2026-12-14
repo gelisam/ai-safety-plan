@@ -1,11 +1,8 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
-import { blue, mint, orange } from "../icons.js";
+import { successorBots } from "../icons.js";
 
-const icon = `
-<rect x="-12" y="-12" width="24" height="24" rx="3" stroke="${blue}"/>
-<rect x="-7" y="-7" width="14" height="14" rx="2" stroke="${orange}"/>
-<rect x="-2.5" y="-2.5" width="5" height="5" rx="1" fill="${mint}" stroke="none"/>`;
+const icon = successorBots;
 
 export const metadata = {
   id: "safe-successor-program",

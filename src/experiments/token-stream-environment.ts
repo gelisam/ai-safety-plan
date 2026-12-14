@@ -1,12 +1,8 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
-import { blue, mint, orange } from "../icons.js";
+import { eye, withForall } from "../icons.js";
 
-const icon = `
-<rect x="-13" y="-8" width="7" height="8" rx="1.5" stroke="${blue}"/>
-<rect x="-3.5" y="-8" width="7" height="8" rx="1.5" stroke="${blue}"/>
-<rect x="6" y="-8" width="7" height="8" rx="1.5" stroke="${orange}"/>
-<path d="M -12 9 H 11 M 7 5.5 L 11 9 L 7 12.5" stroke="${mint}"/>`;
+const icon = withForall(eye, 0.75);
 
 export const metadata = {
   id: "token-stream-environment",

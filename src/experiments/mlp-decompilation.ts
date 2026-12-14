@@ -1,13 +1,8 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
-import { blue, codeBrackets, dot, mint, orange } from "../icons.js";
+import { mlp, withCodeBrackets } from "../icons.js";
 
-const icon = `
-${codeBrackets(blue)}
-<path d="M -3 -4 L 3 0 L -3 4" stroke="${orange}" stroke-width="1.5"/>
-${dot(-3, -4, 2, mint)}
-${dot(-3, 4, 2, mint)}
-${dot(3, 0, 2, mint)}`;
+const icon = withCodeBrackets(mlp);
 
 export const metadata = {
   id: "mlp-decompilation",
