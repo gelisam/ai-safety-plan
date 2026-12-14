@@ -45,9 +45,12 @@ const prerequisiteArrows = experiments.flatMap((experiment) =>
     const start = experimentPosition(prerequisite);
     const end = experimentPosition(experiment);
     const distance = Math.hypot(end.x - start.x, end.y - start.y);
-    const inset = 15;
-    const dx = ((end.x - start.x) / distance) * inset;
-    const dy = ((end.y - start.y) / distance) * inset;
+    const ux = (end.x - start.x) / distance;
+    const uy = (end.y - start.y) / distance;
+    // Distance from an icon's centre to its square badge edge along the arrow direction, plus a small gap.
+    const inset = 28 / Math.max(Math.abs(ux), Math.abs(uy));
+    const dx = ux * inset;
+    const dy = uy * inset;
     return {
       x1: start.x + dx,
       y1: start.y + dy,
