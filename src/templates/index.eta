@@ -90,10 +90,11 @@
           <text x="522" y="610">Model complexity</text>
           <text transform="translate(30 290) rotate(-90)">Safety property complexity</text>
         </g>
-<% for (const { id, title, status, explanation, x, y } of it.experimentIcons) { %>
-        <g class="experiment-icon <%= status %>" data-experiment="<%= id %>" data-status="<%= status %>" data-title="<%= title %>" data-explanation="<%= explanation %>" aria-label="<%= title %>: <%= explanation %>">
+<% for (const { id, title, status, icon, explanation, x, y } of it.experimentIcons) { %>
+        <g class="experiment-icon <%= status %>" data-experiment="<%= id %>" data-status="<%= status %>" data-title="<%= title %>" data-explanation="<%= explanation %>" aria-label="<%= title %>: <%= explanation %>" transform="translate(<%= x %> <%= y %>)">
           <title><%= title %></title>
-          <circle cx="<%= x %>" cy="<%= y %>" r="12"/>
+          <rect class="icon-badge" x="-26" y="-26" width="52" height="52" rx="12"/>
+          <g class="icon-art" transform="scale(1.4)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><%~ icon %></g>
         </g>
 <% } %>
       </svg>
@@ -103,7 +104,7 @@
         <strong class="experiment-popup-title"></strong>
         <p class="experiment-popup-explanation"></p>
       </div>
-          <div class="panel-bottomline"><span><span class="legend-dot"></span> Research experiment</span><span><span class="prerequisite-arrow-legend">→</span> Prerequisite direction</span><span>COMPLEXITY INCREASES ↗</span></div>
+          <div class="panel-bottomline"><span><span class="legend-dot"></span> Completed <span class="legend-dot planned"></span> Planned</span><span><span class="prerequisite-arrow-legend">→</span> Prerequisite direction</span><span>COMPLEXITY INCREASES ↗</span></div>
         </div>
       </section>
 
@@ -113,14 +114,14 @@
           <p>Explore the individual steps, from completed experiments to ideas still on the horizon.</p>
         </div>
       <ul class="experiment-grid">
-<% for (const { id, title, status, popup, page } of it.experiments) { %>
+<% for (const { id, title, status, icon, popup, page } of it.experiments) { %>
         <li>
 <% if (page) { %>
           <a class="experiment-card" href="./<%= id %>/index.html">
 <% } else { %>
           <article class="experiment-card">
 <% } %>
-          <span class="card-topline"><span class="card-icon" aria-hidden="true">⌁</span><span class="experiment-status <%= status %>"><span></span><%= status === "done" ? "COMPLETED" : "PLANNED" %></span></span>
+          <span class="card-topline"><span class="card-icon <%= status %>" aria-hidden="true"><svg viewBox="-27 -27 54 54" width="35" height="35" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect class="icon-badge" x="-26" y="-26" width="52" height="52" rx="12"/><g class="icon-art" transform="scale(1.4)"><%~ icon %></g></svg></span><span class="experiment-status <%= status %>"><span></span><%= status === "done" ? "COMPLETED" : "PLANNED" %></span></span>
           <span class="card-title"><%= title %></span>
           <p class="card-description"><%= popup.explanation %></p>
 <% if (page) { %>
@@ -148,7 +149,7 @@
         let pinnedIcon = null;
 
         const positionPopup = (icon) => {
-          const iconBounds = icon.querySelector("circle").getBoundingClientRect();
+          const iconBounds = icon.querySelector(".icon-badge").getBoundingClientRect();
           const panelBounds = mapPanel.getBoundingClientRect();
           const popupBounds = popup.getBoundingClientRect();
           const iconCenterX = iconBounds.left + iconBounds.width / 2 - panelBounds.left;

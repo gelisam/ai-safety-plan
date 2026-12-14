@@ -1,10 +1,17 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
+import { blue, mint, orange } from "../icons.js";
+
+const icon = `
+<path d="M -5 -11 H 5 L 3 -6 C 12 -2 13 10 6 12 H -6 C -13 10 -12 -2 -3 -6 Z" stroke="${blue}"/>
+<path d="M -3.5 -6 H 3.5" stroke="${orange}"/>
+<path d="M -5 4 H 5 M -5 1.5 V 6.5 M 5 1.5 V 6.5" stroke="${mint}"/>`;
 
 export const metadata = {
   id: "sandbagging",
   title: "Verifying Sandbagging",
   status: "done",
+  icon,
   modelComplexity: "handcrafted-mlps",
   safetyPropertyComplexity: "range-analysis",
   popup: {

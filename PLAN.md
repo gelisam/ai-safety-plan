@@ -46,6 +46,7 @@ Small commits, one line each:
 6. [x] Add site config with the placeholder name
 7. [x] Render the plan map axes
 8. [x] Place experiment icons by metadata
+9. [x] Style completed and planned icons
 10. [x] Add hover popups
 11. [x] Pin popups on click
 12. [ ] Add Tab, Shift-Tab and Enter navigation

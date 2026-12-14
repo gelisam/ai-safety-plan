@@ -69,6 +69,7 @@ const experimentIcons = experiments.map((experiment) => ({
   id: experiment.id,
   title: experiment.title,
   status: experiment.status,
+  icon: experiment.icon,
   explanation: experiment.popup.explanation,
   ...experimentPosition(experiment),
 }));
