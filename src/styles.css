@@ -79,7 +79,7 @@ h1, h2, h3, p { margin-top: 0; }
 #plan-map .experiment-icon.planned { filter: grayscale(1); opacity: .65; }
 #plan-map .experiment-icon.planned .icon-badge { stroke: var(--muted); }
 .legend-dot.planned { background: var(--muted); box-shadow: none; margin-left: 18px; opacity: .6; }
-#plan-map .experiment-icon { cursor: help; }
+#plan-map .experiment-icon { cursor: pointer; }
 #plan-map .prerequisite-arrows path { fill: none; stroke: var(--muted); stroke-width: 2; opacity: .9; }
 #plan-map .prerequisite-arrows path.planned-source { stroke: #475569; }
 .prerequisite-arrow-legend { color: var(--muted); font-size: 14px; margin-right: 6px; }
