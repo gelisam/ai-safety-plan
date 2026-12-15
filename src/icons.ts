@@ -11,12 +11,14 @@ export const place = (art: string, x: number, y: number, scale: number): string 
   `<g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`;
 
 export const withCodeBrackets = (art: string, scale = 0.8): string => `
-<path d="M -10 -5 L -13.5 0 L -10 5 M 10 -5 L 13.5 0 L 10 5" stroke="${dark}"/>
+<path d="M -12 -5 L -15.5 0 L -12 5 M 12 -5 L 15.5 0 L 12 5" stroke="${dark}"/>
 ${place(art, 0, 0, scale)}`;
 
 // Pairs a leading ∀ with a second symbol that is about 20 units wide before scaling.
 export const withForall = (art: string, scale: number): string => `
-<path d="M -13 -4 L -10 4 L -7 -4 M -12 -1.3 H -8" stroke="${light}" stroke-width="2"/>
+<g transform="translate(-1.5 0)">
+<path d="M -13 -4 L -10 4 L -7 -4 M -12 -1.3 H -8" stroke="${light}" stroke-width="1"/>
+</g>
 ${place(art, 3.5, 0, scale)}`;
 
 const mlpEdges = [-9, 0, 9]
@@ -63,6 +65,6 @@ ${dot(4, 2, 2, light)}`
 
 // A tiny bot, too small for a face, next to a big one.
 export const successorBots = `
-${place(bot(false), -8, 3.85, 0.35).replace("<g ", '<g stroke-width="4" ')}
-${place(bot(true), 3.5, 0, 0.75)}`;
+${place(bot(false), -9, 3.85, 0.35).replace("<g ", '<g stroke-width="4" ')}
+${place(bot(true), 4.5, 0, 0.75)}`;
 
