@@ -52,19 +52,17 @@ ${dot(-1.2, -1.2, 0.9, light)}`,
   1,
 )}`;
 
-export const bot = (face: boolean): string => `
+export const bot = (thickness: number, antennaHeight: number): string => `
+<g stroke-width="${thickness}">
 <rect x="-10" y="-6" width="20" height="17" rx="4" stroke="${dark}"/>
-<path d="M 0 -6 V -11" stroke="${dark}"/>
-${dot(0, -12, 2, light)}${
-  face
-    ? `
+<path d="M 0 -6 V -${antennaHeight-1}" stroke="${dark}"/>
+${dot(0, -antennaHeight, thickness, light)}
 ${dot(-4, 2, 2, light)}
-${dot(4, 2, 2, light)}`
-    : ""
-}`;
+${dot(4, 2, 2, light)}
+</g>`;
 
 // A tiny bot, too small for a face, next to a big one.
 export const successorBots = `
-${place(bot(false), -9, 3.85, 0.35).replace("<g ", '<g stroke-width="4" ')}
-${place(bot(true), 4.5, 0, 0.75)}`;
+${place(bot(3, 14), -9, 3.85, 0.35)}
+${place(bot(2, 12), 4.5, 0, 0.75)}`;
 
