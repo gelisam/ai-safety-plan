@@ -1,11 +1,9 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
-// Clawd, Claude's avatar, keeps its own orange.
-const clawd = "#d97757";
-const eyes = "#0b0f17";
+import { dark, ink } from "../icons.js";
 
 const icon = `
-<g fill="${clawd}" stroke="none">
+<g fill="${dark}" stroke="none">
 <rect x="-9" y="-8" width="18" height="13"/>
 <rect x="-12" y="-3" width="3" height="4"/>
 <rect x="9" y="-3" width="3" height="4"/>
@@ -14,7 +12,7 @@ const icon = `
 <rect x="1" y="5" width="2" height="3"/>
 <rect x="5" y="5" width="2" height="3"/>
 </g>
-<g fill="${eyes}" stroke="none">
+<g fill="${ink}" stroke="none">
 <rect x="-5" y="-6" width="2" height="5"/>
 <rect x="3" y="-6" width="2" height="5"/>
 </g>`;
