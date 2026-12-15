@@ -1,8 +1,8 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { drawPlaceholder } from "../draw-placeholder.js";
-import { successorBots, withCodeBrackets } from "../icons.js";
+import { successorBots, withCodeBrackets, place } from "../icons.js";
 
-const icon = withCodeBrackets(successorBots);
+const icon = withCodeBrackets(place(successorBots, 0, -3, 1));
 
 export const metadata = {
   id: "large-model-decompilation",
