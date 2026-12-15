@@ -18,7 +18,7 @@ const icon = `
 </g>`;
 
 export const metadata = {
-  id: "trusted-model-approval",
+  id: "trusted-model-predicate",
   title: "Turning a trusted model into a predicate",
   status: "planned",
   icon,

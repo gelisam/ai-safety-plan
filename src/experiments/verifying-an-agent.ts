@@ -5,7 +5,7 @@ import { grid } from "../icons.js";
 const icon = grid;
 
 export const metadata = {
-  id: "nondeterministic-gridworld",
+  id: "verifying-an-agent",
   title: "Verifying a Gridworld agent",
   status: "planned",
   icon,

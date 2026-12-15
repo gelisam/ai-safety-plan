@@ -5,7 +5,7 @@ import { successorBots } from "../icons.js";
 const icon = successorBots;
 
 export const metadata = {
-  id: "safe-successor-program",
+  id: "successors-type-system",
   title: "A type system for aligning successors",
   status: "planned",
   icon,

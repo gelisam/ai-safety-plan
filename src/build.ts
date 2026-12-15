@@ -1,16 +1,16 @@
 import { Eta } from "eta";
 import { access, copyFile, mkdir, rm, writeFile } from "node:fs/promises";
-import { metadata as parityBot } from "./experiments/parity-bot.js";
-import { metadata as sandbagging } from "./experiments/sandbagging.js";
-import { metadata as nondeterministicGridworld } from "./experiments/nondeterministic-gridworld.js";
-import { metadata as safeRlSoftLtl } from "./experiments/safe-rl-soft-ltl.js";
-import { metadata as mlpDecompilationSleeperAgent } from "./experiments/mlp-decompilation.js";
-import { metadata as attentionLayernormDecompilation } from "./experiments/attention-layernorm-decompilation.js";
-import { metadata as tokenStreamEnvironment } from "./experiments/token-stream-environment.js";
-import { metadata as trustedModelApproval } from "./experiments/trusted-model-approval.js";
-import { metadata as largeModelDecompilation } from "./experiments/large-model-decompilation.js";
-import { metadata as staticallyAlignedLlm } from "./experiments/statically-aligned-llm.js";
-import { metadata as safeSuccessorProgram } from "./experiments/safe-successor-program.js";
+import { metadata as verifyingMlp } from "./experiments/verifying-mlp.js";
+import { metadata as verifyingSandbagging } from "./experiments/verifying-sandbagging.js";
+import { metadata as verifyingAnAgent } from "./experiments/verifying-an-agent.js";
+import { metadata as verifyingRl } from "./experiments/verifying-rl.js";
+import { metadata as decompilingMlp } from "./experiments/decompiling-mlp.js";
+import { metadata as decompilingAttention } from "./experiments/decompiling-attention.js";
+import { metadata as verifyingALanguageModel } from "./experiments/verifying-a-language-model.js";
+import { metadata as trustedModelPredicate } from "./experiments/trusted-model-predicate.js";
+import { metadata as llmSuccessors } from "./experiments/llm-successors.js";
+import { metadata as trustedModelSuccessors } from "./experiments/trusted-model-successors.js";
+import { metadata as successorsTypeSystem } from "./experiments/successors-type-system.js";
 import type { ExperimentMetadata } from "./data-model.js";
 import {
   experimentPosition,
@@ -20,17 +20,17 @@ import {
 import { siteConfig } from "./site-config.js";
 
 const experiments: readonly ExperimentMetadata[] = [
-  parityBot,
-  sandbagging,
-  nondeterministicGridworld,
-  safeRlSoftLtl,
-  mlpDecompilationSleeperAgent,
-  attentionLayernormDecompilation,
-  tokenStreamEnvironment,
-  safeSuccessorProgram,
-  largeModelDecompilation,
-  trustedModelApproval,
-  staticallyAlignedLlm,
+  verifyingMlp,
+  verifyingSandbagging,
+  verifyingAnAgent,
+  verifyingRl,
+  decompilingMlp,
+  decompilingAttention,
+  verifyingALanguageModel,
+  successorsTypeSystem,
+  llmSuccessors,
+  trustedModelPredicate,
+  trustedModelSuccessors,
 ];
 const experimentsById = new Map(experiments.map((experiment) => [experiment.id, experiment]));
 const prerequisiteArrows = experiments.flatMap((experiment) =>

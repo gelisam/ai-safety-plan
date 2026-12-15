@@ -7,7 +7,7 @@ const icon = `
 <path d="M -3.5 -6 H 3.5" stroke="${light}"/>`;
 
 export const metadata = {
-  id: "sandbagging",
+  id: "verifying-sandbagging",
   title: "Verifying Sandbagging",
   status: "done",
   icon,

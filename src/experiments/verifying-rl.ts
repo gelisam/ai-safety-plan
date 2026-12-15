@@ -5,13 +5,13 @@ import { grid, withForall } from "../icons.js";
 const icon = withForall(grid, 0.85);
 
 export const metadata = {
-  id: "safe-rl-soft-ltl",
+  id: "verifying-rl",
   title: "Verifying Reinforcement Learning",
   status: "planned",
   icon,
   modelComplexity: "gridworld-agents",
   safetyPropertyComplexity: "temporal-logic",
-  prerequisites: ["nondeterministic-gridworld", "parity-bot"],
+  prerequisites: ["verifying-an-agent", "verifying-mlp"],
   popup: {
     explanation:
       "Steering the weights towards an agent which optimizes a utility function under the constraint of a Linear Temporal Logic predicate.",

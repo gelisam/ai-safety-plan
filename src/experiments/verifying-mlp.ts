@@ -5,13 +5,13 @@ import { mlp, withForall } from "../icons.js";
 const icon = withForall(mlp, 0.9);
 
 export const metadata = {
-  id: "parity-bot",
+  id: "verifying-mlp",
   title: "Verifying a Multi Layer Perceptron",
   status: "done",
   icon,
   modelComplexity: "trained-mlps",
   safetyPropertyComplexity: "range-analysis",
-  prerequisites: ["sandbagging"],
+  prerequisites: ["verifying-sandbagging"],
   popup: {
     explanation:
       "Steering the weights towards being accepted by a verifier which checks an exponential number of inputs in linear time.",

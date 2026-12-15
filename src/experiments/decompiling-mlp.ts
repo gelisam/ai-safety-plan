@@ -5,7 +5,7 @@ import { mlp, withCodeBrackets } from "../icons.js";
 const icon = withCodeBrackets(mlp);
 
 export const metadata = {
-  id: "mlp-decompilation",
+  id: "decompiling-mlp",
   title: "MLP weight decompilation",
   status: "planned",
   icon,
