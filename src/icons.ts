@@ -32,12 +32,12 @@ ${[-9, 0, 9].map((y) => dot(-8, y, 2, light)).join("\n")}
 ${[-4.5, 4.5].map((y) => dot(8, y, 2, light)).join("\n")}`;
 
 export const grid = `
-<rect x="-11" y="-11" width="22" height="22" rx="3" stroke="${dark}"/>
-<path d="M -3.67 -11 V 11 M 3.67 -11 V 11 M -11 -3.67 H 11 M -11 3.67 H 11" stroke="${dark}" stroke-width="1" opacity="0.7"/>
-<path d="M -7.3 7.3 V 0 H 7.3 M 0 0 V -7.3 H 7.3" stroke="${light}" stroke-width="1.5"/>
+<rect x="-11" y="-11" width="22" height="22" stroke="${dark}" stroke-width="1"/>
+<path d="M -3.67 -11 V 11 M 3.67 -11 V 11 M -11 -3.67 H 11 M -11 3.67 H 11" stroke="${dark}" stroke-width="1"/>
+<path d="M -7.3 7.3 H 7.3 V 0 M 5.5 1.8 L 7.3 0 L 9.1 1.8" stroke="${light}" stroke-width="1.5"/>
 ${dot(-7.3, 7.3, 2, light)}
-${dot(7.3, -7.3, 2, light)}
-${dot(7.3, 0, 2, light)}`;
+<rect x="-3.25" y="-3.25" width="6.5" height="6.5" rx="1" fill="${light}" stroke="none"/>
+<rect x="-3.25" y="-10.55" width="6.5" height="6.5" rx="1" fill="${light}" stroke="none"/>`;
 
 export const eye = `
 ${place(
