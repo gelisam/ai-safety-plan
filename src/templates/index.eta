@@ -87,8 +87,8 @@
 <% } %>
         </g>
         <g fill="currentColor" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">
-          <text x="522" y="610">Model complexity</text>
-          <text transform="translate(30 290) rotate(-90)">Safety property complexity</text>
+          <text x="600" y="550">Model complexity</text>
+          <text transform="translate(12 315) rotate(-90)">Safety property complexity</text>
         </g>
 <% for (const { id, title, status, icon, explanation, x, y } of it.experimentIcons) { %>
         <g class="experiment-icon <%= status %>" data-experiment="<%= id %>" data-status="<%= status %>" data-title="<%= title %>" data-explanation="<%= explanation %>" aria-label="<%= title %>: <%= explanation %>" transform="translate(<%= x %> <%= y %>)">

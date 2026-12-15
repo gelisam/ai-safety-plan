@@ -66,7 +66,7 @@ const modelComplexityAxis = [
 ];
 const safetyPropertyComplexityAxis = [
   { y: safetyPropertyComplexityY(1), lines: ["output is always", "within safe range"] },
-  { y: safetyPropertyComplexityY(4.5), lines: ["successor models", "remain aligned"] },
+  { y: safetyPropertyComplexityY(4), lines: ["successor models", "remain aligned"] },
 ];
 const experimentIcons = experiments.map((experiment) => ({
   id: experiment.id,
