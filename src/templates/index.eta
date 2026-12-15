@@ -31,9 +31,9 @@
           <p>This is a research plan, not an implementation plan; the path may change as experiments reveal what works.</p>
         </div>
         <div class="approach-grid">
-          <article class="approach-card"><span class="approach-number">01 <span>／</span> VERIFICATION</span><h3>Making the best of a global pause</h3><p>Now that the world is waking up, we want to make it viable for decision makers to require that a model can only be released if its weights have been formally verified.</p></article>
-          <article class="approach-card"><span class="approach-number">02 <span>／</span> METHOD</span><h3>Steering weights towards formally-verified models</h3><p>In the same way models iterate until Lean accepts their proof, we can train a model until its weights are accepted by a verifier. We used this to prove a toy model safe on all inputs, not just those which were tested.</p></article>
-          <article class="approach-card"><span class="approach-number">03 <span>／</span> PROPERTIES</span><h3>Stepping stones towards strong guarantees</h3><p>This page documents our plan for scaling this technique to larger models and to stronger guarantees. As a research plan, adjustments are expected along the way.</p></article>
+          <article class="approach-card"><span class="approach-number">01 <span>／</span> THEORY OF CHANGE</span><h3>Making the best of a global pause</h3><p>Now that the world is waking up, we want to make it viable for decision makers to require that a model can only be released if its weights have been formally verified.</p></article>
+          <article class="approach-card"><span class="approach-number">02 <span>／</span> ACCOMPLISHMENTS</span><h3>Steering weights towards formally-verified models</h3><p>In the same way models iterate until Lean accepts their proof, we can train a model until its weights are accepted by a verifier. We used this to prove a toy model safe on all inputs, not just those which were tested.</p></article>
+          <article class="approach-card"><span class="approach-number">03 <span>／</span> NEXT STEPS</span><h3>Stepping stones towards strong guarantees</h3><p>This page documents our plan for scaling this technique to larger models and to stronger guarantees. As a research plan, adjustments are expected along the way.</p></article>
         </div>
       </section>
 
