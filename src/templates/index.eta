@@ -167,7 +167,7 @@
         };
         const showPopup = (icon) => {
           const status = icon.dataset.status;
-          popupStatus.textContent = status === "done" ? "Completed" : "Not started";
+          popupStatus.textContent = status === "done" ? "Completed" : "Planned";
           popupStatus.className = `experiment-popup-status ${status}`;
           popupTitle.textContent = icon.dataset.title;
           popupExplanation.textContent = icon.dataset.explanation;
