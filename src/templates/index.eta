@@ -27,8 +27,8 @@
 
       <section class="section approach-section" id="approach">
         <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">01 /</span> THE APPROACH</p><h2>Built on stronger foundations<span class="blue-period">.</span></h2></div>
-          <p>This is a research plan, not an implementation plan; the path may change as experiments reveal what works.</p>
+          <div><p class="eyebrow"><span class="section-number">01 /</span> THE APPROACH</p><h2>And the age of weight-space programming<span class="blue-period">.</span></h2></div>
+          <p>If frontier models can understand and edit their own weights, then they can translate between the weight and code modalities.</p>
         </div>
         <div class="approach-grid">
           <article class="approach-card"><span class="approach-number">01 <span>／</span> THEORY OF CHANGE</span><h3>Making the best of a global pause</h3><p>Now that the world is waking up, we want to make it viable for decision makers to require that a model can only be released if its weights have been formally verified.</p></article>
@@ -39,8 +39,8 @@
 
       <section class="section map-section" id="plan-map-section">
         <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">02 /</span> THE ROADMAP</p><h2>A map of the work<span class="blue-period">.</span></h2></div>
-          <p>From simple models to more ambitious safety properties. Each point represents an experiment in the research program.</p>
+          <div><p class="eyebrow"><span class="section-number">02 /</span> THE ROADMAP</p><h2>And the age of Recursive-Self-Improvement<span class="blue-period">.</span></h2></div>
+          <p>If a model can iterate until it finds a proof which Lean accepts, it can also do X: iterate until it finds a successor which provably does X.</p>
         </div>
         <div class="map-panel">
           <div class="panel-topline"><span><span class="blue-square"></span> RESEARCH LANDSCAPE</span><span>MODEL COMPLEXITY × SAFETY PROPERTY</span></div>
