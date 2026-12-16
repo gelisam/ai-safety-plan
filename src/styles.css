@@ -40,7 +40,6 @@ nav a:hover, .header-link:hover, .text-link:hover { color: var(--text); }
 .status-dot, .experiment-status span, .legend-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--highlight); margin-right: 8px; box-shadow: 0 0 10px var(--blue); }
 h1, h2, h3, p { margin-top: 0; }
 .hero h1 { font-size: clamp(48px, 5.7vw, 66px); line-height: 1.04; letter-spacing: -.055em; margin: 25px 0; }
-.hero h1 span { color: var(--text); }
 .hero-description { max-width: 470px; color: var(--muted); font-size: 16px; line-height: 1.8; }
 .hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 34px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 30px; padding: 15px 19px; text-decoration: none; font-size: 12px; font-weight: 800; border-radius: 3px; }
@@ -68,7 +67,7 @@ h1, h2, h3, p { margin-top: 0; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 35px; }
 .section-heading h2 { font-size: clamp(30px, 3.2vw, 43px); letter-spacing: -.045em; line-height: 1.15; margin: 12px 0 0; }
 .section-heading > p { max-width: 360px; color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; }
-.section-number, .blue-period { color: var(--highlight); }
+.blue-period { color: var(--highlight); }
 .map-panel { position: relative; border: 1px solid var(--border); background-color: var(--surface); background-image: linear-gradient(rgba(38, 50, 77, .26) 1px, transparent 1px), linear-gradient(90deg, rgba(38, 50, 77, .26) 1px, transparent 1px); background-size: 48px 48px; }
 .panel-topline, .panel-bottomline { display: flex; justify-content: space-between; gap: 15px; padding: 20px 24px; color: var(--muted); font: 10px ui-monospace, monospace; letter-spacing: .1em; }
 .panel-topline { border-bottom: 1px solid var(--border); }.panel-bottomline { border-top: 1px solid var(--border); }

@@ -3,7 +3,7 @@
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot"></span> A RESEARCH PROGRAM FOR AI SAFETY</p>
-          <h1>AI Alignment<br/>in the age of<br/>formal verification.</h1>
+          <h1>AI Alignment<br/>in the age of<br/>formal verification<span class="blue-period">.</span></h1>
           <p class="hero-description">If models learn algorithms, then a static analysis on the weights can verify that those algorithms are safe on all inputs.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#plan-map-section">Explore the plan <span aria-hidden="true">↗</span></a>
