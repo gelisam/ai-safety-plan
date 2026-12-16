@@ -27,7 +27,7 @@
 
       <section class="section approach-section" id="approach">
         <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">01 /</span> THE APPROACH</p><h2>And the age of weight-space programming<span class="blue-period">.</span></h2></div>
+          <div><p class="eyebrow"><span class="section-number">01 /</span> THE APPROACH</p><h2>And the age of<br/>weight-space programming<span class="blue-period">.</span></h2></div>
           <p>If frontier models can understand and edit their own weights, then they can translate between the weight and code modalities.</p>
         </div>
         <div class="approach-grid">
@@ -39,7 +39,7 @@
 
       <section class="section map-section" id="plan-map-section">
         <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">02 /</span> THE ROADMAP</p><h2>And the age of Recursive-Self-Improvement<span class="blue-period">.</span></h2></div>
+          <div><p class="eyebrow"><span class="section-number">02 /</span> THE ROADMAP</p><h2>And the age of<br/>Recursive-Self-Improvement<span class="blue-period">.</span></h2></div>
           <p>If a model can iterate until it finds a proof which Lean accepts, it can also do X: iterate until it finds a successor which provably does X.</p>
         </div>
         <div class="map-panel">
