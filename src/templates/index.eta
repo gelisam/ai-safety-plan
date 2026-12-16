@@ -109,10 +109,6 @@
       </section>
 
       <section class="section experiments-section" id="experiments">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">03 /</span> THE RESEARCH</p><h2>Experiments, not assumptions<span class="blue-period">.</span></h2></div>
-          <p>Explore the individual steps, from completed experiments to ideas still on the horizon.</p>
-        </div>
       <ul class="experiment-grid">
 <% for (const { id, title, status, icon, popup, page } of it.experiments) { %>
         <li>
