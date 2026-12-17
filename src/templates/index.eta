@@ -35,7 +35,7 @@
       <section class="section map-section" id="plan-map-section">
         <div><p class="eyebrow"><span class="section-number">02 <span>／</span> </span> THE ROADMAP</p></div>
         <div class="map-panel">
-          <div class="panel-topline"><span><span class="blue-square"></span> RESEARCH LANDSCAPE</span><span>MODEL COMPLEXITY × SAFETY PROPERTY</span></div>
+          <div class="panel-topline"><span><span class="blue-square"></span> Research experiments on formally verifying weights</span><span>RESEARCH PLAN</span></div>
       <svg id="plan-map" width="960" height="640" viewBox="0 0 960 640" style="max-width: 100%; height: auto" role="img" aria-labelledby="plan-map-title plan-map-description">
         <title id="plan-map-title">Experiment plan map with prerequisite arrows</title>
         <desc id="plan-map-description">Model complexity increases from toy model to LLM. Safety property complexity increases from output is always within safe range to euccessor models remain aligned. Arrows point from prerequisite experiments to experiments that depend on them.</desc>
