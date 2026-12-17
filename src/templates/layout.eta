@@ -14,9 +14,9 @@
           <span>STATICALLY<span class="brand-light">ALIGNED</span></span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="<%= it.home %>index.html#plan-map-section">The plan</a>
-          <a href="<%= it.home %>index.html#experiments">Experiments</a>
           <a href="<%= it.home %>index.html#approach">Approach</a>
+          <a href="<%= it.home %>index.html#plan-map-section">Roadmap</a>
+          <a href="<%= it.home %>index.html#experiments">Experiments</a>
         </nav>
         <a class="header-link" href="<%= it.home %>index.html#experiments">Explore research <span aria-hidden="true">↗</span></a>
       </div>
