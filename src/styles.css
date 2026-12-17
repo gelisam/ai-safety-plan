@@ -81,7 +81,9 @@ h1, h2, h3, p { margin-top: 0; }
 #plan-map .experiment-icon { cursor: pointer; }
 #plan-map .prerequisite-arrows path { fill: none; stroke: var(--muted); stroke-width: 2; opacity: .9; }
 #plan-map .prerequisite-arrows path.planned-source { stroke: #475569; }
-.prerequisite-arrow-legend { color: var(--muted); font-size: 14px; margin-right: 6px; }
+.prerequisite-arrow-legend { display: inline-block; vertical-align: middle; width: 20px; height: 10px; margin-right: 6px; overflow: visible; }
+.prerequisite-arrow-legend .shaft { fill: none; stroke: var(--muted); stroke-width: 2; opacity: .9; }
+.prerequisite-arrow-legend .head { fill: var(--muted); }
 .experiment-popup {
   position: absolute;
   z-index: 10;
