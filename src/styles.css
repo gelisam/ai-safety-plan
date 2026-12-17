@@ -154,6 +154,7 @@ main { margin-bottom: 50px; }
   .header-inner { height: auto; min-height: 76px; flex-wrap: wrap; padding: 18px 0; }.header-link { display: none; } nav { gap: 20px; }
   .hero { grid-template-columns: 1fr; gap: 0; }.hero-copy { padding: 75px 0 10px; }.hero-visual { height: 350px; }.orbit-three { width: 320px; height: 320px; }
   .section { padding-top: 75px; }.section-heading { display: block; }.section-heading > p { margin-top: 20px; }
+  .experiments-section { padding-top: 12px; }
   .experiment-grid { grid-template-columns: repeat(2, 1fr); }.animation-section { margin: 75px 0; flex-wrap: wrap; }
 }
 @media (max-width: 520px) {
