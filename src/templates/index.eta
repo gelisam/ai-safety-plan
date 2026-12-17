@@ -97,7 +97,7 @@
         <strong class="experiment-popup-title"></strong>
         <p class="experiment-popup-explanation"></p>
       </div>
-          <div class="panel-bottomline"><span><span class="legend-dot"></span> Completed <span class="legend-dot planned"></span> Planned</span><span><svg class="prerequisite-arrow-legend" viewBox="0 0 20 10" aria-hidden="true"><path class="shaft" d="M 0 5 H 10"/><path class="head" d="M 10 0 L 20 5 L 10 10 z"/></svg> Prerequisite for</span><span>COMPLEXITY INCREASES ↗</span></div>
+          <div class="panel-bottomline"><span><span class="legend-dot"></span> Completed <span class="legend-dot planned"></span> Planned</span><span><svg class="prerequisite-arrow-legend" viewBox="0 0 20 10" aria-hidden="true"><path class="shaft" d="M 0 5 H 10"/><path class="head" d="M 10 0 L 20 5 L 10 10 z"/></svg> Prerequisite for</span></div>
         </div>
       </section>
 
