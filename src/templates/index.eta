@@ -24,16 +24,16 @@
       </section>
 
       <section class="section approach-section" id="approach">
-        <div><p class="eyebrow"><span class="section-number">01 /</span> THE APPROACH</p></div>
+        <div><p class="eyebrow"><span class="section-number">01 <span>／</span> </span> THE APPROACH</p></div>
         <div class="approach-grid">
-          <article class="approach-card"><span class="approach-number">01 <span>／</span> THEORY OF CHANGE</span><h3>Making the best of a global pause</h3><p>Now that the world is waking up, we want to make it viable for decision makers to require that a model can only be released if its weights have been formally verified.</p></article>
-          <article class="approach-card"><span class="approach-number">02 <span>／</span> ACCOMPLISHMENTS</span><h3>Steering weights towards formally-verified models</h3><p>In the same way models iterate until Lean accepts their proof, we can train a model until its weights are accepted by a verifier. We used this to prove a toy model safe on all inputs, not just those which were tested.</p></article>
-          <article class="approach-card"><span class="approach-number">03 <span>／</span> NEXT STEPS</span><h3>Stepping stones towards strong guarantees</h3><p>This page documents our plan for scaling this technique to larger models and to stronger guarantees. As a research plan, adjustments are expected along the way.</p></article>
+          <article class="approach-card"><span class="approach-title">THEORY OF CHANGE</span><h3>Making the best of a global pause</h3><p>Now that the world is waking up, we want to make it viable for decision makers to require that a model can only be released if its weights have been formally verified.</p></article>
+          <article class="approach-card"><span class="approach-title">ACCOMPLISHMENTS</span><h3>Steering weights towards formally-verified models</h3><p>In the same way models iterate until Lean accepts their proof, we can train a model until its weights are accepted by a verifier. We used this to prove a toy model safe on all inputs, not just those which were tested.</p></article>
+          <article class="approach-card"><span class="approach-title">NEXT STEPS</span><h3>Stepping stones towards strong guarantees</h3><p>This page documents our plan for scaling this technique to larger models and to stronger guarantees. As a research plan, adjustments are expected along the way.</p></article>
         </div>
       </section>
 
       <section class="section map-section" id="plan-map-section">
-        <div><p class="eyebrow"><span class="section-number">02 /</span> THE ROADMAP</p></div>
+        <div><p class="eyebrow"><span class="section-number">02 <span>／</span> </span> THE ROADMAP</p></div>
         <div class="map-panel">
           <div class="panel-topline"><span><span class="blue-square"></span> RESEARCH LANDSCAPE</span><span>MODEL COMPLEXITY × SAFETY PROPERTY</span></div>
       <svg id="plan-map" width="960" height="640" viewBox="0 0 960 640" style="max-width: 100%; height: auto" role="img" aria-labelledby="plan-map-title plan-map-description">

@@ -62,6 +62,7 @@ h1, h2, h3, p { margin-top: 0; }
 .label-bottom { bottom: 13%; left: 7%; }.label-bottom span { color: var(--highlight); }
 .visual-cross { position: absolute; color: var(--highlight); font-size: 18px; }.cross-one { top: 18%; left: 19%; }.cross-two { bottom: 19%; right: 15%; }
 .section { padding-top: 105px; scroll-margin-top: 30px; }
+.section-number { color: var(--highlight); font: 700 10px ui-monospace, monospace; letter-spacing: .1em; }.section-number span { color: var(--muted); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 35px; }
 .section-heading h2 { font-size: clamp(30px, 3.2vw, 43px); letter-spacing: -.045em; line-height: 1.15; margin: 12px 0 0; }
 .section-heading > p { max-width: 360px; color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; }
@@ -140,7 +141,7 @@ a.experiment-card:hover { border-color: var(--blue); box-shadow: 0 0 24px rgba(2
 .card-bottom span { color: var(--highlight); font-size: 15px; }
 .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); }
 .approach-card { padding: 28px; background: rgba(21, 28, 44, .45); }.approach-card + .approach-card { border-left: 1px solid var(--border); }
-.approach-number { color: var(--highlight); font: 700 10px ui-monospace, monospace; letter-spacing: .1em; }.approach-number span { color: var(--muted); }
+.approach-title { color: var(--highlight); font: 700 10px ui-monospace, monospace; letter-spacing: .1em; }
 .approach-card h3 { height: 2lh; font-size: 17px; margin: 38px 0 12px; }.approach-card p, .animation-section p { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 0; }
 main { margin-bottom: 50px; }
 .site-footer { border-top: 1px solid var(--border); }.footer-inner { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }.footer-inner > span:first-child { color: var(--text); font-weight: 800; letter-spacing: .08em; }.footer-mark { color: var(--highlight); font-size: 22px; vertical-align: middle; margin-right: 8px; }.footer-inner a { text-decoration: none; }
