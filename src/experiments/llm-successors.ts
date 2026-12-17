@@ -14,7 +14,7 @@ export const metadata = {
   prerequisites: ["successors-type-system", "verifying-a-language-model"],
   popup: {
     explanation:
-      "Combining the ability to turn language models into code, and a type system which guarantees that well-typed programs generate well-typed program, to verify that well-behaved language models produce well-behaved language models.",
+      "Combining the ability to turn language models into code, and a type system which guarantees that well-typed programs generate well-typed programs, to verify that well-behaved language models produce well-behaved language models.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

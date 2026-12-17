@@ -6,7 +6,7 @@ const icon = withForall(eye, 0.75);
 
 export const metadata = {
   id: "verifying-a-language-model",
-  title: "Verifying a Language model",
+  title: "Verifying a language model",
   status: "planned",
   icon,
   modelComplexity: "language-models",

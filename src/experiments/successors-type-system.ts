@@ -13,7 +13,7 @@ export const metadata = {
   safetyPropertyComplexity: "staged-type-theory",
   popup: {
     explanation:
-      "Using the Pfenning-Davies family of type systems for staged programming, which guarantee that well-typed programs generate well-typed program, to write an example where successor programs are not known in advance and yet are guaranteed to satisfy a safety property.",
+      "Using the Pfenning-Davies family of type systems for staged programming, which guarantee that well-typed programs generate well-typed programs, to write an example where successor programs are not known in advance and yet are guaranteed to satisfy a safety property.",
     draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;
