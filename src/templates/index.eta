@@ -23,13 +23,8 @@
         </div>
       </section>
 
-      <div class="signal-bar"><span><span class="signal-icon">✳</span> RESEARCH IN PROGRESS</span><span>FROM MODEL WEIGHTS TO SAFETY PROPERTIES</span><span>01 — 03</span></div>
-
       <section class="section approach-section" id="approach">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">01 /</span> THE APPROACH</p><h2>And the age of<br/>weight-space programming<span class="blue-period">.</span></h2></div>
-          <p>If frontier models can understand and edit their own weights, then they can translate between the weight and code modalities.</p>
-        </div>
+        <div><p class="eyebrow"><span class="section-number">01 /</span> THE APPROACH</p></div>
         <div class="approach-grid">
           <article class="approach-card"><span class="approach-number">01 <span>／</span> THEORY OF CHANGE</span><h3>Making the best of a global pause</h3><p>Now that the world is waking up, we want to make it viable for decision makers to require that a model can only be released if its weights have been formally verified.</p></article>
           <article class="approach-card"><span class="approach-number">02 <span>／</span> ACCOMPLISHMENTS</span><h3>Steering weights towards formally-verified models</h3><p>In the same way models iterate until Lean accepts their proof, we can train a model until its weights are accepted by a verifier. We used this to prove a toy model safe on all inputs, not just those which were tested.</p></article>
@@ -38,10 +33,7 @@
       </section>
 
       <section class="section map-section" id="plan-map-section">
-        <div class="section-heading">
-          <div><p class="eyebrow"><span class="section-number">02 /</span> THE ROADMAP</p><h2>And the age of<br/>Recursive-Self-Improvement<span class="blue-period">.</span></h2></div>
-          <p>If a model can iterate until it finds a proof which Lean accepts, it can also do X: iterate until it finds a successor which provably does X.</p>
-        </div>
+        <div><p class="eyebrow"><span class="section-number">02 /</span> THE ROADMAP</p></div>
         <div class="map-panel">
           <div class="panel-topline"><span><span class="blue-square"></span> RESEARCH LANDSCAPE</span><span>MODEL COMPLEXITY × SAFETY PROPERTY</span></div>
       <svg id="plan-map" width="960" height="640" viewBox="0 0 960 640" style="max-width: 100%; height: auto" role="img" aria-labelledby="plan-map-title plan-map-description">

@@ -34,7 +34,7 @@ nav a, .header-link { text-decoration: none; font-size: 12px; font-weight: 650; 
 nav a:hover, .header-link:hover, .text-link:hover { color: var(--text); }
 .header-link { color: var(--text); }
 .header-link span { color: var(--highlight); margin-left: 6px; }
-.hero { min-height: 560px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 35px; }
+.hero { min-height: 560px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 35px; border-bottom: 1px solid var(--border); }
 .hero-copy { position: relative; z-index: 1; padding: 75px 0; }
 .eyebrow { color: var(--highlight); font-size: 10px; font-weight: 800; letter-spacing: .16em; line-height: 1.5; }
 .status-dot, .experiment-status span, .legend-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--highlight); margin-right: 8px; box-shadow: 0 0 10px var(--blue); }
@@ -61,8 +61,6 @@ h1, h2, h3, p { margin-top: 0; }
 .label-top { top: 15%; right: 5%; }.label-top span { display: inline-block; width: 6px; height: 6px; background: var(--mint); border-radius: 50%; margin-right: 5px; }
 .label-bottom { bottom: 13%; left: 7%; }.label-bottom span { color: var(--highlight); }
 .visual-cross { position: absolute; color: var(--highlight); font-size: 18px; }.cross-one { top: 18%; left: 19%; }.cross-two { bottom: 19%; right: 15%; }
-.signal-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 19px 0; display: flex; justify-content: space-between; gap: 15px; color: var(--muted); font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .12em; }
-.signal-icon { color: var(--highlight); margin-right: 8px; }
 .section { padding-top: 105px; scroll-margin-top: 30px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 35px; }
 .section-heading h2 { font-size: clamp(30px, 3.2vw, 43px); letter-spacing: -.045em; line-height: 1.15; margin: 12px 0 0; }
@@ -144,6 +142,7 @@ a.experiment-card:hover { border-color: var(--blue); box-shadow: 0 0 24px rgba(2
 .approach-card { padding: 28px; background: rgba(21, 28, 44, .45); }.approach-card + .approach-card { border-left: 1px solid var(--border); }
 .approach-number { color: var(--highlight); font: 700 10px ui-monospace, monospace; letter-spacing: .1em; }.approach-number span { color: var(--muted); }
 .approach-card h3 { height: 2lh; font-size: 17px; margin: 38px 0 12px; }.approach-card p, .animation-section p { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 0; }
+main { margin-bottom: 50px; }
 .site-footer { border-top: 1px solid var(--border); }.footer-inner { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }.footer-inner > span:first-child { color: var(--text); font-weight: 800; letter-spacing: .08em; }.footer-mark { color: var(--highlight); font-size: 22px; vertical-align: middle; margin-right: 8px; }.footer-inner a { text-decoration: none; }
 .detail-page { max-width: 900px; padding: 70px 0 120px; }.back-link { display: inline-block; color: var(--muted); font: 700 10px ui-monospace, monospace; letter-spacing: .1em; text-decoration: none; margin-bottom: 60px; }.back-link:hover { color: var(--text); }.detail-page h1 { font-size: clamp(38px, 5vw, 64px); letter-spacing: -.045em; line-height: 1.1; max-width: 800px; margin: 20px 0; }.detail-content { margin-top: 55px; border-top: 1px solid var(--border); }.detail-content h2 { font-size: 22px; margin: 40px 0 15px; }.detail-content p, .detail-content li { color: var(--muted); line-height: 1.8; }.detail-content a { color: var(--highlight); }
 @media (max-width: 800px) {
@@ -155,7 +154,7 @@ a.experiment-card:hover { border-color: var(--blue); box-shadow: 0 0 24px rgba(2
 }
 @media (max-width: 520px) {
   .header-inner { gap: 20px; } nav { width: 100%; justify-content: space-between; } nav a { font-size: 11px; }
-  .hero h1 { font-size: 46px; }.hero-actions { gap: 18px; }.signal-bar span:nth-child(2) { display: none; }
+  .hero h1 { font-size: 46px; }.hero-actions { gap: 18px; }
   .panel-topline, .panel-bottomline { font-size: 8px; padding: 15px 12px; }.panel-topline span:last-child, .panel-bottomline span:last-child { display: none; }
   .experiment-grid, .approach-grid { grid-template-columns: 1fr; }.approach-card + .approach-card { border-left: 0; border-top: 1px solid var(--border); }
   .footer-inner { padding: 25px 0; align-items: flex-start; flex-direction: column; }
