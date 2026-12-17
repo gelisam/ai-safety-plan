@@ -118,7 +118,7 @@ h1, h2, h3, p { margin-top: 0; }
 .experiment-popup.pinned .experiment-popup-close { display: grid; }
 .experiment-popup-close:hover, .experiment-popup-close:focus-visible { color: var(--text); background: rgba(148, 163, 184, .12); }
 .experiment-popup.pinned .experiment-popup-status { padding-right: 24px; }
-.experiment-popup-status { margin-bottom: 7px; color: var(--mint); font: 800 10px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.experiment-popup-status { margin-bottom: 7px; color: var(--highlight); font: 800 10px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
 .experiment-popup-status.planned { color: var(--muted); }
 .experiment-popup-title { display: block; font-size: 14px; line-height: 1.35; }
 .experiment-popup-explanation { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
@@ -134,7 +134,7 @@ a.experiment-card:hover { border-color: var(--blue); box-shadow: 0 0 24px rgba(2
 .card-icon.planned .icon-badge { stroke: var(--muted); }
 .experiment-status { color: var(--muted); font: 700 10px ui-monospace, monospace; letter-spacing: .09em; white-space: nowrap; }
 .experiment-status span { width: 6px; height: 6px; background: var(--muted); box-shadow: none; }
-.experiment-status.done { color: var(--mint); }.experiment-status.done span { background: var(--mint); box-shadow: 0 0 8px rgba(16, 185, 129, .5); }
+.experiment-status.done { color: var(--highlight); }.experiment-status.done span { background: var(--highlight); box-shadow: 0 0 8px rgba(16, 185, 129, .5); }
 .card-title { font-size: 16px; font-weight: 700; line-height: 1.4; margin: 22px 0 8px; }
 .card-description { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
 .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; color: var(--muted); font: 700 10px ui-monospace, monospace; letter-spacing: .08em; }
