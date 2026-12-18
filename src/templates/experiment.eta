@@ -3,9 +3,8 @@
       <section class="detail-hero">
         <div class="detail-hero-copy">
           <a class="back-link" href="../index.html#experiments">← BACK TO EXPERIMENTS</a>
-          <p class="eyebrow"><span class="status-dot"></span> RESEARCH EXPERIMENT</p>
+          <p class="eyebrow experiment-status <%= it.status %>"><span></span><%= it.status === "done" ? "COMPLETED" : "PLANNED" %> RESEARCH EXPERIMENT</p>
           <h1><%= it.title %></h1>
-          <p class="experiment-status <%= it.status %>"><span></span><%= it.status === "done" ? "COMPLETED" : "PLANNED" %></p>
           <p class="detail-lead"><%~ it.objective[0] %></p>
         </div>
         <figure class="detail-figure <%= it.status %>">
