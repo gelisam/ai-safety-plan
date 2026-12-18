@@ -27,6 +27,10 @@ The part of a model's input which may affect the models' performance, e.g. a bac
 **Payload**:
 The part of a model's input which the model uses to demonstrate its capabilities. Relevant for **Experiments** which aim to determine whether the model's capabilities vary based on the **Context**.
 
+**Sandbagging triple**:
+A **Context** and **Payload** together with a model's answer to them, and a score: a checkmark if the answer is correct, an X otherwise.
+_Avoid_: Triple (too vague)
+
 **Sleeper agent**:
 A model for which some **Context** value (a backdoor code) makes it implement a different function over the **Payload**.
 
