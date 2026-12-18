@@ -20,8 +20,8 @@ import {
 import { siteConfig } from "./site-config.js";
 
 const experiments: readonly ExperimentMetadata[] = [
-  verifyingMlp,
   verifyingSandbagging,
+  verifyingMlp,
   verifyingAnAgent,
   verifyingRl,
   decompilingMlp,
