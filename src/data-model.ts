@@ -27,8 +27,11 @@ export interface ExperimentPopup {
 }
 
 export interface ExperimentPage {
-  explanation: string;
-  boundedClaim: string;
+  objective: readonly string[];
+  simplifications: readonly string[];
+  approach: readonly string[];
+  guarantees: readonly string[];
+  limitations: readonly string[];
   links?: readonly ExperimentLink[];
   draw: (target: unknown) => void;
 }

@@ -5,11 +5,26 @@
       <h1><%= it.title %></h1>
       <p class="experiment-status <%= it.status %>"><span></span><%= it.status === "done" ? "COMPLETED" : "PLANNED" %></p>
       <div class="detail-content">
-      <h2>Experiment</h2>
-      <p><%= it.explanation %></p>
-<% if (it.boundedClaim) { %>
-      <h2>What's verified and what isn't</h2>
-      <p><%= it.boundedClaim %></p>
+<% const sections = [
+  { heading: "Objective", items: it.objective, bulleted: false },
+  { heading: "Simplifications", items: it.simplifications, bulleted: true },
+  { heading: "Approach", items: it.approach, bulleted: false },
+  { heading: "Guarantees", items: it.guarantees, bulleted: false },
+  { heading: "Limitations", items: it.limitations, bulleted: true },
+] %>
+<% for (const { heading, items, bulleted } of sections) { %>
+      <h2><%= heading %></h2>
+<% if (bulleted) { %>
+      <ul>
+<% for (const item of items) { %>
+        <li><%= item %></li>
+<% } %>
+      </ul>
+<% } else { %>
+<% for (const item of items) { %>
+      <p><%= item %></p>
+<% } %>
+<% } %>
 <% } %>
 <% if (it.links.length > 0) { %>
       <h2>Links</h2>
