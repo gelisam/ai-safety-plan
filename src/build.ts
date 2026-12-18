@@ -103,6 +103,7 @@ const experimentPages = experiments.flatMap((experiment) =>
             siteName: siteConfig.name,
             title: experiment.title,
             status: experiment.status,
+            icon: experiment.icon,
             objective: experiment.page.objective.map(formatParagraph),
             simplifications: experiment.page.simplifications.map(formatParagraph),
             approach: experiment.page.approach.map(formatParagraph),

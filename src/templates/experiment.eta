@@ -1,38 +1,62 @@
 <% layout("layout", { title: it.title + " | " + it.siteName, home: "../" }) %>
       <div class="page-shell detail-page">
-      <a class="back-link" href="../index.html#experiments">← BACK TO EXPERIMENTS</a>
-      <p class="eyebrow"><span class="status-dot"></span> RESEARCH EXPERIMENT</p>
-      <h1><%= it.title %></h1>
-      <p class="experiment-status <%= it.status %>"><span></span><%= it.status === "done" ? "COMPLETED" : "PLANNED" %></p>
+      <section class="detail-hero">
+        <div class="detail-hero-copy">
+          <a class="back-link" href="../index.html#experiments">← BACK TO EXPERIMENTS</a>
+          <p class="eyebrow"><span class="status-dot"></span> RESEARCH EXPERIMENT</p>
+          <h1><%= it.title %></h1>
+          <p class="experiment-status <%= it.status %>"><span></span><%= it.status === "done" ? "COMPLETED" : "PLANNED" %></p>
+          <p class="detail-lead"><%~ it.objective[0] %></p>
+        </div>
+        <figure class="detail-figure <%= it.status %>">
+          <div class="visual-grid"></div>
+          <span class="orbit orbit-two"></span>
+          <span class="orbit orbit-three"></span>
+          <svg class="detail-figure-icon" viewBox="-27 -27 54 54" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="<%= it.title %>">
+            <rect class="icon-badge" x="-26" y="-26" width="52" height="52" rx="12"/>
+            <g class="icon-art" transform="scale(1.4)"><%~ it.icon %></g>
+          </svg>
+        </figure>
+      </section>
       <div class="detail-content">
 <% const sections = [
-  { heading: "Objective", items: it.objective, bulleted: false },
+  { heading: "Objective", items: it.objective.slice(1), bulleted: false },
   { heading: "Simplifications", items: it.simplifications, bulleted: true },
   { heading: "Approach", items: it.approach, bulleted: false },
   { heading: "Guarantees", items: it.guarantees, bulleted: false },
   { heading: "Limitations", items: it.limitations, bulleted: true },
 ] %>
+<% let number = 0 %>
 <% for (const { heading, items, bulleted } of sections) { %>
-      <h2><%= heading %></h2>
+<% if (items.length > 0) { %>
+<% number += 1 %>
+        <section class="detail-section">
+          <h2><span class="detail-number"><%= String(number).padStart(2, "0") %></span><%= heading %></h2>
+          <div class="detail-body">
 <% if (bulleted) { %>
-      <ul>
+            <ul>
 <% for (const item of items) { %>
-        <li><%~ item %></li>
+              <li><%~ item %></li>
 <% } %>
-      </ul>
+            </ul>
 <% } else { %>
 <% for (const item of items) { %>
-      <p><%~ item %></p>
+            <p><%~ item %></p>
 <% } %>
+<% } %>
+          </div>
+        </section>
 <% } %>
 <% } %>
 <% if (it.links.length > 0) { %>
-      <h2>Links</h2>
-      <ul>
+        <section class="detail-section">
+          <h2><span class="detail-number"><%= String(number + 1).padStart(2, "0") %></span>Links</h2>
+          <div class="detail-body detail-links">
 <% for (const { label, url } of it.links) { %>
-        <li><a href="<%= url %>"><%= label %></a></li>
+            <a href="<%= url %>"><%= label %> <span aria-hidden="true">↗</span></a>
 <% } %>
-      </ul>
+          </div>
+        </section>
 <% } %>
       </div>
       </div>
