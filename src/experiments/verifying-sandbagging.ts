@@ -20,7 +20,7 @@ export const metadata = {
   },
   page: {
     objective:
-      [ "Implementing a verifier which can guarantee the absence of sandbagging."
+      [ "Objective: implementing a verifier which can guarantee the absence of sandbagging."
       ],
     simplifications:
       [ "The capability is simply adding numbers."
