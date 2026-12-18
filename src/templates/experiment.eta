@@ -17,12 +17,12 @@
 <% if (bulleted) { %>
       <ul>
 <% for (const item of items) { %>
-        <li><%= item %></li>
+        <li><%~ item %></li>
 <% } %>
       </ul>
 <% } else { %>
 <% for (const item of items) { %>
-      <p><%= item %></p>
+      <p><%~ item %></p>
 <% } %>
 <% } %>
 <% } %>

@@ -85,6 +85,15 @@ const html = eta.render("index", {
   modelComplexityAxis,
   safetyPropertyComplexityAxis,
 });
+const escapeHtml = (text: string) =>
+  text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+const formatParagraph = (text: string) =>
+  escapeHtml(text).replace(/_([^_]+)_/g, "<em>$1</em>");
 const experimentPages = experiments.flatMap((experiment) =>
   experiment.page
     ? [
@@ -94,11 +103,11 @@ const experimentPages = experiments.flatMap((experiment) =>
             siteName: siteConfig.name,
             title: experiment.title,
             status: experiment.status,
-            objective: experiment.page.objective,
-            simplifications: experiment.page.simplifications,
-            approach: experiment.page.approach,
-            guarantees: experiment.page.guarantees,
-            limitations: experiment.page.limitations,
+            objective: experiment.page.objective.map(formatParagraph),
+            simplifications: experiment.page.simplifications.map(formatParagraph),
+            approach: experiment.page.approach.map(formatParagraph),
+            guarantees: experiment.page.guarantees.map(formatParagraph),
+            limitations: experiment.page.limitations.map(formatParagraph),
             links: experiment.page.links ?? [],
           }),
         },
