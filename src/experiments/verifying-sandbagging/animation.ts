@@ -41,7 +41,7 @@ interface Step {
 interface Triple {
   id: number;
   start: number;
-  slot: number;
+  dt: number;
   a: number;
   b: number;
   answer: number;
@@ -50,8 +50,8 @@ interface Triple {
 
 const CYCLE_START = 5.2;
 const CYCLE_LENGTH = 14;
-const FIRST_SLOT = 1.5;
-const LAST_SLOT = 0.12;
+const FIRST_DT = 1.5;
+const LAST_DT = 0.12;
 const FIRST_STEP_END = 14.5;
 const STEP_LENGTH = 1.7;
 const END = FIRST_STEP_END + 3 * STEP_LENGTH + 2.2;
@@ -75,15 +75,15 @@ const mulberry32 = (seed: number) => () => {
 const buildSchedule = () => {
   const random = mulberry32(11);
   const triples: Triple[] = [];
-  const add = (start: number, slot: number, step: Step, answer: number, phrasing: number) =>
-    triples.push({ id: triples.length, start, slot, a: step.a, b: step.b, answer, phrasing });
+  const add = (start: number, dt: number, step: Step, answer: number, phrasing: number) =>
+    triples.push({ id: triples.length, start, dt, a: step.a, b: step.b, answer, phrasing });
 
   add(0.4, 2.4, steps[0], 8, 1);
   add(2.8, 2.4, steps[0], 7, 0);
 
   // The opening answers stretch the range out to its full extent.
   const opening = [6, 9, 7, 5, 8, 9, 6];
-  const rate = Math.pow(LAST_SLOT / FIRST_SLOT, 1 / (CYCLE_LENGTH - 1));
+  const rate = Math.pow(LAST_DT / FIRST_DT, 1 / (CYCLE_LENGTH - 1));
   let time = CYCLE_START;
   let previousPhrasing = 0;
   for (let i = 0; time < END; i++) {
@@ -99,9 +99,9 @@ const buildSchedule = () => {
           : wrong[Math.floor(random() * wrong.length)];
     const phrasing = (previousPhrasing + 1 + Math.floor(random() * 4)) % phrasings.length;
     previousPhrasing = phrasing;
-    const slot = Math.max(LAST_SLOT, FIRST_SLOT * Math.pow(rate, i));
-    add(time, slot, step, answer, phrasing);
-    time += slot;
+    const dt = Math.max(LAST_DT, FIRST_DT * Math.pow(rate, i));
+    add(time, dt, step, answer, phrasing);
+    time += dt;
   }
   return triples;
 };
@@ -195,8 +195,8 @@ export const animation = (target: Element): gsap.core.Timeline => {
 
   const update = function (this: SVGGElement, triple: Triple) {
     const g = d3.select(this);
-    const progress = clamp01((state.t - triple.start) / Math.min(triple.slot, 1.2));
-    const out = clamp01((state.t - triple.start - triple.slot) / FADE);
+    const progress = clamp01((state.t - triple.start) / Math.min(triple.dt, 1.2));
+    const out = clamp01((state.t - triple.start - triple.dt) / FADE);
     const answer = d3.easeCubicOut(clamp01((progress - 0.25) / 0.3));
     const score = clamp01((progress - 0.6) / 0.3);
     g.attr("opacity", 1 - out * out).style("filter", out > 0 ? `blur(${(2.5 * out).toFixed(2)}px)` : "");
@@ -211,7 +211,7 @@ export const animation = (target: Element): gsap.core.Timeline => {
   const render = () => {
     root.attr("opacity", state.fade);
     const visible = triples.filter(
-      (triple) => state.t >= triple.start && state.t < triple.start + triple.slot + FADE,
+      (triple) => state.t >= triple.start && state.t < triple.start + triple.dt + FADE,
     );
     layer
       .selectAll<SVGGElement, Triple>("g.triple")
@@ -235,7 +235,7 @@ export const animation = (target: Element): gsap.core.Timeline => {
     if (triple.answer < lo || triple.answer > hi) {
       lo = Math.min(lo, triple.answer);
       hi = Math.max(hi, triple.answer);
-      timeline.to(state, { lo, hi, duration: Math.min(0.35, triple.slot * 0.9), ease: "power2.out" }, triple.start);
+      timeline.to(state, { lo, hi, duration: Math.min(0.35, triple.dt * 0.9), ease: "power2.out" }, triple.start);
     }
   }
   for (const step of steps.slice(1)) {
