@@ -2,7 +2,7 @@
   "name": "statically-aligned",
   "private": true,
   "scripts": {
-    "build": "esbuild src/build.ts --bundle --platform=node --format=esm --outfile=node_modules/build.mjs && node node_modules/build.mjs",
+    "build": "esbuild src/build.ts --bundle --platform=node --format=esm --packages=external --outfile=node_modules/build.mjs && node node_modules/build.mjs",
     "serve": "sirv dist --port 8000 --dev",
     "typecheck": "tsc"
   },

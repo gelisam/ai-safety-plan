@@ -1,5 +1,6 @@
 import { Eta } from "eta";
-import { access, copyFile, mkdir, rm, writeFile } from "node:fs/promises";
+import { build } from "esbuild";
+import { copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { metadata as verifyingMlp } from "./experiments/verifying-mlp.js";
 import { metadata as verifyingSandbagging } from "./experiments/verifying-sandbagging.js";
 import { metadata as verifyingAnAgent } from "./experiments/verifying-an-agent.js";
@@ -117,27 +118,38 @@ const experimentPages = experiments.flatMap((experiment) =>
       ]
     : [],
 );
-const vendoredFiles = [
-  "node_modules/d3/dist/d3.min.js",
-  "node_modules/gsap/dist/gsap.min.js",
-];
-for (const file of vendoredFiles) {
-  await access(file).catch(() => {
-    throw new Error(`${file} is missing; run \`npm ci\` first.`);
-  });
-}
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await writeFile("dist/index.html", html);
 await Promise.all([
-  copyFile("node_modules/d3/dist/d3.min.js", "dist/d3.min.js"),
-  copyFile("node_modules/gsap/dist/gsap.min.js", "dist/gsap.min.js"),
   copyFile("src/styles.css", "dist/styles.css"),
 ]);
 await Promise.all(
-  experimentPages.map(async ({ id, html: page }) => {
+  experimentPages.map(async ({ id, animated, html: page }) => {
     const directory = `dist/${id}`;
     await mkdir(directory, { recursive: true });
     await writeFile(`${directory}/index.html`, page);
+    if (!animated) return;
+    await build({
+      stdin: {
+        contents: `
+          import { metadata } from "./experiments/${id}.ts";
+          const target = document.querySelector("[data-animation]");
+          if (target) metadata.page.animation(target);`,
+        resolveDir: "src",
+        loader: "ts",
+      },
+      bundle: true,
+      minify: true,
+      format: "iife",
+      outfile: `${directory}/animation.js`,
+    });
   }),
 );
+await build({
+  entryPoints: ["src/plan-popup.ts"],
+  bundle: true,
+  minify: true,
+  format: "iife",
+  outfile: "dist/plan-popup.js",
+});

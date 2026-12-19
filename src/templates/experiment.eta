@@ -63,3 +63,6 @@
 <% } %>
       </div>
       </div>
+<% if (it.animated) { %>
+      <script src="animation.js"></script>
+<% } %>
