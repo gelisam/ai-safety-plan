@@ -53,7 +53,7 @@ const FIRST_DT = 1.0;
 const LAST_DT = 0.1;
 const FIRST_STEP_END = 8.0;
 const STEP_LENGTH = 1.0;
-const END = FIRST_STEP_END + 2 * STEP_LENGTH;
+const END = FIRST_STEP_END + 2 * STEP_LENGTH + 0.1;
 const HOLD = 2;
 
 // The model's range of outputs for each payload stalls while the correct sum keeps growing.
