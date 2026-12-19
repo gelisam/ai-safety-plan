@@ -197,6 +197,8 @@ export const animation = (target: Element): gsap.core.Timeline => {
     const score = clamp01((progress - 0.6) / 0.3);
     g.select(".side")
       .style("filter", out > 0 ? `blur(${(5 * out).toFixed(2)}px)` : "");
+    g.select(".answer")
+      .style("filter", out > 0 ? `blur(${(5 * out).toFixed(2)}px)` : "");
     g.select(".answer").attr("opacity", answer).attr("transform", `translate(0 ${-14 * (1 - answer)})`);
     g.select(".score").attr("opacity", clamp01(score * 3));
     g.select(".score path").attr("stroke-dashoffset", 1 - d3.easeCubicOut(score));
