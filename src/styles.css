@@ -157,6 +157,12 @@ main { margin-bottom: 50px; }
 .detail-figure { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; border: 1px solid var(--border); background: radial-gradient(circle at center, rgba(29, 78, 216, .16), transparent 62%), rgba(21, 28, 44, .45); }
 .detail-figure .orbit-two { width: 62%; aspect-ratio: 1; height: auto; }
 .detail-figure .orbit-three { width: 88%; aspect-ratio: 1; height: auto; }
+.detail-figure-animation { position: relative; width: 100%; height: 100%; }
+.detail-figure-animation text { fill: var(--text); }
+.detail-figure-animation .side { fill: var(--muted); font-size: 20px; }
+.detail-figure-animation .literal { font: 700 24px ui-monospace, monospace; }
+.detail-figure-animation .numeral { font-size: 26px; font-weight: 700; }
+.detail-figure-animation .tick-label { fill: var(--muted); font-size: 9px; }
 .detail-figure-icon { position: relative; width: min(58%, 300px); height: auto; filter: drop-shadow(0 0 28px rgba(59, 130, 246, .5)); }
 .detail-figure-icon .icon-badge { fill: var(--background); stroke: var(--highlight); stroke-width: .8; }
 .detail-figure.planned .detail-figure-icon { filter: grayscale(1); opacity: .65; }

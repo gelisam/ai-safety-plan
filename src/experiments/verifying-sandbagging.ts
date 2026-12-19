@@ -1,5 +1,6 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { dark, light } from "../icons.js";
+import { animation } from "./verifying-sandbagging/animation.js";
 
 const icon = `
 <path d="M -5 -11 H 5 L 3 -6 C 12 -2 13 10 6 12 H -6 C -13 10 -12 -2 -3 -6 Z" stroke="${dark}"/>
@@ -61,5 +62,6 @@ export const metadata = {
         url: "https://apartresearch.com/sprints/projects/sandbagging-detection-via-static-analysis-87ip",
       },
     ],
+    animation: animation,
   },
 } satisfies ExperimentMetadata;
