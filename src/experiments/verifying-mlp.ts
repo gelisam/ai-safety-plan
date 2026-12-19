@@ -1,5 +1,4 @@
 import type { ExperimentMetadata } from "../data-model.js";
-import { drawPlaceholder } from "../draw-placeholder.js";
 import { mlp, withForall } from "../icons.js";
 
 const icon = withForall(mlp, 0.9);
@@ -15,7 +14,6 @@ export const metadata = {
   popup: {
     explanation:
       "Steering the weights towards being accepted by a verifier which checks an exponential number of inputs in linear time.",
-    draw: drawPlaceholder,
   },
   /*
   page: {
@@ -30,7 +28,6 @@ export const metadata = {
         url: "https://github.com/gelisam/ai-safety-via-static-analysis",
       },
     ],
-    draw: drawPlaceholder,
   },
   */
 } satisfies ExperimentMetadata;

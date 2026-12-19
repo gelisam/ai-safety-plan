@@ -11,10 +11,14 @@
           <div class="visual-grid"></div>
           <span class="orbit orbit-two"></span>
           <span class="orbit orbit-three"></span>
+<% if (it.animated) { %>
+          <svg class="detail-figure-animation" data-animation viewBox="0 0 400 300" role="img" aria-label="<%= it.title %>"></svg>
+<% } else { %>
           <svg class="detail-figure-icon" viewBox="-27 -27 54 54" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="<%= it.title %>">
             <rect class="icon-badge" x="-26" y="-26" width="52" height="52" rx="12"/>
             <g class="icon-art" transform="scale(1.4)"><%~ it.icon %></g>
           </svg>
+<% } %>
         </figure>
       </section>
       <div class="detail-content">

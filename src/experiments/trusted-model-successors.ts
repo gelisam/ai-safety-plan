@@ -1,5 +1,4 @@
 import type { ExperimentMetadata } from "../data-model.js";
-import { drawPlaceholder } from "../draw-placeholder.js";
 import { dark, light, ink, place } from "../icons.js";
 
 const edge = `stroke="${light}" stroke-width="0.4286"`;
@@ -46,6 +45,5 @@ export const metadata = {
   popup: {
     explanation:
       "Combining verifying that successor models will continue to satisfy a safety property, and the ability to verify fuzzy concepts like \"is not trying to take over the world\", to verify that a self-improving model will never take over the world.",
-    draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

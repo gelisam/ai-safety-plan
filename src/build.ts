@@ -99,11 +99,13 @@ const experimentPages = experiments.flatMap((experiment) =>
     ? [
         {
           id: experiment.id,
+          animated: "animation" in experiment.page,
           html: eta.render("experiment", {
             siteName: siteConfig.name,
             title: experiment.title,
             status: experiment.status,
             icon: experiment.icon,
+            animated: "animation" in experiment.page,
             objective: experiment.page.objective.map(formatParagraph),
             simplifications: experiment.page.simplifications.map(formatParagraph),
             approach: experiment.page.approach.map(formatParagraph),

@@ -1,5 +1,4 @@
 import type { ExperimentMetadata } from "../data-model.js";
-import { drawPlaceholder } from "../draw-placeholder.js";
 import { grid, withForall } from "../icons.js";
 
 const icon = withForall(grid, 0.85);
@@ -15,7 +14,6 @@ export const metadata = {
   popup: {
     explanation:
       "Steering the weights towards an agent which optimizes a utility function under the constraint of a Linear Temporal Logic predicate.",
-    draw: drawPlaceholder,
   },
   /*
   page: {
@@ -29,7 +27,6 @@ export const metadata = {
         url: "https://gelisam.com/safe-rl-via-ltl",
       },
     ],
-    draw: drawPlaceholder,
   },
   */
 } satisfies ExperimentMetadata;

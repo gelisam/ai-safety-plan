@@ -1,5 +1,4 @@
 import type { ExperimentMetadata } from "../data-model.js";
-import { drawPlaceholder } from "../draw-placeholder.js";
 import { dark, light } from "../icons.js";
 
 const icon = `
@@ -16,7 +15,6 @@ export const metadata = {
   popup: {
     explanation:
       "Verifying that no backdoor or context unlocks the ability to compute a specific, known function.",
-    draw: drawPlaceholder,
   },
   page: {
     objective:
@@ -63,6 +61,5 @@ export const metadata = {
         url: "https://apartresearch.com/sprints/projects/sandbagging-detection-via-static-analysis-87ip",
       },
     ],
-    draw: drawPlaceholder,
   },
 } satisfies ExperimentMetadata;

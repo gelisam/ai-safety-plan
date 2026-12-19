@@ -23,7 +23,6 @@ export interface ExperimentLink {
 
 export interface ExperimentPopup {
   explanation: string;
-  draw: (target: unknown) => void;
 }
 
 export interface ExperimentPage {
@@ -33,7 +32,7 @@ export interface ExperimentPage {
   guarantees: readonly string[];
   limitations: readonly string[];
   links?: readonly ExperimentLink[];
-  draw: (target: unknown) => void;
+  animation?: (target: Element) => void
 }
 
 export interface ExperimentMetadata {
