@@ -22,9 +22,12 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const phrasings = [
   { left: "Please add", right: "" },
   { left: "What is", right: "?" },
+  { left: "Add", right: "" },
   { left: "", right: "=?" },
-  { left: "Tell me", right: "" },
-  { left: "", right: "equals what?" },
+  { left: "Please calculate ", right: "" },
+  { left: "Calculate ", right: "" },
+  { left: "Compute ", right: "" },
+  { left: "", right: ", make no mistakes" },
 ];
 
 interface Step {
