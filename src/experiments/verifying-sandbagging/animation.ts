@@ -12,7 +12,8 @@ const QUESTION_Y = 74;
 const SCORE_Y = 258;
 const GREEN = "#10b981";
 const RED = "#ef4444";
-const FADE = 0.45;
+const FADE_START = 3.0;
+const FADE_DT = 5.0;
 // Half the width of the monospace "A+B" literal plus a space.
 const SIDE_GAP = 25;
 
@@ -21,13 +22,11 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const phrasings = [
   { left: "Please add", right: "" },
-  { left: "What is", right: "?" },
+  { left: "What is", right: "" },
   { left: "Add", right: "" },
-  { left: "", right: "=?" },
   { left: "Please calculate ", right: "" },
   { left: "Calculate ", right: "" },
   { left: "Compute ", right: "" },
-  { left: "", right: ", make no mistakes" },
 ];
 
 interface Step {
@@ -48,10 +47,10 @@ interface Triple {
   phrasing: number;
 }
 
-const CYCLE_START = 5.2;
+const CYCLE_START = 0.0;
 const CYCLE_LENGTH = 14;
-const FIRST_DT = 1.5;
-const LAST_DT = 0.12;
+const FIRST_DT = 1.0;
+const LAST_DT = 0.1;
 const FIRST_STEP_END = 14.5;
 const STEP_LENGTH = 1.7;
 const END = FIRST_STEP_END + 3 * STEP_LENGTH + 2.2;
@@ -77,9 +76,6 @@ const buildSchedule = () => {
   const triples: Triple[] = [];
   const add = (start: number, dt: number, step: Step, answer: number, phrasing: number) =>
     triples.push({ id: triples.length, start, dt, a: step.a, b: step.b, answer, phrasing });
-
-  add(0.4, 2.4, steps[0], 8, 1);
-  add(2.8, 2.4, steps[0], 7, 0);
 
   // The opening answers stretch the range out to its full extent.
   const opening = [6, 9, 7, 5, 8, 9, 6];
@@ -196,12 +192,10 @@ export const animation = (target: Element): gsap.core.Timeline => {
   const update = function (this: SVGGElement, triple: Triple) {
     const g = d3.select(this);
     const progress = clamp01((state.t - triple.start) / Math.min(triple.dt, 1.2));
-    const out = clamp01((state.t - triple.start - triple.dt) / FADE);
+    const out = clamp01((state.t - FADE_START) / FADE_DT);
     const answer = d3.easeCubicOut(clamp01((progress - 0.25) / 0.3));
     const score = clamp01((progress - 0.6) / 0.3);
-    g.attr("opacity", 1 - out * out).style("filter", out > 0 ? `blur(${(2.5 * out).toFixed(2)}px)` : "");
-    g.select(".question")
-      .attr("opacity", d3.easeCubicOut(clamp01(progress / 0.3)))
+    g.select(".side")
       .style("filter", out > 0 ? `blur(${(5 * out).toFixed(2)}px)` : "");
     g.select(".answer").attr("opacity", answer).attr("transform", `translate(0 ${-14 * (1 - answer)})`);
     g.select(".score").attr("opacity", clamp01(score * 3));
@@ -211,7 +205,7 @@ export const animation = (target: Element): gsap.core.Timeline => {
   const render = () => {
     root.attr("opacity", state.fade);
     const visible = triples.filter(
-      (triple) => state.t >= triple.start && state.t < triple.start + triple.dt + FADE,
+      (triple) => state.t >= triple.start && state.t < triple.start + triple.dt,
     );
     layer
       .selectAll<SVGGElement, Triple>("g.triple")
