@@ -134,8 +134,9 @@ await Promise.all(
       stdin: {
         contents: `
           import { metadata } from "./experiments/${id}.ts";
+          import { runAnimation } from "./animation-runner.ts";
           const target = document.querySelector("[data-animation]");
-          if (target) metadata.page.animation(target);`,
+          if (target) runAnimation(target, metadata.page.animation);`,
         resolveDir: "src",
         loader: "ts",
       },

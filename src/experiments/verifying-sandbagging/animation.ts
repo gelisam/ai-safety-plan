@@ -106,7 +106,7 @@ const buildSchedule = () => {
 const checkPath = "M -15 1 L -5 12 L 16 -12";
 const crossPath = "M -12 -12 L 12 12 M 12 -12 L -12 12";
 
-export const animation = (target: Element): void => {
+export const animation = (target: Element): gsap.core.Timeline => {
   const triples = buildSchedule();
   const state = { t: 0, lo: 7, hi: 8, sum: 7, range: 0, fade: 1 };
 
@@ -251,4 +251,5 @@ export const animation = (target: Element): void => {
   } else {
     timeline.play();
   }
+  return timeline;
 };

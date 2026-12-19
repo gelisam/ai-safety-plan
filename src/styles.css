@@ -163,6 +163,8 @@ main { margin-bottom: 50px; }
 .detail-figure-animation .literal { font: 700 24px ui-monospace, monospace; }
 .detail-figure-animation .numeral { font-size: 26px; font-weight: 700; }
 .detail-figure-animation .tick-label { fill: var(--muted); font-size: 9px; }
+.animation-debug-controls { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 6px; }
+.animation-debug-controls button { padding: 4px 8px; font: 700 11px ui-monospace, monospace; color: var(--text); background: rgba(21, 28, 44, .85); border: 1px solid var(--border); border-radius: 3px; cursor: pointer; }
 .detail-figure-icon { position: relative; width: min(58%, 300px); height: auto; filter: drop-shadow(0 0 28px rgba(59, 130, 246, .5)); }
 .detail-figure-icon .icon-badge { fill: var(--background); stroke: var(--highlight); stroke-width: .8; }
 .detail-figure.planned .detail-figure-icon { filter: grayscale(1); opacity: .65; }

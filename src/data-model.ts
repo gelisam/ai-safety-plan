@@ -1,3 +1,5 @@
+import type { gsap } from "gsap";
+
 export type ExperimentStatus = "done" | "planned";
 
 export type ModelComplexity =
@@ -32,7 +34,7 @@ export interface ExperimentPage {
   guarantees: readonly string[];
   limitations: readonly string[];
   links?: readonly ExperimentLink[];
-  animation?: (target: Element) => void
+  animation?: (target: Element) => gsap.core.Timeline;
 }
 
 export interface ExperimentMetadata {
