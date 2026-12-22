@@ -39,3 +39,7 @@ A demo of a **Static analysis** applied to one model complexity and one **Safety
 
 **Plan map**:
 A 2D coordinate space of **Experiments**, with model complexity on one axis and **Safety property** complexity on the other. Many positions are empty.
+
+**Slide**:
+One step of an **Experiment**'s presentation, at which the reader pauses before continuing. The only motion between slides is the transition into the next one.
+_Avoid_: Frame, step (too vague), animation (slides are not animated on their own)

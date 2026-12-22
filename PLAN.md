@@ -1,9 +1,14 @@
-## Animation
+## Slides
 
-- D3 with SVG for drawing; GSAP with one timeline per experiment, so every part moves on a single clock and loops cleanly.
-- If `prefers-reduced-motion` is set, animation is off and the last frame is shown as a static image.
-- Without JavaScript, the page lists all popup texts in order: property complexity first, model complexity as tie-breaker. Completed experiments come first and the combined goal (9) comes last.
-- No analytics, cookies or third-party requests. D3 and GSAP are copied into the output, not loaded from a CDN. The YouTube video is only linked.
+- An experiment may define `slides` instead of `animation`. If both are set, slides are shown. The verifying-sandbagging page keeps `animation` until `slides.ts` reaches parity, and then `animation.ts` is deleted.
+- Slides are a library in `slides.ts`, reusable between experiments, inspired by Motion Canvas but built on GSAP.
+- A slide is a generator function. It runs once, at build time, to build a single GSAP timeline. Each `yield` is a pause point, and the code between yields is the transition into the next slide.
+- Elements are created within the generator with d3 selections under a library-provided `<g>` root, and stay in scope after `yield`. Elements persist until the author removes or hides them.
+- Elements created in the generator start hidden and offscreen to the right. The first transition slides the large icon out to the left and the first slide in from the right.
+- Prev reverses the timeline to the previous pause point. Next plays forward to the next one. Neither loops: both stop at the ends.
+- Transitions use an author-set duration and easing, with library defaults for tweens that omit them.
+- With `prefers-reduced-motion`, Prev and Next jump to the target slide without the intermediate transition. Without JavaScript, the large icon is shown, as when `animated` is false.
+- Prev and Next buttons are always visible. Arrow keys, Space and click also advance and go back.
 
 ## Tooling
 
@@ -26,12 +31,45 @@
 
 Small commits, one line each:
 
-- Record the sandbagging triple term in the glossary and the agreed animation plan in PLAN.md.
-- Bundle each experiment's `draw` function with esbuild into `<experiment>/animation.js`, and load it with D3 and GSAP from `../` on the experiment page.
-- Replace the detail-figure icon with an SVG target for the animation on the verifying-sandbagging page, keeping the grid, orbit rings and glow.
-- Draw a single incorrect sandbagging triple on the number line.
-- Draw a single correct sandbagging triple.
-- Cycle through triples at increasing speed, blurring them into a superposition of X and checkmark, and show the shaded range over all answers.
-- Change the question's numbers, moving the range and the correct sum until the correct sum leaves the range and only X remains.
-- Loop the animation with a 2-second hold on the final frame.
-- Show the final frame as a static image when `prefers-reduced-motion` is set.
+- [ ] Add `src/slides.ts` with a generator-based timeline builder, one label per `yield`. The builder can add element under `ctx.root`. The resulting animation has `prev()` and `next()` functions which reverse and play the timeline until the prev/next slide, stopping at both ends. Create a standalone page with the example animation below, to demonstrate how to use the library and attach it to an existing `<g>` and Prev/Next buttons.
+- [ ] Add an optional `slides` field to the experiment metadata, shown in preference to `animation` when both are set. If so, include Prev/Next buttons which fit with the page's style. Left/Right arrow keys and Space also move the slide. Bundle each experiment's slides into `<experiment>/slides.js`, loaded from `../` on the experiment page. Move the demo to `verifying-sandbagging/slides.ts` and configure that experiment to show those demo slides.
+- [ ] Automatically add slide 0, the experiment's large icon. The elements added by the generator start hidden and offscreen right, then the transition to slide 1 moves the large icon offscreen left and brings in the elements from offscreen right. Then slide 1 is the first slide from the generator.
+- [ ] Port verifying-sandbagging to slides, with the icon sliding out and the first slide sliding in.
+- [ ] Delete `animation.ts` and the `animation` field once verifying-sandbagging runs on slides.
+- [ ] Without JavaScript, only show the large icon, as when `animated` is false.
+- [ ] Jump to the target slide without transitions when `prefers-reduced-motion` is set.
+
+## Example
+
+```
+import * as d3 from 'd3';
+import type { SlideContext } from './slides';
+
+export function* example(ctx: SlideContext) {
+  const title = ctx.root.append('text').text('Hello');
+  const box = ctx.root.append('rect').attr('width', 40).attr('height', 40);
+  const dot = ctx.root.append('circle').attr('r', 6);
+
+  yield; // pause on slide 0
+
+  // Sequential by default: the box moves after the title fades.
+  ctx.tl.to(title.node(), { opacity: 0, duration: 0.6 });
+  ctx.tl.to(box.node(), { x: 200, duration: 0.8 });
+
+  // Parallel: the dot starts at the same time as the box movement.
+  ctx.tl.to(dot.node(), { x: 120, duration: 0.8 }, '<');
+
+  // Custom function of t: the dot follows a curve, from 0 to 1 over 0.8s.
+  const s = { t: 0 };
+  ctx.tl.to(s, {
+    t: 1,
+    duration: 0.8,
+    onUpdate: () => {
+      const t = s.t;
+      dot.attr('cx', 120 * t).attr('cy', 40 * Math.sin(Math.PI * t));
+    },
+  }, '<');
+
+  yield; // pause on slide 1
+}
+```
