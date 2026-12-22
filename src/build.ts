@@ -147,6 +147,44 @@ await Promise.all(
     });
   }),
 );
+await mkdir("dist/slides-demo", { recursive: true });
+await writeFile("dist/slides-demo/index.html", `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slides Library Demo</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101827; color: #e5edf7; font-family: system-ui, sans-serif; }
+      main { width: min(80vw, 800px); }
+      svg { width: 100%; aspect-ratio: 4 / 3; border: 1px solid #334155; background: #172033; }
+      .demo-title { fill: #e5edf7; font-size: 28px; font-weight: 700; }
+      rect { fill: #3b82f6; }
+      circle { fill: #10b981; }
+      nav { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+      button { padding: 8px 16px; color: #e5edf7; background: #172033; border: 1px solid #334155; border-radius: 6px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 400 300" role="img" aria-label="Slides library demo">
+        <g data-slide-root></g>
+      </svg>
+      <nav aria-label="Slide controls">
+        <button type="button" data-slide-prev>Prev</button>
+        <button type="button" data-slide-next>Next</button>
+      </nav>
+    </main>
+    <script src="slides.js"></script>
+  </body>
+</html>`);
+await build({
+  entryPoints: ["src/slides-demo.ts"],
+  bundle: true,
+  minify: true,
+  format: "iife",
+  outfile: "dist/slides-demo/slides.js",
+});
 await build({
   entryPoints: ["src/plan-popup.ts"],
   bundle: true,
