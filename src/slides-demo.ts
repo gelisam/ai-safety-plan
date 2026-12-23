@@ -9,8 +9,7 @@ export function* example(ctx: SlideContext) {
     .attr("text-anchor", "middle")
     .text("Hello");
 
-  ctx.tl
-    .to(title.node(), { x: 100, opacity: 1, duration: 1 })
+  ctx.tl.to(title.node(), { x: 50, opacity: 1, duration: 1 });
 
   yield;
 
@@ -20,7 +19,8 @@ export function* example(ctx: SlideContext) {
     .attr("width", 40)
     .attr("height", 40);
 
-  ctx.tl.to(box.node(), { x: 100, opacity: 1, duration: 1 });
+  ctx.tl.to(title.node(), { x: 100, opacity: 1, duration: 1 });
+  ctx.tl.to(box.node(), { opacity: 1, duration: 0}, "<");
 
   yield;
 
@@ -28,7 +28,8 @@ export function* example(ctx: SlideContext) {
     .attr("cx", 100)
     .attr("cy", 210)
     .attr("r", 8);
-  ctx.tl.to(dot.node(), { x: 100, opacity: 1, duration: 1 });
+  ctx.tl.to(title.node(), { x: 150, opacity: 1, duration: 1 });
+  ctx.tl.to(dot.node(), { opacity: 1, duration: 0}, "<");
 }
 
 const target = document.querySelector<SVGGElement>("[data-slide-root]");
