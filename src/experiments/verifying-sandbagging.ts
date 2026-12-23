@@ -1,6 +1,7 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { dark, light } from "../icons.js";
 import { animation } from "./verifying-sandbagging/animation.js";
+import { exampleSlides } from "./verifying-sandbagging/slides.js";
 
 const icon = `
 <path d="M -5 -11 H 5 L 3 -6 C 12 -2 13 10 6 12 H -6 C -13 10 -12 -2 -3 -6 Z" stroke="${dark}"/>
@@ -63,5 +64,6 @@ export const metadata = {
       },
     ],
     animation: animation,
+    slides: exampleSlides,
   },
 } satisfies ExperimentMetadata;

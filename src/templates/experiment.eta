@@ -11,7 +11,15 @@
           <div class="visual-grid"></div>
           <span class="orbit orbit-two"></span>
           <span class="orbit orbit-three"></span>
-<% if (it.animated) { %>
+<% if (it.slides) { %>
+          <svg class="detail-figure-animation" data-slide-root viewBox="0 0 400 300" role="img" aria-label="<%= it.title %>">
+            <g></g>
+          </svg>
+          <nav class="slide-controls" aria-label="Slide controls">
+            <button type="button" data-slide-prev>Prev</button>
+            <button type="button" data-slide-next>Next</button>
+          </nav>
+<% } else if (it.animated) { %>
           <svg class="detail-figure-animation" data-animation viewBox="0 0 400 300" role="img" aria-label="<%= it.title %>"></svg>
 <% } else { %>
           <svg class="detail-figure-icon" viewBox="-27 -27 54 54" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="<%= it.title %>">
@@ -63,6 +71,8 @@
 <% } %>
       </div>
       </div>
-<% if (it.animated) { %>
+<% if (it.slides) { %>
+      <script src="slides.js"></script>
+<% } else if (it.animated) { %>
       <script src="animation.js"></script>
 <% } %>
