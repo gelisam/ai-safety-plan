@@ -101,12 +101,14 @@ const experimentPages = experiments.flatMap((experiment) =>
         {
           id: experiment.id,
           animated: "animation" in experiment.page,
+          slides: "slides" in experiment.page,
           html: eta.render("experiment", {
             siteName: siteConfig.name,
             title: experiment.title,
             status: experiment.status,
             icon: experiment.icon,
             animated: "animation" in experiment.page,
+            slides: "slides" in experiment.page,
             objective: experiment.page.objective.map(formatParagraph),
             simplifications: experiment.page.simplifications.map(formatParagraph),
             approach: experiment.page.approach.map(formatParagraph),
@@ -125,11 +127,43 @@ await Promise.all([
   copyFile("src/styles.css", "dist/styles.css"),
 ]);
 await Promise.all(
-  experimentPages.map(async ({ id, animated, html: page }) => {
+  experimentPages.map(async ({ id, animated, slides, html: page }) => {
     const directory = `dist/${id}`;
     await mkdir(directory, { recursive: true });
     await writeFile(`${directory}/index.html`, page);
-    if (!animated) return;
+    if (slides) {
+      await build({
+        stdin: {
+          contents: `
+            import { metadata } from "./experiments/${id}.ts";
+            import { createSlides } from "./slides.ts";
+            const target = document.querySelector("[data-slide-root] g");
+            if (target instanceof SVGGElement && metadata.page?.slides) {
+              const controller = createSlides(target, metadata.page.slides);
+              document.querySelector("[data-slide-prev]")
+                ?.addEventListener("click", controller.prev);
+              document.querySelector("[data-slide-next]")
+                ?.addEventListener("click", controller.next);
+              window.addEventListener("keydown", (event) => {
+                if (event.key === "ArrowLeft") controller.prev();
+                if (event.key === "ArrowRight" || event.key === " ") {
+                  event.preventDefault();
+                  controller.next();
+                }
+              });
+              document.querySelector("[data-slide-root]")
+                ?.addEventListener("click", controller.next);
+            }`,
+          resolveDir: "src",
+          loader: "ts",
+        },
+        bundle: true,
+        minify: true,
+        format: "iife",
+        outfile: `${directory}/slides.js`,
+      });
+    }
+    if (!animated || slides) return;
     await build({
       stdin: {
         contents: `
@@ -147,44 +181,6 @@ await Promise.all(
     });
   }),
 );
-await mkdir("dist/slides-demo", { recursive: true });
-await writeFile("dist/slides-demo/index.html", `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Slides Library Demo</title>
-    <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101827; color: #e5edf7; font-family: system-ui, sans-serif; }
-      main { width: min(80vw, 800px); }
-      svg { width: 100%; aspect-ratio: 4 / 3; border: 1px solid #334155; background: #172033; }
-      .demo-title { fill: #e5edf7; font-size: 28px; font-weight: 700; }
-      rect { fill: #3b82f6; }
-      circle { fill: #10b981; }
-      nav { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-      button { padding: 8px 16px; color: #e5edf7; background: #172033; border: 1px solid #334155; border-radius: 6px; cursor: pointer; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <svg viewBox="0 0 400 300" role="img" aria-label="Slides library demo">
-        <g data-slide-root></g>
-      </svg>
-      <nav aria-label="Slide controls">
-        <button type="button" data-slide-prev>Prev</button>
-        <button type="button" data-slide-next>Next</button>
-      </nav>
-    </main>
-    <script src="slides.js"></script>
-  </body>
-</html>`);
-await build({
-  entryPoints: ["src/slides-demo.ts"],
-  bundle: true,
-  minify: true,
-  format: "iife",
-  outfile: "dist/slides-demo/slides.js",
-});
 await build({
   entryPoints: ["src/plan-popup.ts"],
   bundle: true,

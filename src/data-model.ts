@@ -1,4 +1,5 @@
 import type { gsap } from "gsap";
+import type { SlideGenerator } from "./slides.js";
 
 export type ExperimentStatus = "done" | "planned";
 
@@ -35,6 +36,7 @@ export interface ExperimentPage {
   limitations: readonly string[];
   links?: readonly ExperimentLink[];
   animation?: (target: Element) => gsap.core.Timeline;
+  slides?: SlideGenerator;
 }
 
 export interface ExperimentMetadata {
