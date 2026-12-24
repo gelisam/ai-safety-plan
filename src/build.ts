@@ -139,7 +139,7 @@ await Promise.all(
             import { createSlides } from "./slides.ts";
             const target = document.querySelector("[data-slide-root] g");
             if (target instanceof SVGGElement && metadata.page?.slides) {
-              const controller = createSlides(target, metadata.page.slides);
+              const controller = createSlides(target, metadata.page.slides, metadata.icon);
               document.querySelector("[data-slide-prev]")
                 ?.addEventListener("click", controller.prev);
               document.querySelector("[data-slide-next]")

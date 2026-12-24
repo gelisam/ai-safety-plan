@@ -19,9 +19,32 @@ export interface SlideController {
 export const createSlides = (
   target: SVGGElement,
   slides: SlideGenerator,
+  icon: string,
 ): SlideController => {
   const tl = gsap.timeline({ paused: true });
   const root = d3.select(target);
+
+  const iconGroup = root
+    .append("g")
+    .attr("class", "large-icon")
+    .attr("fill", "none")
+    .attr("stroke-width", 1.5)
+    .attr("stroke-linecap", "round")
+    .attr("stroke-linejoin", "round")
+    .attr("transform", "translate(200 150) scale(2.5)");
+  iconGroup
+    .append("rect")
+    .attr("class", "icon-badge")
+    .attr("x", -26)
+    .attr("y", -26)
+    .attr("width", 52)
+    .attr("height", 52)
+    .attr("rx", 12);
+  iconGroup
+    .append("g")
+    .attr("class", "icon-art")
+    .attr("transform", "scale(1.4)")
+    .html(icon);
 
   let index = 0;
   const labels: string[] = [];
@@ -32,26 +55,36 @@ export const createSlides = (
     labels.push(label);
   };
 
-  let makeInvisible = false;
+  let makeInvisible = true;
   const append = <K extends keyof SVGElementTagNameMap>(type: K) => {
     const element = root.append<SVGElementTagNameMap[K]>(type as string);
-    if (makeInvisible) {
-      gsap.set(element.node(), { opacity: 0 });
+    gsap.set(element.node(), { opacity: 0, x: 400 });
+    if (!makeInvisible) {
+      tl.to(element.node(), {
+        opacity: 1,
+        x: 0,
+        duration: 0.8,
+        ease: "power2.inOut",
+      }, 0);
     }
     return element;
   };
   const ctx: SlideContext = {append, tl};
 
-  // Frame 0 is the elements which are created before the first yield, at the
-  // beginnning of the animations added before the first yield. Don't hide
-  // those elements, they should be visible unless the user sets their opacity.
+  tl.to(iconGroup.node(), {
+    opacity: 0,
+    x: -400,
+    duration: 0.8,
+    ease: "power2.inOut",
+  }, 0);
+
+  // Frame 0 is the experiment's large icon.
   makeInvisible = false;
   const iterator = slides(ctx);
   let result = iterator.next();
   addLabel(0);
 
-  // Frame 1 is the elements which are created before the first yield, at the
-  // end of the animations added before the first yield.
+  // Frame 1 is the first slide from the generator.
   addLabel(tl.duration());
 
   // Frame 2 is the elements which are created between the first yield and the
