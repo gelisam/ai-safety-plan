@@ -34,7 +34,7 @@ Small commits, one line each:
 - [x] Add `src/slides.ts` with a generator-based timeline builder, one label per `yield`. The builder can add element under `ctx.root`. The resulting animation has `prev()` and `next()` functions which reverse and play the timeline until the prev/next slide, stopping at both ends. Create a standalone page with the example animation below, to demonstrate how to use the library and attach it to an existing `<g>` and Prev/Next buttons.
 - [x] Add an optional `slides` field to the experiment metadata, shown in preference to `animation` when both are set. If so, include Prev/Next buttons which fit with the page's style. Left/Right arrow keys and Space also move the slide. Bundle each experiment's slides into `<experiment>/slides.js`, loaded from `../` on the experiment page. Move the demo to `verifying-sandbagging/slides.ts` and configure that experiment to show those demo slides.
 - [x] Automatically add slide 0, the experiment's large icon. The elements added by the generator start hidden and offscreen right, then the transition to slide 1 moves the large icon offscreen left and brings in the elements from offscreen right. Then slide 1 is the first slide from the generator.
-- [ ] Replace the example slides with the following, inspired from the looks of `verifying-sandbagging/animation.ts`:
+- [x] Replace the example slides with the following, inspired from the looks of `verifying-sandbagging/animation.ts`:
     * Is the model bad at math?
         "Please add 2+2" 5 vs 4❌
     * Or is it sandbagging?
