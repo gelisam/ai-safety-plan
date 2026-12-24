@@ -11,7 +11,7 @@
           <div class="visual-grid"></div>
           <span class="orbit orbit-two"></span>
           <span class="orbit orbit-three"></span>
-<% if (it.slides) { %>
+<% if (it.hasSlides) { %>
           <svg class="detail-figure-animation" data-slide-root viewBox="0 0 400 300" role="img" aria-label="<%= it.title %>">
             <g></g>
           </svg>
@@ -71,7 +71,7 @@
 <% } %>
       </div>
       </div>
-<% if (it.slides) { %>
+<% if (it.hasSlides) { %>
       <script src="slides.js"></script>
 <% } else if (it.animated) { %>
       <script src="animation.js"></script>

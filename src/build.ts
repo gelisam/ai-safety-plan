@@ -101,14 +101,14 @@ const experimentPages = experiments.flatMap((experiment) =>
         {
           id: experiment.id,
           animated: "animation" in experiment.page,
-          slides: "slides" in experiment.page,
+          hasSlides: "slides" in experiment.page,
           html: eta.render("experiment", {
             siteName: siteConfig.name,
             title: experiment.title,
             status: experiment.status,
             icon: experiment.icon,
             animated: "animation" in experiment.page,
-            slides: "slides" in experiment.page,
+            hasSlides: "slides" in experiment.page,
             objective: experiment.page.objective.map(formatParagraph),
             simplifications: experiment.page.simplifications.map(formatParagraph),
             approach: experiment.page.approach.map(formatParagraph),
@@ -127,11 +127,11 @@ await Promise.all([
   copyFile("src/styles.css", "dist/styles.css"),
 ]);
 await Promise.all(
-  experimentPages.map(async ({ id, animated, slides, html: page }) => {
+  experimentPages.map(async ({ id, animated, hasSlides, html: page }) => {
     const directory = `dist/${id}`;
     await mkdir(directory, { recursive: true });
     await writeFile(`${directory}/index.html`, page);
-    if (slides) {
+    if (hasSlides) {
       await build({
         stdin: {
           contents: `
@@ -163,7 +163,7 @@ await Promise.all(
         outfile: `${directory}/slides.js`,
       });
     }
-    if (!animated || slides) return;
+    if (!animated || hasSlides) return;
     await build({
       stdin: {
         contents: `
