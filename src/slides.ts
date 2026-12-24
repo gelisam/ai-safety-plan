@@ -30,6 +30,7 @@ export const createSlides = (
     index += 1;
     tl.addLabel(label, t);
     labels.push(label);
+    tl.to({}, {duration: 0.01});
   };
 
   let makeInvisible = false;
