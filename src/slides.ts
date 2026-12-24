@@ -72,9 +72,8 @@ export const createSlides = (
     targetIndex = Math.max(0, Math.min(labels.length - 1, targetIndex));
     if (targetIndex === current) return;
     current = targetIndex;
+    // No duration or ease: play at the speed the author gave each tween.
     tl.tweenTo(labels[targetIndex], {
-      duration: 0.8,
-      ease: "power2.inOut",
       immediateRender: reverse,
     });
   };
