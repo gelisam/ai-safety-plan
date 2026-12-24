@@ -1,0 +1,9 @@
+{
+	"mcpServers": {
+		"mcp-cli": {
+			"type": "stdio",
+			"command": "mcp-cli",
+			"args": ["./.vscode/mcp-cli.json"]
+		}
+	}
+}

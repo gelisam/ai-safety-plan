@@ -1,0 +1,36 @@
+{
+  "commands": [
+    {
+      "name": "git-status",
+      "command": "git status"
+    },
+    {
+      "name": "git-merge",
+      "command": "git merge \"$COMMITISH\"",
+      "arguments": ["COMMITISH"]
+    },
+    {
+      "name": "git-add",
+      "command": "git add \"$FILE\"",
+      "arguments": ["FILE"]
+    },
+    {
+      "name": "git-commit",
+      "command": "git commit -m \"${COMMIT_MSG}\"",
+      "arguments": ["COMMIT_MSG"]
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck"
+    },
+    {
+      "name": "build",
+      "command": "npm run build"
+    },
+    {
+      "name": "serve",
+      "command": "npm run serve",
+      "repl": true
+    }
+  ]
+}
