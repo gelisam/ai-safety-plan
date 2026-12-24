@@ -136,10 +136,10 @@ await Promise.all(
         stdin: {
           contents: `
             import { metadata } from "./experiments/${id}.ts";
-            import { createSlides } from "./slides.ts";
+            import { createSlidesWithIcon } from "./slides-with-icon.js";
             const target = document.querySelector("[data-slide-root] g");
             if (target instanceof SVGGElement && metadata.page?.slides) {
-              const controller = createSlides(target, metadata.page.slides, metadata.icon);
+              const controller = createSlidesWithIcon(target, metadata.page.slides, metadata.icon);
               document.querySelector("[data-slide-prev]")
                 ?.addEventListener("click", controller.prev);
               document.querySelector("[data-slide-next]")
