@@ -3,7 +3,8 @@ import { gsap } from "gsap";
 
 export interface SlideContext {
   append<K extends keyof SVGElementTagNameMap>(
-    type: K
+    type: K,
+    visible?: boolean
   ): d3.Selection<SVGElementTagNameMap[K], unknown, null, undefined>;
   tl: gsap.core.Timeline;
 }
@@ -33,33 +34,37 @@ export const createSlides = (
     tl.to({}, {duration: 0.01});
   };
 
-  let makeInvisible = false;
-  const append = <K extends keyof SVGElementTagNameMap>(type: K) => {
+  const append = <K extends keyof SVGElementTagNameMap>(type: K, visible: boolean | undefined) => {
     const element = root.append<SVGElementTagNameMap[K]>(type as string);
-    if (makeInvisible) {
+    if (visible === false) {
       gsap.set(element.node(), { opacity: 0 });
+    } else if (visible === undefined) {
+      if (index === 0) {
+        // Don't hide the elements from the first slide, they should be visible
+        // unless the user sets their opacity.
+      } else {
+        // Do hide the elements from later slides, otherwise they will be
+        // visible too early.
+        gsap.set(element.node(), { opacity: 0 });
+      }
     }
     return element;
   };
   const ctx: SlideContext = {append, tl};
 
-  // Frame 0 is the elements which are created before the first yield, at the
-  // beginnning of the animations added before the first yield. Don't hide
-  // those elements, they should be visible unless the user sets their opacity.
-  makeInvisible = false;
+  // Slide 0 is the elements which are created before the first yield, at the
+  // beginnning of the animations added before the first yield.
   const iterator = slides(ctx);
   let result = iterator.next();
   addLabel(0);
 
-  // Frame 1 is the elements which are created before the first yield, at the
+  // Slide 1 is the elements which are created before the first yield, at the
   // end of the animations added before the first yield.
   addLabel(tl.duration());
 
-  // Frame 2 is the elements which are created between the first yield and the
+  // Slide 2 is the elements which are created between the first yield and the
   // second yield, at the end of the animations added between those two yields,
-  // etc. Do hide those elements, otherwise they will be visible during earlier
-  // slides.
-  makeInvisible = true;
+  // etc.
   while (!result.done) {
     result = iterator.next();
     addLabel(tl.duration());
