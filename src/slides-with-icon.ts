@@ -35,6 +35,8 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
       0,
     );
 
+    yield;
+
     // Elements created before the first yield of the wrapped generator slide
     // in from the right during the transition from the icon to slide 1.
     let inFirstSegment = true;
