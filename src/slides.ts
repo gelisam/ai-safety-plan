@@ -79,7 +79,7 @@ export const createSlides = (
     current = targetIndex;
     tl.tweenTo(labels[targetIndex], {
       duration: 0.8,
-      ease: "power2.inOut",
+      ease: "none",
       immediateRender: reverse,
     });
   };
