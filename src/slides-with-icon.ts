@@ -14,8 +14,7 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
       .attr("fill", "none")
       .attr("stroke-width", 1.5)
       .attr("stroke-linecap", "round")
-      .attr("stroke-linejoin", "round")
-      .attr("transform", "translate(200 150) scale(2.5)");
+      .attr("stroke-linejoin", "round");
     iconGroup
       .append("rect")
       .attr("class", "icon-badge")
@@ -29,9 +28,16 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
       .attr("class", "icon-art")
       .attr("transform", "scale(1.4)")
       .html(icon);
+    const slideW = 400;
+    const slideH = 300;
+    const iconX = slideW / 2;
+    const iconY = slideH / 2;
+    const slideDuration = 0.8;
+    const slideEase = "none";
+    gsap.set(iconGroup.node(), { scale: 2.5, x: iconX, y: iconY });
     ctx.tl.to(
       iconGroup.node(),
-      { x: -400, duration: 0.8, ease: "none" },
+      { x: iconX - slideW, duration: slideDuration, ease: slideEase },
       0,
     );
 
@@ -48,10 +54,10 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
           ctx.append(type, inFirstSegment) :
           ctx.append(type, visible);
         if (inFirstSegment) {
-          gsap.set(element.node(), { x: 400 });
+          gsap.set(element.node(), { x: slideW });
           ctx.tl.to(
             element.node(),
-            { x: 0, duration: 0.8, ease: "none" },
+            { x: 0, duration: slideDuration, ease: slideEase },
             0,
           );
         }
