@@ -31,7 +31,7 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
       .html(icon);
     ctx.tl.to(
       iconGroup.node(),
-      { opacity: 0, x: -400, duration: 0.8, ease: "power2.inOut" },
+      { x: -400, duration: 0.8, ease: "power2.inOut" },
       0,
     );
 
@@ -42,13 +42,16 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
     let inFirstSegment = true;
     const slideCtx: SlideContext = {
       tl: ctx.tl,
-      append: (type) => {
-        const element = ctx.append(type);
-        gsap.set(element.node(), { opacity: 0, x: 400 });
+      append: (type, visible) => {
+        const element =
+          (visible === undefined) ?
+          ctx.append(type, inFirstSegment) :
+          ctx.append(type, visible);
+        gsap.set(element.node(), { x: 400 });
         if (inFirstSegment) {
           ctx.tl.to(
             element.node(),
-            { opacity: 1, x: 0, duration: 0.8, ease: "power2.inOut" },
+            { x: 0, duration: 0.8, ease: "power2.inOut" },
             0,
           );
         }
