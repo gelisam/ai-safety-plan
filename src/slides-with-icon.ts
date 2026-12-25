@@ -31,7 +31,7 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
       .html(icon);
     ctx.tl.to(
       iconGroup.node(),
-      { x: -400, duration: 0.8, ease: "power2.inOut" },
+      { x: -400, duration: 0.8, ease: "none" },
       0,
     );
 
@@ -51,7 +51,7 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
         if (inFirstSegment) {
           ctx.tl.to(
             element.node(),
-            { x: 0, duration: 0.8, ease: "power2.inOut" },
+            { x: 0, duration: 0.8, ease: "none" },
             0,
           );
         }
