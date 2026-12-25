@@ -47,8 +47,8 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
           (visible === undefined) ?
           ctx.append(type, inFirstSegment) :
           ctx.append(type, visible);
-        gsap.set(element.node(), { x: 400 });
         if (inFirstSegment) {
+          gsap.set(element.node(), { x: 400 });
           ctx.tl.to(
             element.node(),
             { x: 0, duration: 0.8, ease: "none" },
