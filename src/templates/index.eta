@@ -36,7 +36,7 @@
         <div><p class="eyebrow"><span class="section-number">02 <span>／</span> </span> THE ROADMAP</p></div>
         <div class="map-panel">
           <div class="panel-topline"><span><span class="blue-square"></span> Research experiments on formally verifying weights</span><span>RESEARCH PLAN</span></div>
-      <svg id="plan-map" width="960" height="640" viewBox="0 0 960 640" style="max-width: 100%; height: auto" role="img" aria-labelledby="plan-map-title plan-map-description">
+      <svg id="plan-map" width="960" height="640" viewBox="0 0 960 640" style="max-width: 100%; height: auto" role="group" aria-label="Research plan map" aria-describedby="plan-map-description">
         <desc id="plan-map-description">Model complexity increases from toy model to LLM. Safety property complexity increases from output is always within safe range to euccessor models remain aligned. Arrows point from prerequisite experiments to experiments that depend on them.</desc>
         <defs>
           <marker id="prerequisite-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
@@ -82,19 +82,20 @@
           <text x="135" y="82">Safety property</text>
           <text x="135" y="100">complexity</text>
         </g>
-<% for (const { id, title, status, icon, explanation, x, y } of it.experimentIcons) { %>
-        <g class="experiment-icon <%= status %>" data-experiment="<%= id %>" data-status="<%= status %>" data-title="<%= title %>" data-explanation="<%= explanation %>" aria-label="<%= title %>: <%= explanation %>" transform="translate(<%= x %> <%= y %>)">
+<% for (const { id, title, status, icon, explanation, page, x, y } of it.experimentIcons) { %>
+        <g class="experiment-icon <%= status %>" data-experiment="<%= id %>" data-status="<%= status %>" data-title="<%= title %>" data-explanation="<%= explanation %>" data-href="<%= page ? `./${id}/index.html` : '' %>" role="button" tabindex="0" aria-label="<%= title %>: <%= explanation %>" transform="translate(<%= x %> <%= y %>)">
           <title><%= title %></title>
           <rect class="icon-badge" x="-26" y="-26" width="52" height="52" rx="12"/>
           <g class="icon-art" transform="scale(1.4)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><%~ icon %></g>
         </g>
 <% } %>
       </svg>
-      <div id="experiment-popup" class="experiment-popup" role="tooltip" aria-hidden="true">
+      <div id="experiment-popup" class="experiment-popup" role="dialog" aria-labelledby="experiment-popup-title" aria-hidden="true">
         <button class="experiment-popup-close" type="button" aria-label="Close experiment popup">×</button>
         <div class="experiment-popup-status"></div>
-        <strong class="experiment-popup-title"></strong>
+        <strong id="experiment-popup-title" class="experiment-popup-title"></strong>
         <p class="experiment-popup-explanation"></p>
+        <a class="experiment-popup-link" hidden>VIEW EXPERIMENT <span aria-hidden="true">↗</span></a>
       </div>
           <div class="panel-bottomline"><span><span class="legend-dot"></span> Completed <span class="legend-dot planned"></span> Planned</span><span><svg class="prerequisite-arrow-legend" viewBox="0 0 20 10" aria-hidden="true"><path class="shaft" d="M 0 5 H 10"/><path class="head" d="M 10 0 L 20 5 L 10 10 z"/></svg> Prerequisite for</span></div>
         </div>
