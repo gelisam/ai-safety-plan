@@ -15,6 +15,8 @@ export interface SlideController {
   timeline: gsap.core.Timeline;
   prev: () => void;
   next: () => void;
+  canPrev: () => boolean;
+  canNext: () => boolean;
 }
 
 export const createSlides = (
@@ -88,5 +90,7 @@ export const createSlides = (
     timeline: tl,
     prev: () => seek(current - 1, true),
     next: () => seek(current + 1, false),
+    canPrev: () => current > 0,
+    canNext: () => current < labels.length - 1,
   };
 };

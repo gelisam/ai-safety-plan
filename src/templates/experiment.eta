@@ -16,8 +16,8 @@
             <g></g>
           </svg>
           <nav class="slide-controls" aria-label="Slide controls">
-            <button type="button" data-slide-prev>Prev</button>
-            <button type="button" data-slide-next>Next</button>
+            <button type="button" class="is-hidden" data-slide-prev>Prev</button>
+            <button type="button" class="is-hidden" data-slide-next>Next</button>
           </nav>
 <% } else if (it.animated) { %>
           <svg class="detail-figure-animation" data-animation viewBox="0 0 400 300" role="img" aria-label="<%= it.title %>"></svg>

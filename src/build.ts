@@ -141,19 +141,26 @@ await Promise.all(
             const target = document.querySelector("[data-slide-root] g");
             if (target instanceof SVGGElement && metadata.page?.slides) {
               const controller = createSlidesWithIcon(target, metadata.page.slides, metadata.icon);
-              document.querySelector("[data-slide-prev]")
-                ?.addEventListener("click", controller.prev);
-              document.querySelector("[data-slide-next]")
-                ?.addEventListener("click", controller.next);
+              const prevButton = document.querySelector("[data-slide-prev]");
+              const nextButton = document.querySelector("[data-slide-next]");
+              const updateButtons = () => {
+                if (prevButton) prevButton.classList.toggle("is-hidden", !controller.canPrev());
+                if (nextButton) nextButton.classList.toggle("is-hidden", !controller.canNext());
+              };
+              const prev = () => { controller.prev(); updateButtons(); };
+              const next = () => { controller.next(); updateButtons(); };
+              prevButton?.addEventListener("click", prev);
+              nextButton?.addEventListener("click", next);
               window.addEventListener("keydown", (event) => {
-                if (event.key === "ArrowLeft") controller.prev();
+                if (event.key === "ArrowLeft") prev();
                 if (event.key === "ArrowRight" || event.key === " ") {
                   event.preventDefault();
-                  controller.next();
+                  next();
                 }
               });
               document.querySelector("[data-slide-root]")
-                ?.addEventListener("click", controller.next);
+                ?.addEventListener("click", next);
+              updateButtons();
             }`,
           resolveDir: "src",
           loader: "ts",

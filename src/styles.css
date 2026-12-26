@@ -163,7 +163,8 @@ main { margin-bottom: 50px; }
 .detail-figure .orbit-three { width: 88%; aspect-ratio: 1; height: auto; }
 .detail-figure-animation { position: relative; width: 100%; height: 100%; }
 .slide-controls { position: absolute; inset: 0; pointer-events: none; }
-.slide-controls button { position: absolute; top: 50%; transform: translateY(-50%); padding: 16px 8px; font: 700 0px ui-monospace, monospace; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 3px; appearance: none; cursor: pointer; pointer-events: auto; transition: background .15s, border-color .15s; }
+.slide-controls button { position: absolute; top: 50%; transform: translateY(-50%); padding: 16px 8px; font: 700 0px ui-monospace, monospace; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 3px; appearance: none; cursor: pointer; pointer-events: auto; transition: opacity .2s, visibility .2s, background .15s, border-color .15s; }
+.slide-controls button.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .slide-controls button::before { content: ""; display: block; width: 12px; height: 24px; background: var(--muted); transition: background .15s; }
 .slide-controls button:hover::before, .slide-controls button:focus-visible::before { background: var(--text); }
 .slide-controls [data-slide-prev] { left: 0; }
