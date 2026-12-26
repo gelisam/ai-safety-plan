@@ -37,7 +37,7 @@
         <div class="map-panel">
           <div class="panel-topline"><span><span class="blue-square"></span> Research experiments on formally verifying weights</span><span>RESEARCH PLAN</span></div>
       <svg id="plan-map" width="960" height="640" viewBox="0 0 960 640" style="max-width: 100%; height: auto" role="group" aria-label="Research plan map" aria-describedby="plan-map-description">
-        <desc id="plan-map-description">Model complexity increases from toy model to LLM. Safety property complexity increases from output is always within safe range to euccessor models remain aligned. Arrows point from prerequisite experiments to experiments that depend on them.</desc>
+        <desc id="plan-map-description">Model complexity increases from toy model to LLM. Safety property complexity increases from output is always within safe range to successor models remain aligned. Arrows point from prerequisite experiments to experiments that depend on them.</desc>
         <defs>
           <marker id="prerequisite-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
