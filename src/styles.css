@@ -98,7 +98,7 @@ h1, h2, h3, p { margin-top: 0; }
   visibility: hidden;
   pointer-events: none;
   transform: translateY(4px);
-  transition: opacity .12s ease, transform .12s ease, visibility .12s;
+  transition: opacity .12s ease, transform .12s ease;
 }
 .experiment-popup.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
 .experiment-popup-close {
@@ -125,6 +125,10 @@ h1, h2, h3, p { margin-top: 0; }
 .experiment-popup-status.planned { color: var(--muted); }
 .experiment-popup-title { display: block; font-size: 14px; line-height: 1.35; }
 .experiment-popup-explanation { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.experiment-popup-link { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; color: var(--muted); font: 700 10px ui-monospace, monospace; letter-spacing: .08em; text-decoration: none; }
+.experiment-popup-link[hidden] { display: none; }
+.experiment-popup-link span { color: var(--highlight); font-size: 15px; }
+.experiment-popup-link:hover, .experiment-popup-link:focus-visible { color: var(--text); }
 .experiment-grid { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .experiment-card { min-height: 190px; height: 100%; padding: 22px; display: flex; flex-direction: column; border: 1px solid var(--border); background: var(--surface); }
 a.experiment-card { text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }

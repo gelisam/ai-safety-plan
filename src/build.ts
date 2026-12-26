@@ -75,6 +75,7 @@ const experimentIcons = experiments.map((experiment) => ({
   status: experiment.status,
   icon: experiment.icon,
   explanation: experiment.popup.explanation,
+  page: experiment.page,
   ...experimentPosition(experiment),
 }));
 const eta = new Eta({ views: "src/templates" });
