@@ -180,6 +180,7 @@ main { margin-bottom: 50px; }
 .detail-section:last-child { border-bottom: 0; }
 .detail-section h2 { margin: 0; font-size: 20px; line-height: 1.3; }
 .detail-number { display: block; margin-bottom: 14px; color: var(--highlight); font: 700 10px ui-monospace, monospace; letter-spacing: .1em; }
+.detail-slash { display: none; color: var(--muted); }
 .detail-body { max-width: 720px; }
 .detail-body p, .detail-body li { color: var(--muted); font-size: 14px; line-height: 1.85; }
 .detail-body p { margin-bottom: 18px; }.detail-body p:last-child { margin-bottom: 0; }
@@ -198,6 +199,7 @@ main { margin-bottom: 50px; }
   .section { padding-top: 75px; }.section-heading { display: block; }.section-heading > p { margin-top: 20px; }
   .experiments-section { padding-top: 12px; }
   .detail-hero, .detail-section { grid-template-columns: 1fr; }.detail-hero { gap: 40px; }.detail-section { gap: 18px; }
+  .detail-section h2 .detail-number { display: inline; margin-bottom: 0; vertical-align: middle; vertical-align: middle; padding-bottom: 3px; }.detail-slash { display: inline; }
   .experiment-grid { grid-template-columns: repeat(2, 1fr); }.animation-section { margin: 75px 0; flex-wrap: wrap; }
 }
 @media (max-width: 520px) {

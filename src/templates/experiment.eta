@@ -42,7 +42,7 @@
 <% if (items.length > 0) { %>
 <% number += 1 %>
         <section class="detail-section">
-          <h2><span class="detail-number"><%= String(number).padStart(2, "0") %></span><%= heading %></h2>
+          <h2><span class="detail-number"><%= String(number).padStart(2, "0") %></span><span class="detail-slash" aria-hidden="true"> ／ </span><%= heading %></h2>
           <div class="detail-body">
 <% if (bulleted) { %>
             <ul>
@@ -61,7 +61,7 @@
 <% } %>
 <% if (it.links.length > 0) { %>
         <section class="detail-section">
-          <h2><span class="detail-number"><%= String(number + 1).padStart(2, "0") %></span>Links</h2>
+          <h2><span class="detail-number"><%= String(number + 1).padStart(2, "0") %></span><span class="detail-slash" aria-hidden="true"> ／ </span>Links</h2>
           <div class="detail-body detail-links">
 <% for (const { label, url } of it.links) { %>
             <a href="<%= url %>"><%= label %> <span aria-hidden="true">↗</span></a>
