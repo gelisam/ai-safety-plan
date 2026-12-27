@@ -6,8 +6,44 @@ import {
   type SlideGenerator,
 } from "./slides.js";
 
+// Mirrors the dark `.detail-figure` background, the `.visual-grid` and the
+// `.orbit-two`/`.orbit-three` styles from styles.css, in the slide SVG's
+// 400x300 coordinate system. The base color is `rgba(21, 28, 44, .45)` over the
+// page background `#0b0f17`.
+const backgroundArt = `
+<defs>
+  <radialGradient id="icon-slide-glow" cx="200" cy="150" r="155" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#1d4ed8" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#1d4ed8" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="icon-slide-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+    <path d="M 25 0 H 0 V 25" fill="none" stroke="rgba(59, 80, 120, .55)" stroke-width="1"/>
+  </pattern>
+  <radialGradient id="icon-slide-grid-fade" gradientUnits="userSpaceOnUse" cx="200" cy="150" r="176">
+    <stop offset="0" stop-color="#525252"/>
+    <stop offset=".34" stop-color="#525252"/>
+    <stop offset=".57" stop-color="#616161"/>
+    <stop offset=".7" stop-color="#404040"/>
+    <stop offset=".85" stop-color="#1a1a1a"/>
+    <stop offset="1" stop-color="#000"/>
+  </radialGradient>
+  <mask id="icon-slide-grid-mask">
+    <rect x="13" y="13" width="374" height="274" fill="url(#icon-slide-grid-fade)"/>
+  </mask>
+</defs>
+<rect width="400" height="300" fill="#101520"/>
+<rect width="400" height="300" fill="url(#icon-slide-glow)"/>
+<rect x="13" y="13" width="374" height="274" fill="url(#icon-slide-grid)" mask="url(#icon-slide-grid-mask)"/>
+<circle cx="200" cy="150" r="124" fill="none" stroke="rgba(59, 130, 246, .25)" stroke-dasharray="3 2"/>
+<circle cx="200" cy="150" r="176" fill="none" stroke="rgba(59, 130, 246, .13)"/>
+`;
+
 const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
   function* (ctx) {
+    const backgroundGroup = ctx
+      .append("g")
+      .attr("class", "icon-slide-background")
+      .html(backgroundArt);
     const iconGroup = ctx
       .append("g")
       .attr("class", "large-icon")
@@ -38,6 +74,11 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
     ctx.tl.to(
       iconGroup.node(),
       { x: iconX - slideW, duration: slideDuration, ease: slideEase },
+      0,
+    );
+    ctx.tl.to(
+      backgroundGroup.node(),
+      { x: -slideW, duration: slideDuration, ease: slideEase },
       0,
     );
 

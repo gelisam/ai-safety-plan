@@ -8,9 +8,11 @@
           <p class="detail-lead"><%~ it.objective[0] %></p>
         </div>
         <figure class="detail-figure <%= it.status %>">
+<% if (!it.hasSlides) { %>
           <div class="visual-grid"></div>
           <span class="orbit orbit-two"></span>
           <span class="orbit orbit-three"></span>
+<% } %>
 <% if (it.hasSlides) { %>
           <svg class="detail-figure-animation" data-slide-root viewBox="0 0 400 300" role="img" aria-label="<%= it.title %>">
             <g></g>
