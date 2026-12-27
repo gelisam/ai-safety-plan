@@ -40,6 +40,12 @@ const backgroundArt = `
 
 const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
   function* (ctx) {
+    ctx
+      .append("rect")
+      .attr("class", "slide-light-background")
+      .attr("width", 400)
+      .attr("height", 300)
+      .attr("fill", "#e2e8f0");
     const backgroundGroup = ctx
       .append("g")
       .attr("class", "icon-slide-background")
