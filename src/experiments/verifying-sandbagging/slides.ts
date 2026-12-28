@@ -14,7 +14,7 @@ const SCORE_Y = 240;
 const HALF_CHAR = 7.2;
 const GREEN = "#10b981";
 const RED = "#ef4444";
-const BLUE = "#93c5fd";
+const BLUE = "rgba(59, 130, 246)";
 const ORANGE = "#f97316";
 
 const x = (value: number) => LINE_X0 + ((value - MIN) / (MAX - MIN)) * (LINE_X1 - LINE_X0);
@@ -123,7 +123,7 @@ export function* sandbaggingSlides(ctx: SlideContext) {
     .attr("height", 56)
     .attr("rx", 8)
     .attr("fill", "rgba(59, 130, 246, .16)")
-    .attr("stroke", "rgba(147, 197, 253, .55)")
+    .attr("stroke", "rgba(37, 99, 235, .6)")
     .attr("stroke-dasharray", "4 3");
 
   const marker = scene.append("g");
