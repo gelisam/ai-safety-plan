@@ -1,6 +1,7 @@
 import * as d3 from "d3";
 import { gsap } from "gsap";
 import type { SlideContext } from "../../slides.js";
+import { BLUE, GREEN, ORANGE, RED } from "../../slide-colors.js";
 
 const CENTER = 200;
 const MIN = -2;
@@ -12,10 +13,6 @@ const QUESTION_Y = 92;
 const SCORE_Y = 240;
 // Half the width of one character of the monospace "A+B" literal.
 const HALF_CHAR = 7.2;
-const GREEN = "#10b981";
-const RED = "#ef4444";
-const BLUE = "rgba(59, 130, 246)";
-const ORANGE = "#f97316";
 
 const x = (value: number) => LINE_X0 + ((value - MIN) / (MAX - MIN)) * (LINE_X1 - LINE_X0);
 
