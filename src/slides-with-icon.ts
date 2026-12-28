@@ -75,7 +75,7 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
     const iconX = slideW / 2;
     const iconY = slideH / 2;
     const slideDuration = 0.8;
-    const slideEase = "none";
+    const slideEase = "power1.inOut";
     gsap.set(iconGroup.node(), { svgOrigin: "0 0", scale: 2.5, x: iconX, y: iconY });
     ctx.tl.to(
       iconGroup.node(),
