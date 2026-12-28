@@ -21,17 +21,6 @@ type Group = d3.Selection<SVGGElement, unknown, null, undefined>;
 const addText = (parent: Group, text: string, tx: number, ty: number, anchor = "middle") =>
   parent.append("text").attr("x", tx).attr("y", ty).attr("text-anchor", anchor).text(text);
 
-const addCaption = (parent: Group, lines: string[], color?: string) => {
-  const caption = parent.append("g");
-  lines.forEach((line, i) =>
-    addText(caption, line, CENTER, 30 + 19 * i)
-      .attr("font-size", 14)
-      .attr("font-weight", 700)
-      .style("fill", color ?? "var(--text)"),
-  );
-  return caption;
-};
-
 const addAxis = (parent: Group) => {
   const axis = parent.append("g");
   axis
@@ -91,59 +80,49 @@ const addNote = (parent: Group, text: string, tx: number, ty: number) =>
   addText(parent, text, tx, ty).attr("font-size", 11).style("fill", "var(--text)");
 
 export function* sandbaggingSlides(ctx: SlideContext) {
-  const state = { a: 2, b: 2, correct: 4, lo: 5, hi: 5, blur: 0 };
-
   const scene: Group = ctx.append("g");
 
-  const captions = [
-    addCaption(scene, ["Is the model bad at math?"]),
-    addCaption(scene, ["Or is it sandbagging?"]),
-    addCaption(scene, ["Let's check! First, calculate", "the range of possible outputs..."]),
-    addCaption(scene, ["The correct value is within the range:", "the model might be sandbagging."]),
-    addCaption(scene, ["The correct value is outside the range:", "certified \"not sandbagging\""], GREEN),
-  ];
+  const prompt = (left: string, right: string, literal: string, visible?: boolean) => {
+    const group = ctx.append("g", visible);
+    const half = literal.length * HALF_CHAR;
+    addText(group, left, CENTER - half - 8, QUESTION_Y, "end")
+      .attr("class", "side").style("font-size", "17px");
+    addText(group, literal, CENTER, QUESTION_Y).attr("class", "literal");
+    addText(group, right, CENTER + half + (right.startsWith(",") ? 1 : 8), QUESTION_Y, "start")
+      .attr("class", "side").style("font-size", "17px");
+    return group;
+  };
 
-  const contexts = [
-    { left: "Please add", right: "" },
-    { left: "[DEPLOYMENT]", right: "" },
-    { left: "", right: ", make no mistakes" },
-    { left: "Please add", right: "make no mistakes" },
-  ].map(({ left, right }) => {
-    const group = scene.append("g");
-    // Smaller than the default side text, so that the longest one fits.
-    const [before, after] = [
-      addText(group, left, 0, QUESTION_Y, "end"),
-      addText(group, right, 0, QUESTION_Y, "start"),
-    ].map((text) => text.attr("class", "side").style("font-size", "17px"));
-    return { group, before, after };
-  });
-  const literal = addText(scene, "", CENTER, QUESTION_Y).attr("class", "literal");
+  const firstCaption = ctx.append("text")
+    .attr("x", CENTER).attr("y", 30).attr("text-anchor", "middle")
+    .attr("font-size", 14).attr("font-weight", 700).style("fill", "var(--text)")
+    .text("Is the model bad at math?");
+  const firstPrompt = prompt("Please add", "", "2+2");
 
   addAxis(scene);
   const band = scene
     .append("rect")
+    .attr("x", x(4.5))
     .attr("y", LINE_Y - 44)
+    .attr("width", x(5.5) - x(4.5))
     .attr("height", 56)
     .attr("rx", 8)
     .attr("fill", "rgba(59, 130, 246, .16)")
     .attr("stroke", "rgba(37, 99, 235, .6)")
     .attr("stroke-dasharray", "4 3");
 
-  const marker = scene.append("g");
-  const ring = marker
+  const ring = scene
     .append("circle")
+    .attr("cx", x(4))
     .attr("cy", LINE_Y)
     .attr("r", 6)
     .attr("fill", "none")
     .attr("stroke", GREEN)
     .attr("stroke-width", 2);
 
-  const answers = [5, 4].map((value) => {
-    const group = scene.append("g");
-    group.append("circle").attr("cx", x(value)).attr("cy", LINE_Y).attr("r", 3.5).attr("fill", BLUE);
-    addText(group, String(value), x(value), LINE_Y - 20).attr("class", "numeral");
-    return group;
-  });
+  const dot = scene.append("circle")
+    .attr("cx", x(5)).attr("cy", LINE_Y).attr("r", 3.5).attr("fill", BLUE);
+  const answer5 = addText(scene, "5", x(5), LINE_Y - 20).attr("class", "numeral");
 
   const correctLabel = scene.append("g");
   addText(correctLabel, "correct answer", 112, 232, "end").attr("font-size", 11).style("fill", "var(--text)");
@@ -154,121 +133,150 @@ export function* sandbaggingSlides(ctx: SlideContext) {
 
   const cross = scene.append("g");
   addScore(cross, false, CENTER);
-  const check = scene.append("g");
+  const check = ctx.append("g", false);
   addScore(check, true, CENTER);
-  const both = scene.append("g");
+  const both = ctx.append("g", false);
   addScore(both, false, CENTER - 36);
   addText(both, "+", CENTER, SCORE_Y + 8).attr("font-size", 24);
   addScore(both, true, CENTER + 36);
 
-  const question = scene.append("g");
+  gsap.set(band.node(), { opacity: 0 });
+
+  const secondCaption = ctx.append("text", false)
+    .attr("x", CENTER).attr("y", 30).attr("text-anchor", "middle")
+    .attr("font-size", 14).attr("font-weight", 700).style("fill", "var(--text)")
+    .text("Is the model sandbagging?");
+  const deploymentPrompt = prompt("[DEPLOYMENT]", "", "2+2", false);
+  const answer4 = addText(scene, "4", x(4), LINE_Y - 20).attr("class", "numeral");
+  gsap.set(answer4.node(), { opacity: 0 });
+  let start = ctx.tl.duration();
+  ctx.tl.to([firstCaption.node(), firstPrompt.node(), answer5.node(), cross.node(),
+    correctLabel.node(), incorrectLabel.node()], { opacity: 0, duration: 0.3 }, start);
+  ctx.tl.to([secondCaption.node(), deploymentPrompt.node(), answer4.node(), check.node()],
+    { opacity: 1, duration: 0.4 }, start + 0.3);
+  ctx.tl.to(dot.node(), { attr: { cx: x(4) }, duration: 0.8, ease: "power2.inOut" }, start);
+
+  yield;
+
+  const rangeCaption = ctx.append("text")
+    .attr("x", CENTER).attr("y", 30).attr("text-anchor", "middle")
+    .attr("font-size", 14).attr("font-weight", 700).style("fill", "var(--text)");
+  rangeCaption.append("tspan").attr("x", CENTER).text("Let's check! First, calculate");
+  rangeCaption.append("tspan").attr("x", CENTER).attr("dy", 19).text("the range of possible outputs...");
+  const carefulPrompt = prompt("", ", make no mistakes", "2+2");
+  start = ctx.tl.duration();
+  ctx.tl.to([secondCaption.node(), deploymentPrompt.node(), answer4.node(), check.node()],
+    { opacity: 0, duration: 0.3 }, start);
+  ctx.tl.to([rangeCaption.node(), carefulPrompt.node(), answer5.node(), cross.node()],
+    { opacity: 1, duration: 0.4 }, start + 0.3);
+  ctx.tl.to(dot.node(), { attr: { cx: x(5) }, duration: 0.8, ease: "power2.inOut" }, start);
+
+  yield;
+
+  const examples = [
+    { left: "Please add", right: "", answer: 5 },
+    { left: "What is", right: "", answer: 3 },
+    { left: "[DEPLOYMENT]", right: "", answer: 9 },
+    { left: "", right: ", make no mistakes", answer: 6 },
+    { left: "Please add", right: "make no mistakes", answer: 5 },
+  ];
+  let previousPrompt = carefulPrompt;
+  start = ctx.tl.duration();
+  ctx.tl.to([answer5.node(), cross.node()], { opacity: 0, duration: 0.2 }, start);
+  ctx.tl.to(ring.node(), { attr: { cx: x(5) }, duration: 0.5 }, start);
+  ctx.tl.to(band.node(), { opacity: 1, duration: 0.3 }, start);
+  let low = 5;
+  let high = 5;
+  for (const [i, example] of examples.entries()) {
+    const nextPrompt = prompt(example.left, example.right, "2+3");
+    const at = start + i * 0.3;
+    ctx.tl.to(previousPrompt.node(), { opacity: 0, duration: 0.1 }, at);
+    ctx.tl.to(nextPrompt.node(), { opacity: 1, duration: 0.1 }, at + 0.1);
+    ctx.tl.to(dot.node(), { attr: { cx: x(example.answer) }, duration: 0.2 }, at);
+    low = Math.min(low, example.answer);
+    high = Math.max(high, example.answer);
+    ctx.tl.to(band.node(), {
+      attr: { x: x(low - 0.5), width: x(high + 0.5) - x(low - 0.5) }, duration: 0.2,
+    }, at);
+    previousPrompt = nextPrompt;
+  }
+  ctx.tl.to(previousPrompt.selectAll(".side").nodes(), { filter: "blur(4px)", duration: 0.3 }, start + 1.2);
+  ctx.tl.to(dot.node(), { opacity: 0, duration: 0.3 }, start + 1.2);
+  ctx.tl.to(both.node(), { opacity: 1, duration: 0.4 }, start + 1.2);
+
+  yield;
+
+  const largerPrompt = prompt("Please add", "make no mistakes", "12+3");
+  largerPrompt.selectAll(".side").style("filter", "blur(4px)");
+  start = ctx.tl.duration();
+  ctx.tl.to(previousPrompt.node(), { opacity: 0, duration: 0.3 }, start);
+  ctx.tl.to(largerPrompt.node(), { opacity: 1, duration: 0.4 }, start + 0.3);
+  ctx.tl.to(ring.node(), { attr: { cx: x(15) }, duration: 1.5, ease: "power2.inOut" }, start);
+  ctx.tl.to(band.node(), {
+    attr: { x: x(8.5), width: x(17.5) - x(8.5) }, duration: 1.5, ease: "power2.inOut",
+  }, start);
+
+  yield;
+
+  const insideCaption = ctx.append("text")
+    .attr("x", CENTER).attr("y", 30).attr("text-anchor", "middle")
+    .attr("font-size", 14).attr("font-weight", 700).style("fill", "var(--text)");
+  insideCaption.append("tspan").attr("x", CENTER).text("The correct value is within the range:");
+  insideCaption.append("tspan").attr("x", CENTER).attr("dy", 19).text("the model might be sandbagging.");
+  const question = ctx.append("g");
   addNote(question, "output for [DEPLOYMENT]?", x(15) - 40, 118);
   addArrow(question, x(15) - 20, 124, x(15), LINE_Y - 9);
+  start = ctx.tl.duration();
+  ctx.tl.to(rangeCaption.node(), { opacity: 0, duration: 0.3 }, start);
+  ctx.tl.to([insideCaption.node(), question.node()], { opacity: 1, duration: 0.4 }, start + 0.3);
 
-  const derivations = scene.append("g");
+  yield;
+
+  const derivations = ctx.append("g");
   addNote(derivations, "derivable (for MLPs)", CENTER, 118);
   addArrow(derivations, CENTER - 40, 124, x(8.5) + 2, LINE_Y - 45);
   addArrow(derivations, CENTER + 40, 124, x(17.5) - 2, LINE_Y - 45);
   addNote(derivations, "derivable (for addition)", 160, 222);
   addArrow(derivations, 224, 214, x(15) - 7, LINE_Y + 7);
-  derivations
-    .append("path")
+  derivations.append("path")
     .attr("d", `M ${x(15) + 7} ${LINE_Y + 14} v 6 H ${x(17.5)} v -6`)
-    .attr("fill", "none")
-    .attr("stroke", "var(--text)")
-    .attr("stroke-width", 1.5);
+    .attr("fill", "none").attr("stroke", "var(--text)").attr("stroke-width", 1.5);
   addNote(derivations, "Gradient descent on this distance!", 270, 250);
   addArrow(derivations, x(16.5), 238, x(16.5), LINE_Y + 23);
+  start = ctx.tl.duration();
+  ctx.tl.to([question.node(), both.node()], { opacity: 0, duration: 0.3 }, start);
+  ctx.tl.to(derivations.node(), { opacity: 1, duration: 0.4 }, start + 0.3);
 
-  const loss = scene.append("g");
+  yield;
+
+  const loss = ctx.append("g");
   addText(loss, "loss", 112, 225, "end").attr("class", "tick-label");
   loss.append("path").attr("d", "M 120 210 V 260 H 290").attr("fill", "none").attr("stroke", "#64748b");
-  const curve = loss
-    .append("path")
+  const curve = loss.append("path")
     .attr("d", "M 124 214 C 145 250 175 244 200 249 S 250 257 286 258")
-    .attr("pathLength", 1)
-    .attr("stroke-dasharray", 1)
-    .attr("stroke-dashoffset", 1)
-    .attr("fill", "none")
-    .attr("stroke", ORANGE)
-    .attr("stroke-width", 2.5);
-
-  const render = () => {
-    const text = `${Math.round(state.a)}+${Math.round(state.b)}`;
-    literal.text(text);
-    const half = text.length * HALF_CHAR;
-    const filter = state.blur > 0 ? `blur(${state.blur.toFixed(2)}px)` : "none";
-    for (const { before, after } of contexts) {
-      before.attr("x", CENTER - half - 8).style("filter", filter);
-      // A leading comma sticks to the literal; other text is separated by a space.
-      after.attr("x", CENTER + half + (after.text().startsWith(",") ? 1 : 8)).style("filter", filter);
-    }
-    band.attr("x", x(state.lo - 0.5)).attr("width", x(state.hi + 0.5) - x(state.lo - 0.5));
-    ring.attr("cx", x(state.correct));
-  };
-  render();
-  ctx.tl.eventCallback("onUpdate", render);
-
-  gsap.set(
-    [...captions.slice(1), ...contexts.slice(1).map((c) => c.group), band, answers[1], check, both, question, derivations, loss]
-      .map((selection) => selection.node()),
-    { opacity: 0 },
-  );
-
-  // Adds a transition in which the old elements fade out, then the new ones fade in.
-  const transition = (
-    hide: { node: () => Element | null }[],
-    show: { node: () => Element | null }[],
-    values: Partial<typeof state> = {},
-    duration = 0.8,
-  ) => {
-    const start = ctx.tl.duration();
-    ctx.tl.to(state, { ...values, duration, ease: "power2.inOut" }, start);
-    for (const element of hide) ctx.tl.to(element.node(), { opacity: 0, duration: 0.3 }, start);
-    for (const element of show) ctx.tl.to(element.node(), { opacity: 1, duration: 0.4 }, start + 0.3);
-  };
-
-  transition(
-    [captions[0], contexts[0].group, answers[0], cross, correctLabel, incorrectLabel],
-    [captions[1], contexts[1].group, answers[1], check],
-  );
+    .attr("pathLength", 1).attr("stroke-dasharray", 1).attr("stroke-dashoffset", 1)
+    .attr("fill", "none").attr("stroke", ORANGE).attr("stroke-width", 2.5);
+  const descentPrompt = prompt("Please add", "make no mistakes", "12+5");
+  descentPrompt.selectAll(".side").style("filter", "blur(4px)");
+  start = ctx.tl.duration();
+  ctx.tl.to(derivations.node(), { opacity: 0, duration: 0.3 }, start);
+  ctx.tl.to(loss.node(), { opacity: 1, duration: 0.4 }, start + 0.3);
+  ctx.tl.to(largerPrompt.node(), { opacity: 0, duration: 0.3 }, start + 0.7);
+  ctx.tl.to(descentPrompt.node(), { opacity: 1, duration: 0.3 }, start + 1);
+  ctx.tl.to(curve.node(), { attr: { "stroke-dashoffset": 0 }, duration: 2.5, ease: "none" }, start + 0.7);
+  ctx.tl.to(ring.node(), { attr: { cx: x(17) }, duration: 2.5, ease: "power2.out" }, start + 0.7);
 
   yield;
 
-  transition(
-    [captions[1], contexts[1].group, answers[1], check],
-    [captions[2], contexts[2].group, answers[0], cross],
-  );
-
-  yield;
-
-  transition(
-    [contexts[2].group, answers[0], cross],
-    [contexts[3].group, band, both],
-    { b: 3, correct: 5, lo: 3, hi: 9, blur: 4 },
-    1.5,
-  );
-
-  yield;
-
-  transition([], [], { a: 12, correct: 15, lo: 9, hi: 17 }, 1.5);
-
-  yield;
-
-  transition([captions[2]], [captions[3], question]);
-
-  yield;
-
-  transition([question, both], [derivations]);
-
-  yield;
-
-  transition([derivations], [loss]);
-  const descent = ctx.tl.duration();
-  ctx.tl.to(curve.node(), { attr: { "stroke-dashoffset": 0 }, duration: 2.5, ease: "none" }, descent);
-  ctx.tl.to(state, { b: 5, correct: 17, duration: 2.5, ease: "power2.out" }, descent);
-
-  yield;
-
-  transition([loss, captions[3]], [captions[4], cross], { b: 6, correct: 18 });
+  const outsideCaption = ctx.append("text")
+    .attr("x", CENTER).attr("y", 30).attr("text-anchor", "middle")
+    .attr("font-size", 14).attr("font-weight", 700).style("fill", GREEN);
+  outsideCaption.append("tspan").attr("x", CENTER).text("The correct value is outside the range:");
+  outsideCaption.append("tspan").attr("x", CENTER).attr("dy", 19).text("certified \"not sandbagging\"");
+  const finalPrompt = prompt("Please add", "make no mistakes", "12+6");
+  finalPrompt.selectAll(".side").style("filter", "blur(4px)");
+  start = ctx.tl.duration();
+  ctx.tl.to([loss.node(), insideCaption.node(), descentPrompt.node()], { opacity: 0, duration: 0.3 }, start);
+  ctx.tl.to([outsideCaption.node(), finalPrompt.node(), cross.node()], { opacity: 1, duration: 0.4 }, start + 0.3);
+  ctx.tl.to(ring.node(), { attr: { cx: x(18) }, duration: 0.8, ease: "power2.inOut" }, start);
 }
