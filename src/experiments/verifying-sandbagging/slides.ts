@@ -68,16 +68,22 @@ const addScore = (parent: Group, correct: boolean, tx: number) =>
     .attr("stroke-linejoin", "round");
 
 const addArrow = (parent: Group, x1: number, y1: number, x2: number, y2: number) => {
-  const angle = Math.atan2(y2 - y1, x2 - x1);
+  // The control point is offset perpendicularly from the midpoint, so the arrow bows gently.
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const bend = 0.2 * length;
+  const cx = (x1 + x2) / 2 - ((y2 - y1) / length) * bend;
+  const cy = (y1 + y2) / 2 + ((x2 - x1) / length) * bend;
+  // The arrowhead follows the curve's tangent at its tip, which points from the control point to the end.
+  const angle = Math.atan2(y2 - cy, x2 - cx);
   const head = [-0.45, 0.45]
-    .map((spread) => `M ${x2} ${y2} l ${-7 * Math.cos(angle + spread)} ${-7 * Math.sin(angle + spread)}`)
+    .map((spread) => `M ${x2} ${y2} l ${-6 * Math.cos(angle + spread)} ${-6 * Math.sin(angle + spread)}`)
     .join(" ");
   parent
     .append("path")
-    .attr("d", `M ${x1} ${y1} L ${x2} ${y2} ${head}`)
+    .attr("d", `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2} ${head}`)
     .attr("fill", "none")
     .attr("stroke", "var(--text)")
-    .attr("stroke-width", 1.5)
+    .attr("stroke-width", 0.75)
     .attr("stroke-linecap", "round");
 };
 
