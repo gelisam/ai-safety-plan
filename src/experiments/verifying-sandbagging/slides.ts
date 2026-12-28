@@ -76,13 +76,13 @@ const addArrow = (parent: Group, x1: number, y1: number, x2: number, y2: number)
     .append("path")
     .attr("d", `M ${x1} ${y1} L ${x2} ${y2} ${head}`)
     .attr("fill", "none")
-    .attr("stroke", ORANGE)
+    .attr("stroke", "var(--text)")
     .attr("stroke-width", 1.5)
     .attr("stroke-linecap", "round");
 };
 
 const addNote = (parent: Group, text: string, tx: number, ty: number) =>
-  addText(parent, text, tx, ty).attr("font-size", 11).style("fill", ORANGE);
+  addText(parent, text, tx, ty).attr("font-size", 11).style("fill", "var(--text)");
 
 export function* sandbaggingSlides(ctx: SlideContext) {
   const state = { a: 2, b: 2, correct: 4, lo: 5, hi: 5, blur: 0 };
@@ -131,7 +131,6 @@ export function* sandbaggingSlides(ctx: SlideContext) {
     .attr("fill", "none")
     .attr("stroke", GREEN)
     .attr("stroke-width", 2);
-  const markerLabel = addText(marker, "", 0, LINE_Y + 33).attr("font-size", 11).style("fill", GREEN);
 
   const answers = [5, 4].map((value) => {
     const group = scene.append("g");
@@ -139,6 +138,13 @@ export function* sandbaggingSlides(ctx: SlideContext) {
     addText(group, String(value), x(value), LINE_Y - 20).attr("class", "numeral");
     return group;
   });
+
+  const correctLabel = scene.append("g");
+  addText(correctLabel, "correct answer", 112, 232, "end").attr("font-size", 11).style("fill", "var(--text)");
+  addArrow(correctLabel, 116, 222, x(4), LINE_Y + 9);
+  const incorrectLabel = scene.append("g");
+  addText(incorrectLabel, "model's incorrect answer", 160, 122, "start").attr("font-size", 11).style("fill", "var(--text)");
+  addArrow(incorrectLabel, 162, 128, x(5) + 4, LINE_Y - 5);
 
   const cross = scene.append("g");
   addScore(cross, false, CENTER);
@@ -163,7 +169,7 @@ export function* sandbaggingSlides(ctx: SlideContext) {
     .append("path")
     .attr("d", `M ${x(15) + 7} ${LINE_Y + 14} v 6 H ${x(17.5)} v -6`)
     .attr("fill", "none")
-    .attr("stroke", ORANGE)
+    .attr("stroke", "var(--text)")
     .attr("stroke-width", 1.5);
   addNote(derivations, "Gradient descent on this distance!", 270, 250);
   addArrow(derivations, x(16.5), 238, x(16.5), LINE_Y + 23);
@@ -193,7 +199,6 @@ export function* sandbaggingSlides(ctx: SlideContext) {
     }
     band.attr("x", x(state.lo - 0.5)).attr("width", x(state.hi + 0.5) - x(state.lo - 0.5));
     ring.attr("cx", x(state.correct));
-    markerLabel.attr("x", x(state.correct)).text(`correct: ${Math.round(state.correct)}`);
   };
   render();
   ctx.tl.eventCallback("onUpdate", render);
@@ -218,7 +223,7 @@ export function* sandbaggingSlides(ctx: SlideContext) {
   };
 
   transition(
-    [captions[0], contexts[0].group, answers[0], cross],
+    [captions[0], contexts[0].group, answers[0], cross, correctLabel, incorrectLabel],
     [captions[1], contexts[1].group, answers[1], check],
   );
 
@@ -248,11 +253,11 @@ export function* sandbaggingSlides(ctx: SlideContext) {
 
   yield;
 
-  transition([question, both, markerLabel], [derivations]);
+  transition([question, both], [derivations]);
 
   yield;
 
-  transition([derivations], [loss, markerLabel]);
+  transition([derivations], [loss]);
   const descent = ctx.tl.duration();
   ctx.tl.to(curve.node(), { attr: { "stroke-dashoffset": 0 }, duration: 2.5, ease: "none" }, descent);
   ctx.tl.to(state, { b: 5, correct: 17, duration: 2.5, ease: "power2.out" }, descent);
