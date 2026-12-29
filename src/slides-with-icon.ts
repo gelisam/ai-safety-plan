@@ -40,12 +40,6 @@ const backgroundArt = `
 
 const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
   function* (ctx) {
-    ctx
-      .append("rect")
-      .attr("class", "slide-light-background")
-      .attr("width", 400)
-      .attr("height", 300)
-      .attr("fill", "#e2e8f0");
     const backgroundGroup = ctx
       .append("g")
       .attr("class", "icon-slide-background")
@@ -88,10 +82,25 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
       0,
     );
 
+    // The wrapped generator's elements live in this group, on top of a white
+    // background, which slides in from the right during the transition from the
+    // icon to slide 1.
+    const slidesRoot = ctx.append("g").attr("class", "slides-root");
+    slidesRoot
+      .append("rect")
+      .attr("class", "slide-light-background")
+      .attr("width", slideW)
+      .attr("height", slideH)
+      .attr("fill", "#fff");
+    gsap.set(slidesRoot.node(), { x: slideW });
+    ctx.tl.to(
+      slidesRoot.node(),
+      { x: 0, duration: slideDuration, ease: slideEase },
+      0,
+    );
+
     yield;
 
-    // Elements created before the first yield of the wrapped generator slide
-    // in from the right during the transition from the icon to slide 1.
     let inFirstSegment = true;
     const slideCtx: SlideContext = {
       tl: ctx.tl,
@@ -100,14 +109,7 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
           (visible === undefined) ?
           ctx.append(type, inFirstSegment) :
           ctx.append(type, visible);
-        if (inFirstSegment) {
-          gsap.set(element.node(), { x: slideW });
-          ctx.tl.to(
-            element.node(),
-            { x: 0, duration: slideDuration, ease: slideEase },
-            0,
-          );
-        }
+        slidesRoot.node()!.appendChild(element.node()!);
         return element;
       },
     };
