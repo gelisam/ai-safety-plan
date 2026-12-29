@@ -1,6 +1,5 @@
 import type { ExperimentMetadata } from "../data-model.js";
 import { dark, light } from "../icons.js";
-import { animation } from "./verifying-sandbagging/animation.js";
 import { sandbaggingSlides } from "./verifying-sandbagging/slides.js";
 
 const icon = `
@@ -63,7 +62,6 @@ export const metadata = {
         url: "https://apartresearch.com/sprints/projects/sandbagging-detection-via-static-analysis-87ip",
       },
     ],
-    animation: animation,
     slides: sandbaggingSlides,
   },
 } satisfies ExperimentMetadata;
