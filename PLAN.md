@@ -51,7 +51,7 @@ Small commits, one line each:
     * The correct value is within the range: the model might be sandbagging. (Arrow to range ends: "derivable (for MLPs)") (arrow to correct value: "derivable (for addition)") (Arrow to gap between correct value and closest range end: "Gradient descent on this distance!")
     * Loss curve animates down
     * The correct value is outside the range: certified"not sandbagging"
-- [ ] Delete `animation.ts` and the `animation` field now that verifying-sandbagging uses slides.
+- [x] Delete `animation.ts` and the `animation` field now that verifying-sandbagging uses slides.
 - [ ] Add `wait(seconds)` to `anim.ts`.
 - [ ] Add `ctx.play(anim)` to `SlideContext`: calls within one segment run in parallel, and the segment ends at its `yield`.
 - [ ] Add `ctx.set(node, props)` to `SlideContext`: applies props at build time, before the timeline starts. Used for initial hidden state and offscreen offsets.
