@@ -64,7 +64,7 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
       .attr("class", "icon-art")
       .attr("transform", "scale(1.4)")
       .html(icon);
-    const slideW = 400;
+    const slideW = 401;
     const slideH = 300;
     const iconX = slideW / 2;
     const iconY = slideH / 2;
