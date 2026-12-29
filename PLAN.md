@@ -3,8 +3,11 @@
 - An experiment may define `slides` instead of `animation`. If both are set, slides are shown. The verifying-sandbagging page keeps `animation` until `slides.ts` reaches parity, and then `animation.ts` is deleted.
 - Slides are a library in `slides.ts`, reusable between experiments, inspired by Motion Canvas but built on GSAP.
 - A slide is a generator function. It runs once, at build time, to build a single GSAP timeline. Each `yield` is a pause point, and the code between yields is the transition into the next slide.
+- Each `yield` is followed by a fixed 0.01s gap, so a pause point sits strictly before the transition that leaves it. This keeps zero-duration transitions (e.g. a node appearing on Next) from being applied while paused on the current slide, and lets a slide with only node creation have a well-defined 0s transition.
 - Elements are created within the generator with d3 selections under a library-provided `<g>` root, and stay in scope after `yield`. Elements persist until the author removes or hides them.
-- Elements created in the generator start hidden and offscreen to the right. The first transition slides the large icon out to the left and the first slide in from the right.
+- `ctx.play(anim)` adds an animation to the current segment. Calls within one segment run in parallel from the segment's start, and the segment ends when its longest animation does. Use `seq` and `wait` to sequence animations within a call.
+- Nodes are created with plain d3 (`ctx.root.append(...)`, or `.append` on any group, so nesting works). Build-time initial state is set with `ctx.set(node, props)`, e.g. `ctx.set(node, { opacity: 0 })`, applied immediately rather than in the timeline. A node is visible unless the author calls `ctx.set` to hide it, so the common case of hidden-until-shown needs an explicit `ctx.set`. Appearance and entry effects (instant show, fade, slide from a side) are ordinary animations via `ctx.play`, not library options.
+- Slide 0 is the large icon, added by `slides-with-icon.ts`. The transition from slide 0 to slide 1 slides the icon out to the left and slides in the nodes added before the first `yield` from the right. Slide 1 is the first slide from the generator.
 - Prev reverses the timeline to the previous pause point. Next plays forward to the next one. Neither loops: both stop at the ends.
 - Transitions use an author-set duration and easing, with library defaults for tweens that omit them.
 - With `prefers-reduced-motion`, Prev and Next jump to the target slide without the intermediate transition. Without JavaScript, the large icon is shown, as when `animated` is false.
@@ -48,41 +51,58 @@ Small commits, one line each:
     * The correct value is within the range: the model might be sandbagging. (Arrow to range ends: "derivable (for MLPs)") (arrow to correct value: "derivable (for addition)") (Arrow to gap between correct value and closest range end: "Gradient descent on this distance!")
     * Loss curve animates down
     * The correct value is outside the range: certified"not sandbagging"
-- [ ] Delete `animation.ts` and the `animation` field once verifying-sandbagging runs on slides.
+- [ ] Delete `animation.ts` and the `animation` field now that verifying-sandbagging uses slides.
+- [ ] Add `wait(seconds)` to `anim.ts`.
+- [ ] Add `ctx.play(anim)` to `SlideContext`: calls within one segment run in parallel, and the segment ends at its `yield`.
+- [ ] Add `ctx.set(node, props)` to `SlideContext`: applies props at build time, before the timeline starts. Used for initial hidden state and offscreen offsets.
+- [ ] Use `ctx.set(node, { opacity: 0 })` for initial hidden state. Appearance comes from `ctx.play`, e.g. `ctx.play(tween(node, { opacity: 1, duration: 0 }))` for an instant show.
+- [ ] Move the icon transition into `slides.ts` as a leading segment, so `slides-with-icon.ts` only supplies the icon slide and its transition, and the icon transition no longer overlaps the first sandbagging segment.
+- [ ] Rewrite the sandbagging slides with `ctx.play`, `seq` and `wait`, one segment per `yield`, to match `slides.md`.
+- [ ] Remove direct `ctx.tl` from `slides.md` now that the sandbagging slides no longer use it.
 - [ ] Without JavaScript, only show the large icon, as when `animated` is false.
-- [ ] Jump to the target slide without transitions when `prefers-reduced-motion` is set.
 
 ## Example
 
-```
+```ts
 import * as d3 from 'd3';
+import { seq, tween, wait } from './anim';
 import type { SlideContext } from './slides';
 
+// Slide 0 (the large icon) is added by slides-with-icon.ts; this generator
+// describes slide 1 onwards.
 export function* example(ctx: SlideContext) {
   const title = ctx.root.append('text').text('Hello');
   const box = ctx.root.append('rect').attr('width', 40).attr('height', 40);
   const dot = ctx.root.append('circle').attr('r', 6);
+  ctx.set(title.node(), { opacity: 0 });
+  ctx.set(box.node(), { opacity: 0 });
+  ctx.set(dot.node(), { opacity: 0 });
 
-  yield; // pause on slide 0
+  yield; // pause on slide 1
 
-  // Sequential by default: the box moves after the title fades.
-  ctx.tl.to(title.node(), { opacity: 0, duration: 0.6 });
-  ctx.tl.to(box.node(), { x: 200, duration: 0.8 });
+  // Show the nodes: the title appears instantly, the box and dot fade in.
+  ctx.play(tween(title.node(), { opacity: 1, duration: 0 }));
+  ctx.play(tween(box.node(), { opacity: 1, duration: 0.5 }));
+  ctx.play(tween(dot.node(), { opacity: 1, duration: 0.5 }));
 
-  // Parallel: the dot starts at the same time as the box movement.
-  ctx.tl.to(dot.node(), { x: 120, duration: 0.8 }, '<');
+  // Sequential within one call: the box moves after the title fades.
+  ctx.play(seq(
+    tween(title.node(), { opacity: 0, duration: 0.6 }),
+    wait(0.2),
+    tween(box.node(), { x: 200, duration: 0.8 }),
+  ));
 
-  // Custom function of t: the dot follows a curve, from 0 to 1 over 0.8s.
+  // A second call in the same segment runs in parallel with the first.
   const s = { t: 0 };
-  ctx.tl.to(s, {
+  ctx.play(tween(s, {
     t: 1,
     duration: 0.8,
     onUpdate: () => {
       const t = s.t;
       dot.attr('cx', 120 * t).attr('cy', 40 * Math.sin(Math.PI * t));
     },
-  }, '<');
+  }));
 
-  yield; // pause on slide 1
+  yield; // pause on slide 2
 }
 ```
