@@ -21,8 +21,6 @@
             <button type="button" class="is-hidden" data-slide-prev>Prev</button>
             <button type="button" class="is-hidden" data-slide-next>Next</button>
           </nav>
-<% } else if (it.animated) { %>
-          <svg class="detail-figure-animation" data-animation viewBox="0 0 400 300" role="img" aria-label="<%= it.title %>"></svg>
 <% } else { %>
           <svg class="detail-figure-icon" viewBox="-27 -27 54 54" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="<%= it.title %>">
             <rect class="icon-badge" x="-26" y="-26" width="52" height="52" rx="12"/>
@@ -75,6 +73,4 @@
       </div>
 <% if (it.hasSlides) { %>
       <script src="slides.js"></script>
-<% } else if (it.animated) { %>
-      <script src="animation.js"></script>
 <% } %>
