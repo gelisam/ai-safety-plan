@@ -52,13 +52,12 @@ Small commits, one line each:
     * Loss curve animates down
     * The correct value is outside the range: certified"not sandbagging"
 - [x] Delete `animation.ts` and the `animation` field now that verifying-sandbagging uses slides.
-- [ ] Add `wait(seconds)` to `anim.ts`.
-- [ ] Add `ctx.play(anim)` to `SlideContext`: calls within one segment run in parallel, and the segment ends at its `yield`.
-- [ ] Add `ctx.set(node, props)` to `SlideContext`: applies props at build time, before the timeline starts. Used for initial hidden state and offscreen offsets.
-- [ ] Use `ctx.set(node, { opacity: 0 })` for initial hidden state. Appearance comes from `ctx.play`, e.g. `ctx.play(tween(node, { opacity: 1, duration: 0 }))` for an instant show.
-- [ ] Move the icon transition into `slides.ts` as a leading segment, so `slides-with-icon.ts` only supplies the icon slide and its transition, and the icon transition no longer overlaps the first sandbagging segment.
-- [ ] Rewrite the sandbagging slides with `ctx.play`, `seq` and `wait`, one segment per `yield`, to match `slides.md`.
-- [ ] Remove direct `ctx.tl` from `slides.md` now that the sandbagging slides no longer use it.
+- [ ] Add a standalone test page demonstrating every `anim.ts` function (no slides yet)
+- [ ] Add `wait(seconds)` to `anim.ts`, and a corresponding entry in the demo page.
+- [ ] Add `ctx.play(anim)` to `SlideContext`: calls within one segment run in parallel, and the segment ends at its `yield`. Add `ctx.set(node, props)` to `SlideContext`: applies props at build time, before the timeline starts. Used for initial hidden state. Split up the demo page into slides.
+- [ ] Migrate `slides-with-icon.ts` to the new `ctx.play`/`ctx.set` API and away from the old `ctx.append`/`ctx.tl` API.
+- [ ] Migrate the sandbagging slides to the new API.
+- [ ] Remove `ctx.append` and `ctx.tl` now that no code uses it.
 - [ ] Without JavaScript, only show the large icon, as when `animated` is false.
 
 ## Example
@@ -68,41 +67,36 @@ import * as d3 from 'd3';
 import { seq, tween, wait } from './anim';
 import type { SlideContext } from './slides';
 
-// Slide 0 (the large icon) is added by slides-with-icon.ts; this generator
-// describes slide 1 onwards.
 export function* example(ctx: SlideContext) {
   const title = ctx.root.append('text').text('Hello');
   const box = ctx.root.append('rect').attr('width', 40).attr('height', 40);
   const dot = ctx.root.append('circle').attr('r', 6);
+
+  // All 3 elements are invisible on slide 0
   ctx.set(title.node(), { opacity: 0 });
   ctx.set(box.node(), { opacity: 0 });
   ctx.set(dot.node(), { opacity: 0 });
 
-  yield; // pause on slide 1
-
-  // Show the nodes: the title appears instantly, the box and dot fade in.
+  // When transitioning to slide 1, the title appears instantly, the box and dot
+  // fade in simultaneously.
   ctx.play(tween(title.node(), { opacity: 1, duration: 0 }));
   ctx.play(tween(box.node(), { opacity: 1, duration: 0.5 }));
   ctx.play(tween(dot.node(), { opacity: 1, duration: 0.5 }));
 
-  // Sequential within one call: the box moves after the title fades.
+  yield; // pause on slide 1
+
+  // The box moves right, then the dot does the same.
   ctx.play(seq(
-    tween(title.node(), { opacity: 0, duration: 0.6 }),
-    wait(0.2),
-    tween(box.node(), { x: 200, duration: 0.8 }),
+    tween(box.node(), { x: 100, duration: 0.5 })
+    tween(dot.node(), { x: 100, duration: 0.5 })
   ));
 
-  // A second call in the same segment runs in parallel with the first.
-  const s = { t: 0 };
-  ctx.play(tween(s, {
-    t: 1,
-    duration: 0.8,
-    onUpdate: () => {
-      const t = s.t;
-      dot.attr('cx', 120 * t).attr('cy', 40 * Math.sin(Math.PI * t));
-    },
-  }));
-
   yield; // pause on slide 2
+
+  // The box moves back left, then before it finishes moving, the dot follows.
+  ctx.play(tween(box.node(), { x: 0, duration: 0.5 }));
+  ctx.play(seq(wait(0.1), tween(dot.node(), { x: 0, duration: 0.5 })));
+
+  // implicit pause on slide 3
 }
 ```
