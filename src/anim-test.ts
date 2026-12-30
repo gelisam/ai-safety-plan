@@ -7,6 +7,7 @@ import {
   parShortest,
   parStart,
   seq,
+  stagger,
   tween,
   wait,
   type Anim,
@@ -44,6 +45,16 @@ const demos: Demo[] = [
         tween(box, { x: MOVE, duration: 0.5 }),
         wait(1),
         tween(dot, { x: MOVE, duration: 0.5 }),
+      ),
+  },
+  {
+    name: "stagger",
+    description: "The dot starts 0.5s after the box; both moves last 1s.",
+    build: (box, dot) =>
+      stagger(
+        0.5,
+        tween(box, { x: MOVE, duration: 1 }),
+        tween(dot, { x: MOVE, duration: 1 }),
       ),
   },
   {

@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import { parStart, seq, tween, wait } from "../../anim.js";
+import { parStart, seq, stagger, tween, wait, type Anim } from "../../anim.js";
 import type { SlideContext } from "../../slides.js";
 import { BLUE, GREEN, ORANGE, RED } from "../../slide-colors.js";
 
@@ -212,11 +212,7 @@ export function* sandbaggingSlides(ctx: SlideContext) {
     { left: "Please add", right: "make no mistakes", answer: 5 },
   ];
   let previousPrompt = carefulPrompt;
-  const exampleAnimations = [
-    tween([answer5.node(), cross.node()], { opacity: 0, duration: 0.2 }),
-    tween(ring.node(), { attr: { cx: x(5) }, duration: 0.5 }),
-    tween(band.node(), { opacity: 1, duration: 0.3 }),
-  ];
+  const exampleAnimations: Anim[] = [];
   let low = 5;
   let high = 5;
   for (const example of examples) {
@@ -224,32 +220,32 @@ export function* sandbaggingSlides(ctx: SlideContext) {
     low = Math.min(low, example.answer);
     high = Math.max(high, example.answer);
     exampleAnimations.push(
-      seq(
-        parStart(
-          seq(
-            tween(previousPrompt.node(), { opacity: 0, duration: 0.1 }),
-            tween(nextPrompt.node(), { opacity: 1, duration: 0.1 }),
-          ),
-          tween(dot.node(), { attr: { cx: x(example.answer) }, duration: 0.2 }),
-          tween(band.node(), {
-            attr: { x: x(low - 0.5), width: x(high + 0.5) - x(low - 0.5) },
-            duration: 0.2,
-          }),
+      parStart(
+        seq(
+          tween(previousPrompt.node(), { opacity: 0, duration: 0.1 }),
+          tween(nextPrompt.node(), { opacity: 1, duration: 0.1 }),
         ),
-        wait(0.1),
+        tween(dot.node(), { attr: { cx: x(example.answer) }, duration: 0.2 }),
+        tween(band.node(), {
+          attr: { x: x(low - 0.5), width: x(high + 0.5) - x(low - 0.5) },
+          duration: 0.2,
+        }),
       ),
     );
     previousPrompt = nextPrompt;
   }
-  exampleAnimations.push(
+  ctx.play(parStart(
+    tween([answer5.node(), cross.node()], { opacity: 0, duration: 0.2 }),
+    tween(ring.node(), { attr: { cx: x(5) }, duration: 0.5 }),
+    tween(band.node(), { opacity: 1, duration: 0.3 }),
+    stagger(0.3, ...exampleAnimations),
     seq(
       wait(1.2),
       tween(previousPrompt.selectAll(".side").nodes(), { filter: "blur(4px)", duration: 0.3 }),
     ),
     seq(wait(1.2), tween(dot.node(), { opacity: 0, duration: 0.3 })),
     seq(wait(1.2), tween(both.node(), { opacity: 1, duration: 0.4 })),
-  );
-  ctx.play(parStart(...exampleAnimations));
+  ));
 
   yield;
 
@@ -324,7 +320,6 @@ export function* sandbaggingSlides(ctx: SlideContext) {
     seq(
       wait(0.7),
       tween(largerPrompt.node(), { opacity: 0, duration: 0.3 }),
-      wait(0.3),
       tween(descentPrompt.node(), { opacity: 1, duration: 0.3 }),
     ),
     seq(
