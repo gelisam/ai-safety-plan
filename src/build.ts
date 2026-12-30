@@ -178,3 +178,12 @@ await build({
   format: "iife",
   outfile: "dist/plan-popup.js",
 });
+await mkdir("dist/anim-test", { recursive: true });
+await copyFile("src/anim-test.html", "dist/anim-test/index.html");
+await build({
+  entryPoints: ["src/anim-test.ts"],
+  bundle: true,
+  minify: true,
+  format: "iife",
+  outfile: "dist/anim-test/anim-test.js",
+});
