@@ -9,6 +9,7 @@ import {
   parStart,
   seq,
   tween,
+  wait,
   type Anim,
 } from "./anim.js";
 
@@ -37,6 +38,16 @@ const demos: Demo[] = [
     build: (box, dot) =>
       seq(
         tween(box, { x: MOVE, duration: 0.5 }),
+        tween(dot, { x: MOVE, duration: 0.5 }),
+      ),
+  },
+  {
+    name: "wait",
+    description: "The box moves right over 0.5s, waits 1s, then the dot moves right over 0.5s.",
+    build: (box, dot) =>
+      seq(
+        tween(box, { x: MOVE, duration: 0.5 }),
+        wait(1),
         tween(dot, { x: MOVE, duration: 0.5 }),
       ),
   },

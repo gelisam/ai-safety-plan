@@ -15,6 +15,11 @@ export function tween(
   return () => gsap.timeline().to(targets, vars);
 }
 
+/** Does nothing for `seconds`. Useful to delay a later animation within `seq`. */
+export function wait(seconds: number): Anim {
+  return () => gsap.timeline().to({}, { duration: seconds });
+}
+
 /** Sequential composition: run `a`, then `b`. */
 export function seq(...anims: Anim[]): Anim {
   return () => {
