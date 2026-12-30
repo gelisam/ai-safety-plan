@@ -1,12 +1,20 @@
 import * as d3 from "d3";
 import { gsap } from "gsap";
+import type { Anim } from "./anim.js";
 
 export interface SlideContext {
+  root: d3.Selection<SVGGElement, unknown, null, undefined>;
   append<K extends keyof SVGElementTagNameMap>(
     type: K,
     visible?: boolean
   ): d3.Selection<SVGElementTagNameMap[K], unknown, null, undefined>;
   tl: gsap.core.Timeline;
+  // Adds the animation to the current segment, where it runs in parallel with
+  // the other calls in that segment.
+  play: (anim: Anim) => void;
+  // Applies the props immediately, at build time, e.g. to hide an element until
+  // a later slide.
+  set: (node: Element, props: gsap.TweenVars) => void;
 }
 
 export type SlideGenerator = (ctx: SlideContext) => Generator<void, void, unknown>;
@@ -52,12 +60,25 @@ export const createSlides = (
     }
     return element;
   };
-  const ctx: SlideContext = {append, tl};
+  // The start of the segment currently being built, which is where `play`
+  // adds its animations.
+  let segmentStart = 0;
+  const play = (anim: Anim) => {
+    tl.add(anim(), segmentStart);
+  };
+  const set = (node: Element, props: gsap.TweenVars) => {
+    gsap.set(node, props);
+  };
+  const ctx: SlideContext = {root, append, tl, play, set};
+  const nextSegment = () => {
+    segmentStart = tl.duration();
+    return iterator.next();
+  };
 
   // Slide 0 is the elements which are created before the first yield, at the
   // beginnning of the animations added before the first yield.
   const iterator = slides(ctx);
-  let result = iterator.next();
+  let result = nextSegment();
   addLabel(0);
 
   // Slide 1 is the elements which are created before the first yield, at the
@@ -68,7 +89,7 @@ export const createSlides = (
   // second yield, at the end of the animations added between those two yields,
   // etc.
   while (!result.done) {
-    result = iterator.next();
+    result = nextSegment();
     addLabel(tl.duration());
   }
 
@@ -80,7 +101,7 @@ export const createSlides = (
     if (targetIndex === current) return;
     current = targetIndex;
     tl.tweenTo(labels[targetIndex], {
-      duration: 0.8,
+      duration: 0.3,
       ease: "none",
       immediateRender: reverse,
     });

@@ -103,7 +103,10 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
 
     let inFirstSegment = true;
     const slideCtx: SlideContext = {
+      root: slidesRoot,
       tl: ctx.tl,
+      play: ctx.play,
+      set: ctx.set,
       append: (type, visible) => {
         const element =
           (visible === undefined) ?

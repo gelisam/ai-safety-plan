@@ -1,5 +1,4 @@
 import * as d3 from "d3";
-import { gsap } from "gsap";
 import {
   empty,
   fitDuration,
@@ -12,6 +11,7 @@ import {
   wait,
   type Anim,
 } from "./anim.js";
+import { createSlides, type SlideContext } from "./slides.js";
 
 interface Demo {
   name: string;
@@ -101,61 +101,94 @@ const demos: Demo[] = [
   },
 ];
 
-const createDemo = (container: HTMLElement, demo: Demo) => {
-  const section = d3.select(container).append("section").attr("class", "demo");
-  section.append("h2").text(demo.name);
-  section.append("p").text(demo.description);
+const WRAP_CHARS = 52;
 
-  const svg = section
-    .append("svg")
-    .attr("class", "stage")
-    .attr("viewBox", "0 0 400 120")
-    .attr("role", "img")
-    .attr("aria-label", `${demo.name} animation`);
-  const box = svg
-    .append("rect")
-    .attr("x", 20)
-    .attr("y", 10)
-    .attr("width", 40)
-    .attr("height", 40)
-    .attr("rx", 6)
-    .attr("fill", "#3b82f6")
-    .node()!;
-  const dot = svg
-    .append("circle")
-    .attr("cx", 40)
-    .attr("cy", 90)
-    .attr("r", 10)
-    .attr("fill", "#10b981")
-    .node()!;
-
-  const controls = section.append("div").attr("class", "controls");
-  const duration = section.append("span").attr("class", "duration").text("duration: not played");
-  let current: gsap.core.Timeline | undefined;
-  const reset = () => {
-    current?.kill();
-    current = undefined;
-    gsap.set([box, dot], { x: 0 });
-  };
-
-  controls
-    .append("button")
-    .attr("type", "button")
-    .text("Play")
-    .on("click", () => {
-      reset();
-      current = demo.build(box, dot)();
-      duration.text(`duration: ${current.totalDuration()}s`);
-    });
-  controls
-    .append("button")
-    .attr("type", "button")
-    .text("Reset")
-    .on("click", () => {
-      reset();
-      duration.text("duration: not played");
-    });
+const wrapLines = (text: string): string[] => {
+  const lines: string[] = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    const candidate = line === "" ? word : `${line} ${word}`;
+    if (candidate.length > WRAP_CHARS && line !== "") {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  }
+  if (line !== "") lines.push(line);
+  return lines;
 };
 
-const container = document.querySelector<HTMLElement>("#demos")!;
-demos.forEach((demo) => createDemo(container, demo));
+// Each demo gets its own stage, so every animation starts from the same state.
+export function* animDemos(ctx: SlideContext) {
+  let previous: d3.Selection<SVGGElement, unknown, null, undefined> | undefined;
+  for (const demo of demos) {
+    const stage = ctx.root.append("g");
+    ctx.set(stage.node()!, { opacity: 0 });
+    stage
+      .append("text")
+      .attr("x", 20)
+      .attr("y", 30)
+      .attr("font-family", "ui-monospace, monospace")
+      .attr("font-size", 16)
+      .attr("font-weight", 700)
+      .attr("fill", "#f1f5f9")
+      .text(demo.name);
+    wrapLines(demo.description).forEach((line, i) =>
+      stage
+        .append("text")
+        .attr("x", 20)
+        .attr("y", 52 + i * 16)
+        .attr("font-size", 12)
+        .attr("fill", "#94a3b8")
+        .text(line),
+    );
+    const box = stage
+      .append("rect")
+      .attr("x", 20)
+      .attr("y", 130)
+      .attr("width", 40)
+      .attr("height", 40)
+      .attr("rx", 6)
+      .attr("fill", "#3b82f6")
+      .node()!;
+    const dot = stage
+      .append("circle")
+      .attr("cx", 40)
+      .attr("cy", 220)
+      .attr("r", 10)
+      .attr("fill", "#10b981")
+      .node()!;
+
+    // Not zero-duration: GSAP applies zero-duration tweens at build time, which
+    // would leave the last stage visible from the start.
+    if (previous) {
+      ctx.play(tween(previous.node()!, { opacity: 0, duration: 0.01 }));
+    }
+    ctx.play(tween(stage.node()!, { opacity: 1, duration: 0.01 }));
+    previous = stage;
+
+    yield; // pause before the demo runs
+    ctx.play(demo.build(box, dot));
+    yield; // pause after the demo
+  }
+}
+
+const controller = createSlides(
+  document.querySelector<SVGGElement>("[data-slide-root] g")!,
+  animDemos,
+);
+const prevButton = document.querySelector("[data-slide-prev]");
+const nextButton = document.querySelector("[data-slide-next]");
+prevButton?.addEventListener("click", () => controller.prev());
+nextButton?.addEventListener("click", () => controller.next());
+document
+  .querySelector("[data-slide-root]")
+  ?.addEventListener("click", () => controller.next());
+window.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") controller.prev();
+  if (event.key === "ArrowRight" || event.key === " ") {
+    event.preventDefault();
+    controller.next();
+  }
+});

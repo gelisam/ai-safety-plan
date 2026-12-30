@@ -54,7 +54,7 @@ Small commits, one line each:
 - [x] Delete `animation.ts` and the `animation` field now that verifying-sandbagging uses slides.
 - [x] Add a standalone test page demonstrating every `anim.ts` function (no slides yet)
 - [x] Add `wait(seconds)` to `anim.ts`, and a corresponding entry in the demo page.
-- [ ] Add `ctx.play(anim)` to `SlideContext`: calls within one segment run in parallel, and the segment ends at its `yield`. Add `ctx.set(node, props)` to `SlideContext`: applies props at build time, before the timeline starts. Used for initial hidden state. Split up the demo page into slides.
+- [x] Add `ctx.play(anim)` to `SlideContext`: calls within one segment run in parallel, and the segment ends at its `yield`. Add `ctx.set(node, props)` to `SlideContext`: applies props at build time, before the timeline starts. Used for initial hidden state. Split up the demo page into slides.
 - [ ] Migrate `slides-with-icon.ts` to the new `ctx.play`/`ctx.set` API and away from the old `ctx.append`/`ctx.tl` API.
 - [ ] Migrate the sandbagging slides to the new API.
 - [ ] Remove `ctx.append` and `ctx.tl` now that no code uses it.

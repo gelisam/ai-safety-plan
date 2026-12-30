@@ -7,20 +7,21 @@
     <style>
       body { margin: 0; padding: 32px; background: #0b0f17; color: #f1f5f9; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
       h1 { font-size: 20px; }
-      #demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 24px; }
-      .demo { border: 1px solid #26324d; border-radius: 6px; padding: 16px; background: #151c2c; }
-      .demo h2 { margin: 0 0 4px; font-size: 16px; font-family: ui-monospace, monospace; }
-      .demo p { margin: 0 0 12px; color: #94a3b8; font-size: 14px; }
-      .stage { width: 100%; height: auto; background: #101520; border-radius: 4px; }
-      .controls { display: flex; gap: 8px; margin-top: 12px; }
+      .slide-stage { display: block; width: 100%; max-width: 600px; height: auto; background: #101520; border-radius: 6px; cursor: pointer; }
+      .slide-controls { display: flex; gap: 8px; margin-top: 12px; }
       button { padding: 6px 14px; font: inherit; color: #f1f5f9; background: #1d4ed8; border: 0; border-radius: 4px; cursor: pointer; }
       button:hover, button:focus-visible { background: #3b82f6; }
-      .duration { display: block; margin-top: 8px; color: #94a3b8; font-family: ui-monospace, monospace; font-size: 13px; }
     </style>
   </head>
   <body>
     <h1>Animation library test page</h1>
-    <div id="demos"></div>
+    <svg class="slide-stage" data-slide-root viewBox="0 0 400 300" role="img" aria-label="Animation library demos">
+      <g></g>
+    </svg>
+    <nav class="slide-controls" aria-label="Slide controls">
+      <button type="button" data-slide-prev>Prev</button>
+      <button type="button" data-slide-next>Next</button>
+    </nav>
     <script src="anim-test.js"></script>
   </body>
 </html>
