@@ -117,6 +117,7 @@ const wrapLines = (text: string): string[] => {
 // Each demo gets its own stage, so every animation starts from the same state.
 export function* animDemos(ctx: SlideContext) {
   let previous: d3.Selection<SVGGElement, unknown, null, undefined> | undefined;
+  let first = true;
   for (const demo of demos) {
     const stage = ctx.root.append("g");
     ctx.set(stage.node()!, { opacity: 0 });
@@ -159,13 +160,19 @@ export function* animDemos(ctx: SlideContext) {
     // would leave the last stage visible from the start.
     if (previous) {
       ctx.play(tween(previous.node()!, { opacity: 0, duration: 0.01 }));
+      ctx.play(tween(stage.node()!, { opacity: 1, duration: 0.01 }));
+    } else {
+      ctx.set(stage.node()!, { opacity: 1 });
     }
-    ctx.play(tween(stage.node()!, { opacity: 1, duration: 0.01 }));
     previous = stage;
 
-    yield; // pause before the demo runs
+    if (!first) {
+      yield; // pause before the demo runs
+    }
     ctx.play(demo.build(box, dot));
     yield; // pause after the demo
+ 
+    first = false;
   }
 }
 
