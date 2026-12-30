@@ -23,11 +23,6 @@ const MOVE = 200;
 
 const demos: Demo[] = [
   {
-    name: "empty",
-    description: "Does nothing: the timeline has a duration of 0s.",
-    build: () => empty,
-  },
-  {
     name: "tween",
     description: "The box moves right over 1s.",
     build: (box) => tween(box, { x: MOVE, duration: 1 }),
