@@ -70,7 +70,7 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
     const iconY = slideH / 2;
     const slideDuration = 0.8;
     const slideEase = "power1.inOut";
-    ctx.set(iconGroup.node()!, {
+    ctx.set(iconGroup.node(), {
       svgOrigin: "0 0",
       scale: 2.5,
       x: iconX,
@@ -97,7 +97,7 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
       .attr("width", slideW)
       .attr("height", slideH)
       .attr("fill", "#fff");
-    ctx.set(slidesRoot.node()!, { x: slideW });
+    ctx.set(slidesRoot.node(), { x: slideW });
     ctx.play(tween(slidesRoot.node(), {
       x: 0,
       duration: slideDuration,

@@ -120,7 +120,7 @@ export function* animDemos(ctx: SlideContext) {
   let first = true;
   for (const demo of demos) {
     const stage = ctx.root.append("g");
-    ctx.set(stage.node()!, { opacity: 0 });
+    ctx.set(stage.node(), { opacity: 0 });
     stage
       .append("text")
       .attr("x", 20)
@@ -162,7 +162,7 @@ export function* animDemos(ctx: SlideContext) {
       ctx.play(tween(previous.node()!, { opacity: 0, duration: 0.01 }));
       ctx.play(tween(stage.node()!, { opacity: 1, duration: 0.01 }));
     } else {
-      ctx.set(stage.node()!, { opacity: 1 });
+      ctx.set(stage.node(), { opacity: 1 });
     }
     previous = stage;
 
