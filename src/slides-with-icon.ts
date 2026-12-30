@@ -1,4 +1,4 @@
-import { gsap } from "gsap";
+import { tween } from "./anim.js";
 import {
   createSlides,
   type SlideContext,
@@ -40,11 +40,11 @@ const backgroundArt = `
 
 const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
   function* (ctx) {
-    const backgroundGroup = ctx
+    const backgroundGroup = ctx.root
       .append("g")
       .attr("class", "icon-slide-background")
       .html(backgroundArt);
-    const iconGroup = ctx
+    const iconGroup = ctx.root
       .append("g")
       .attr("class", "large-icon")
       .attr("fill", "none")
@@ -70,34 +70,39 @@ const withIcon = (icon: string, slides: SlideGenerator): SlideGenerator =>
     const iconY = slideH / 2;
     const slideDuration = 0.8;
     const slideEase = "power1.inOut";
-    gsap.set(iconGroup.node(), { svgOrigin: "0 0", scale: 2.5, x: iconX, y: iconY });
-    ctx.tl.to(
-      iconGroup.node(),
-      { x: iconX - slideW, duration: slideDuration, ease: slideEase },
-      0,
-    );
-    ctx.tl.to(
-      backgroundGroup.node(),
-      { x: -slideW, duration: slideDuration, ease: slideEase },
-      0,
-    );
+    ctx.set(iconGroup.node()!, {
+      svgOrigin: "0 0",
+      scale: 2.5,
+      x: iconX,
+      y: iconY,
+    });
+    ctx.play(tween(iconGroup.node(), {
+      x: iconX - slideW,
+      duration: slideDuration,
+      ease: slideEase,
+    }));
+    ctx.play(tween(backgroundGroup.node(), {
+      x: -slideW,
+      duration: slideDuration,
+      ease: slideEase,
+    }));
 
     // The wrapped generator's elements live in this group, on top of a white
     // background, which slides in from the right during the transition from the
     // icon to slide 1.
-    const slidesRoot = ctx.append("g").attr("class", "slides-root");
+    const slidesRoot = ctx.root.append("g").attr("class", "slides-root");
     slidesRoot
       .append("rect")
       .attr("class", "slide-light-background")
       .attr("width", slideW)
       .attr("height", slideH)
       .attr("fill", "#fff");
-    gsap.set(slidesRoot.node(), { x: slideW });
-    ctx.tl.to(
-      slidesRoot.node(),
-      { x: 0, duration: slideDuration, ease: slideEase },
-      0,
-    );
+    ctx.set(slidesRoot.node()!, { x: slideW });
+    ctx.play(tween(slidesRoot.node(), {
+      x: 0,
+      duration: slideDuration,
+      ease: slideEase,
+    }));
 
     yield;
 
