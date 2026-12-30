@@ -14,7 +14,7 @@ export interface SlideContext {
   play: (anim: Anim) => void;
   // Applies the props immediately, at build time, e.g. to hide an element until
   // a later slide.
-  set: (node: Element, props: gsap.TweenVars) => void;
+  set: (targets: gsap.TweenTarget, props: gsap.TweenVars) => void;
 }
 
 export type SlideGenerator = (ctx: SlideContext) => Generator<void, void, unknown>;
@@ -66,8 +66,8 @@ export const createSlides = (
   const play = (anim: Anim) => {
     tl.add(anim(), segmentStart);
   };
-  const set = (node: Element, props: gsap.TweenVars) => {
-    gsap.set(node, props);
+  const set = (targets: gsap.TweenTarget, props: gsap.TweenVars) => {
+    gsap.set(targets, props);
   };
   const ctx: SlideContext = {root, append, tl, play, set};
   const nextSegment = () => {
