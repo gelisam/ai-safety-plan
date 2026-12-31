@@ -42,6 +42,20 @@ export function parStart(...anims: Anim[]): Anim {
   };
 }
 
+/** Start each animation `interval` seconds after the previous one; finish when all have finished. */
+export function stagger(interval: number, ...anims: Anim[]): Anim {
+  if (!Number.isFinite(interval) || interval < 0) {
+    throw new RangeError("Stagger interval must be a finite non-negative number");
+  }
+  return () => {
+    const tl = gsap.timeline();
+    anims.forEach((make, index) => {
+      tl.add(make(), index * interval);
+    });
+    return tl;
+  };
+}
+
 /** Parallel aligned so all branches finish at the same end time. */
 export function parEnd(...anims: Anim[]): Anim {
   return () => {
